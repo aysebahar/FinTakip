@@ -408,5 +408,12 @@ QPushButton:focus {
  <resources>
   <include location="islem_kaydi_simgeler.qrc"/>
  </resources>
- <connections/>
+ <connections>
+  <connection>
+   <sender>btnHatirlaticiListeKapat</sender>
+   <signal>clicked()</signal>
+   <receiver>sayfaHatirlatici</receiver>
+   <slot>reject()</slot>
+  </connection>
+ </connections>
 </ui>

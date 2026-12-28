@@ -20,7 +20,7 @@
    <string>FinTakip</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QHBoxLayout" name="horizontalLayout">
+   <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1">
     <property name="spacing">
      <number>0</number>
     </property>
@@ -152,6 +152,15 @@ QPushButton#btnAnalizRapor:focus {
        </item>
        <item>
         <widget class="QPushButton" name="btnGostergePaneli">
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
          <property name="text">
           <string>Gösterge Paneli</string>
          </property>
@@ -159,6 +168,12 @@ QPushButton#btnAnalizRapor:focus {
        </item>
        <item>
         <widget class="QPushButton" name="btnGelirGider">
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
          <property name="text">
           <string>Gelir / Gider</string>
          </property>
@@ -195,24 +210,46 @@ QPushButton#btnAnalizRapor:focus {
      </widget>
     </item>
     <item>
-     <widget class="QScrollArea" name="scrPanelIcerik">
-      <property name="frameShape">
-       <enum>QFrame::NoFrame</enum>
+     <widget class="QStackedWidget" name="stkSayfalar">
+      <property name="currentIndex">
+       <number>0</number>
       </property>
-      <property name="widgetResizable">
-       <bool>true</bool>
-      </property>
-      <widget class="QFrame" name="frmIcerik">
-       <property name="geometry">
-        <rect>
-         <x>0</x>
-         <y>0</y>
-         <width>844</width>
-         <height>794</height>
-        </rect>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">QFrame#frmIcerik {
+      <widget class="QWidget" name="sayfaGostergePaneli">
+       <layout class="QVBoxLayout" name="lytGostergePaneliSayfasi">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QScrollArea" name="scrPanelIcerik">
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <property name="verticalScrollBarPolicy">
+           <enum>Qt::ScrollBarAlwaysOn</enum>
+          </property>
+          <property name="widgetResizable">
+           <bool>true</bool>
+          </property>
+          <widget class="QFrame" name="frmIcerik">
+           <property name="geometry">
+            <rect>
+             <x>0</x>
+             <y>0</y>
+             <width>844</width>
+             <height>794</height>
+            </rect>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QFrame#frmIcerik {
     background-color: #FAF7F9;
 }
 
@@ -368,8 +405,19 @@ QTableWidget#tblSonIslemler QHeaderView::section {
     text-align: left;
 }
 
+QWidget#wgtHarcamaGrafigi QProgressBar {
+    background-color: #F3E8EF;
+    border-radius: 5px;
+}
+
+QWidget#wgtHarcamaGrafigi QProgressBar::chunk {
+    background-color: #C47E9E;
+    border-radius: 5px;
+}
+
 QTableWidget#tblSonIslemler QScrollBar:vertical {
     background-color: #F5EEF3;
+    border: none;
     width: 9px;
     margin: 0;
     border-radius: 4px;
@@ -394,174 +442,198 @@ QTableWidget#tblSonIslemler QScrollBar::add-page:vertical,
 QTableWidget#tblSonIslemler QScrollBar::sub-page:vertical {
     background: transparent;
 }</string>
-       </property>
-       <property name="frameShape">
-        <enum>QFrame::NoFrame</enum>
-       </property>
-       <property name="frameShadow">
-        <enum>QFrame::Raised</enum>
-       </property>
-       <layout class="QVBoxLayout" name="lytIcerik" stretch="0,0,0,1">
-        <property name="spacing">
-         <number>20</number>
-        </property>
-        <property name="leftMargin">
-         <number>28</number>
-        </property>
-        <property name="topMargin">
-         <number>26</number>
-        </property>
-        <property name="rightMargin">
-         <number>28</number>
-        </property>
-        <property name="bottomMargin">
-         <number>28</number>
-        </property>
-        <item>
-         <layout class="QHBoxLayout" name="lytPanelUst" stretch="1,0">
-          <property name="spacing">
-           <number>16</number>
-          </property>
-          <item>
-           <layout class="QVBoxLayout" name="lytPanelKarsilama">
+           </property>
+           <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+           </property>
+           <property name="frameShadow">
+            <enum>QFrame::Raised</enum>
+           </property>
+           <layout class="QVBoxLayout" name="lytIcerik" stretch="0,0,0,1">
             <property name="spacing">
-             <number>2</number>
+             <number>20</number>
+            </property>
+            <property name="leftMargin">
+             <number>28</number>
+            </property>
+            <property name="topMargin">
+             <number>26</number>
+            </property>
+            <property name="rightMargin">
+             <number>28</number>
+            </property>
+            <property name="bottomMargin">
+             <number>28</number>
             </property>
             <item>
-             <widget class="QLabel" name="lblKarsilama">
-              <property name="minimumSize">
-               <size>
-                <width>0</width>
-                <height>42</height>
-               </size>
+             <layout class="QHBoxLayout" name="lytPanelUst" stretch="1,0">
+              <property name="spacing">
+               <number>16</number>
               </property>
-              <property name="text">
-               <string>Merhaba</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLabel" name="lblPanelTarihi">
-              <property name="text">
-               <string/>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item alignment="Qt::AlignVCenter">
-           <widget class="QFrame" name="frmPanelProfil">
-            <property name="minimumSize">
-             <size>
-              <width>148</width>
-              <height>48</height>
-             </size>
-            </property>
-            <layout class="QGridLayout" name="lytProfilKart">
-             <property name="leftMargin">
-              <number>0</number>
-             </property>
-             <property name="topMargin">
-              <number>0</number>
-             </property>
-             <property name="rightMargin">
-              <number>0</number>
-             </property>
-             <property name="bottomMargin">
-              <number>0</number>
-             </property>
-             <item row="0" column="0">
-              <widget class="QWidget" name="wgtProfilIcerik" native="true">
-               <layout class="QHBoxLayout" name="lytProfilIcerik" stretch="1,0,0">
+              <item>
+               <layout class="QVBoxLayout" name="lytPanelKarsilama">
                 <property name="spacing">
-                 <number>8</number>
-                </property>
-                <property name="leftMargin">
-                 <number>14</number>
-                </property>
-                <property name="topMargin">
-                 <number>6</number>
-                </property>
-                <property name="rightMargin">
-                 <number>8</number>
-                </property>
-                <property name="bottomMargin">
-                 <number>6</number>
+                 <number>2</number>
                 </property>
                 <item>
-                 <layout class="QVBoxLayout" name="lytProfilMetni">
-                  <property name="spacing">
-                   <number>0</number>
+                 <widget class="QLabel" name="lblKarsilama">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>42</height>
+                   </size>
                   </property>
-                  <item>
-                   <widget class="QLabel" name="lblProfilAdi">
-                    <property name="text">
-                     <string>Misafir</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item>
-                   <widget class="QLabel" name="lblProfilAltBaslik">
-                    <property name="text">
-                     <string>Profilim</string>
-                    </property>
-                   </widget>
-                  </item>
-                 </layout>
-                </item>
-                <item>
-                 <widget class="QLabel" name="lblProfilMenuOku">
                   <property name="text">
-                   <string>▾</string>
+                   <string>Merhaba</string>
                   </property>
                  </widget>
                 </item>
-                <item alignment="Qt::AlignVCenter">
-                 <widget class="QLabel" name="lblProfilAvatar">
-                  <property name="minimumSize">
-                   <size>
-                    <width>32</width>
-                    <height>32</height>
-                   </size>
-                  </property>
-                  <property name="maximumSize">
-                   <size>
-                    <width>32</width>
-                    <height>32</height>
-                   </size>
-                  </property>
+                <item>
+                 <widget class="QLabel" name="lblPanelTarihi">
                   <property name="text">
-                   <string>M</string>
-                  </property>
-                  <property name="alignment">
-                   <set>Qt::AlignCenter</set>
+                   <string/>
                   </property>
                  </widget>
                 </item>
                </layout>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <widget class="QFrame" name="frmOzetKartlari">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
-          <property name="minimumSize">
-           <size>
-            <width>0</width>
-            <height>116</height>
-           </size>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">QFrame#frmBakiyeKart {
+              </item>
+              <item alignment="Qt::AlignVCenter">
+               <widget class="QFrame" name="frmPanelProfil">
+                <property name="minimumSize">
+                 <size>
+                  <width>148</width>
+                  <height>48</height>
+                 </size>
+                </property>
+                <layout class="QGridLayout" name="lytProfilKart">
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item row="0" column="0">
+                  <widget class="QWidget" name="wgtProfilIcerik" native="true">
+                   <layout class="QHBoxLayout" name="lytProfilIcerik" stretch="1,0,0">
+                    <property name="spacing">
+                     <number>8</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>14</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>6</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>8</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>6</number>
+                    </property>
+                    <item>
+                     <layout class="QVBoxLayout" name="lytProfilMetni">
+                      <property name="spacing">
+                       <number>0</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="lblProfilAdi">
+                        <property name="text">
+                         <string>Misafir</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="lblProfilAltBaslik">
+                        <property name="text">
+                         <string>Profilim</string>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="lblProfilMenuOku">
+                      <property name="text">
+                       <string>▾</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item alignment="Qt::AlignVCenter">
+                     <widget class="QLabel" name="lblProfilAvatar">
+                      <property name="minimumSize">
+                       <size>
+                        <width>32</width>
+                        <height>32</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>32</width>
+                        <height>32</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string>M</string>
+                      </property>
+                      <property name="alignment">
+                       <set>Qt::AlignCenter</set>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item row="0" column="0">
+                  <widget class="QToolButton" name="btnProfilMenu">
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                   <property name="cursor">
+                    <cursorShape>PointingHandCursor</cursorShape>
+                   </property>
+                   <property name="focusPolicy">
+                    <enum>Qt::StrongFocus</enum>
+                   </property>
+                   <property name="accessibleName">
+                    <string>Profil menüsü</string>
+                   </property>
+                   <property name="popupMode">
+                    <enum>QToolButton::InstantPopup</enum>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+                <zorder>wgtProfilIcerik</zorder>
+                <zorder>btnProfilMenu</zorder>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QFrame" name="frmOzetKartlari">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>116</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QFrame#frmBakiyeKart {
     background-color: #EBC6D8;
     border: 1px solid #D9A9C3;
     border-radius: 14px;
@@ -586,226 +658,64 @@ QLabel#lblGiderTutar {
 QLabel#lblBakiyeTutar { color: #402539; }
 QLabel#lblGelirTutar { color: #246348; }
 QLabel#lblGiderTutar { color: #943B54; }</string>
-          </property>
-          <property name="frameShape">
-           <enum>QFrame::NoFrame</enum>
-          </property>
-          <property name="frameShadow">
-           <enum>QFrame::Raised</enum>
-          </property>
-          <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,1,1">
-           <property name="spacing">
-            <number>14</number>
-           </property>
-           <property name="leftMargin">
-            <number>0</number>
-           </property>
-           <property name="topMargin">
-            <number>0</number>
-           </property>
-           <property name="rightMargin">
-            <number>0</number>
-           </property>
-           <property name="bottomMargin">
-            <number>0</number>
-           </property>
-           <item>
-            <widget class="QFrame" name="frmBakiyeKart">
-             <property name="frameShape">
-              <enum>QFrame::NoFrame</enum>
-             </property>
-             <property name="frameShadow">
-              <enum>QFrame::Raised</enum>
-             </property>
-             <layout class="QVBoxLayout" name="lytBakiyeKart">
-              <property name="spacing">
-               <number>4</number>
-              </property>
-              <property name="leftMargin">
-               <number>16</number>
-              </property>
-              <property name="topMargin">
-               <number>16</number>
-              </property>
-              <property name="rightMargin">
-               <number>16</number>
-              </property>
-              <property name="bottomMargin">
-               <number>16</number>
-              </property>
-              <item>
-               <widget class="QLabel" name="lblBakiyeBaslik">
-                <property name="text">
-                 <string>Kullanılabilir Bakiye</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="lblBakiyeTutar">
-                <property name="text">
-                 <string>0,00 TL</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item>
-            <widget class="QFrame" name="frmGelirKart">
-             <property name="frameShape">
-              <enum>QFrame::NoFrame</enum>
-             </property>
-             <property name="frameShadow">
-              <enum>QFrame::Raised</enum>
-             </property>
-             <layout class="QVBoxLayout" name="lytGelirKart">
-              <property name="spacing">
-               <number>4</number>
-              </property>
-              <property name="leftMargin">
-               <number>16</number>
-              </property>
-              <property name="topMargin">
-               <number>16</number>
-              </property>
-              <property name="rightMargin">
-               <number>16</number>
-              </property>
-              <property name="bottomMargin">
-               <number>16</number>
-              </property>
-              <item>
-               <widget class="QLabel" name="lblGelirBaslik">
-                <property name="text">
-                 <string>Toplam Gelir</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="lblGelirTutar">
-                <property name="text">
-                 <string>0,00 TL</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item>
-            <widget class="QFrame" name="frmGiderKart">
-             <property name="frameShape">
-              <enum>QFrame::NoFrame</enum>
-             </property>
-             <property name="frameShadow">
-              <enum>QFrame::Raised</enum>
-             </property>
-             <layout class="QVBoxLayout" name="lytGiderKart">
-              <property name="spacing">
-               <number>4</number>
-              </property>
-              <property name="leftMargin">
-               <number>16</number>
-              </property>
-              <property name="topMargin">
-               <number>16</number>
-              </property>
-              <property name="rightMargin">
-               <number>16</number>
-              </property>
-              <property name="bottomMargin">
-               <number>16</number>
-              </property>
-              <item>
-               <widget class="QLabel" name="lblGiderBaslik">
-                <property name="text">
-                 <string>Toplam Gider</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="lblGiderTutar">
-                <property name="text">
-                 <string>0,00 TL</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-          </layout>
-         </widget>
-        </item>
-        <item>
-         <layout class="QHBoxLayout" name="lytPanelGovde" stretch="2,1">
-          <property name="spacing">
-           <number>16</number>
-          </property>
-          <item>
-           <layout class="QVBoxLayout" name="lytPanelSol">
-            <property name="spacing">
-             <number>20</number>
-            </property>
-            <item>
-             <widget class="QFrame" name="frmSonIslemler">
-              <property name="minimumSize">
-               <size>
-                <width>0</width>
-                <height>200</height>
-               </size>
               </property>
               <property name="frameShape">
-               <enum>QFrame::StyledPanel</enum>
+               <enum>QFrame::NoFrame</enum>
               </property>
               <property name="frameShadow">
                <enum>QFrame::Raised</enum>
               </property>
-              <layout class="QVBoxLayout" name="verticalLayout">
+              <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,1,1">
+               <property name="spacing">
+                <number>14</number>
+               </property>
                <property name="leftMargin">
-                <number>12</number>
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
                </property>
                <property name="rightMargin">
-                <number>12</number>
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
                </property>
                <item>
-                <widget class="QFrame" name="frame">
+                <widget class="QFrame" name="frmBakiyeKart">
                  <property name="frameShape">
-                  <enum>QFrame::StyledPanel</enum>
+                  <enum>QFrame::NoFrame</enum>
                  </property>
                  <property name="frameShadow">
                   <enum>QFrame::Raised</enum>
                  </property>
-                 <layout class="QHBoxLayout" name="horizontalLayout_3">
+                 <layout class="QVBoxLayout" name="lytBakiyeKart">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
                   <item>
-                   <widget class="QLabel" name="lblSonIslemler">
-                    <property name="font">
-                     <font>
-                      <pointsize>12</pointsize>
-                      <weight>75</weight>
-                      <bold>true</bold>
-                     </font>
-                    </property>
+                   <widget class="QLabel" name="lblBakiyeBaslik">
                     <property name="text">
-                     <string>Son 5 İşlem</string>
+                     <string>Kullanılabilir Bakiye</string>
                     </property>
                    </widget>
                   </item>
                   <item>
-                   <spacer name="horizontalSpacer">
-                    <property name="orientation">
-                     <enum>Qt::Horizontal</enum>
-                    </property>
-                    <property name="sizeHint" stdset="0">
-                     <size>
-                      <width>0</width>
-                      <height>17</height>
-                     </size>
-                    </property>
-                   </spacer>
-                  </item>
-                  <item>
-                   <widget class="QPushButton" name="btnYeniIslem">
+                   <widget class="QLabel" name="lblBakiyeTutar">
                     <property name="text">
-                     <string> + Yeni İşlem</string>
+                     <string>0,00 TL</string>
                     </property>
                    </widget>
                   </item>
@@ -813,219 +723,446 @@ QLabel#lblGiderTutar { color: #943B54; }</string>
                 </widget>
                </item>
                <item>
-                <widget class="QTableWidget" name="tblSonIslemler">
-                 <attribute name="horizontalHeaderStretchLastSection">
-                  <bool>true</bool>
-                 </attribute>
-                 <column>
-                  <property name="text">
-                   <string>Tarih</string>
+                <widget class="QFrame" name="frmGelirKart">
+                 <property name="frameShape">
+                  <enum>QFrame::NoFrame</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Raised</enum>
+                 </property>
+                 <layout class="QVBoxLayout" name="lytGelirKart">
+                  <property name="spacing">
+                   <number>4</number>
                   </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>Açıklama</string>
+                  <property name="leftMargin">
+                   <number>16</number>
                   </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>Kategori</string>
+                  <property name="topMargin">
+                   <number>16</number>
                   </property>
-                 </column>
-                 <column>
-                  <property name="text">
-                   <string>Tutar</string>
+                  <property name="rightMargin">
+                   <number>16</number>
                   </property>
-                 </column>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="lblGelirBaslik">
+                    <property name="text">
+                     <string>Toplam Gelir</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="lblGelirTutar">
+                    <property name="text">
+                     <string>0,00 TL</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QFrame" name="frmGiderKart">
+                 <property name="frameShape">
+                  <enum>QFrame::NoFrame</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Raised</enum>
+                 </property>
+                 <layout class="QVBoxLayout" name="lytGiderKart">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>16</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="lblGiderBaslik">
+                    <property name="text">
+                     <string>Toplam Gider</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="lblGiderTutar">
+                    <property name="text">
+                     <string>0,00 TL</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
                 </widget>
                </item>
               </layout>
              </widget>
             </item>
             <item>
-             <widget class="QFrame" name="frmHarcamaGrafigi">
-              <property name="minimumSize">
-               <size>
-                <width>0</width>
-                <height>200</height>
-               </size>
+             <layout class="QHBoxLayout" name="lytPanelGovde" stretch="2,1">
+              <property name="spacing">
+               <number>16</number>
               </property>
-              <property name="frameShape">
-               <enum>QFrame::StyledPanel</enum>
-              </property>
-              <property name="frameShadow">
-               <enum>QFrame::Raised</enum>
-              </property>
-              <layout class="QVBoxLayout" name="verticalLayout_4">
-               <property name="leftMargin">
-                <number>12</number>
-               </property>
-               <property name="topMargin">
-                <number>16</number>
-               </property>
-               <property name="rightMargin">
-                <number>12</number>
-               </property>
-               <item>
-                <widget class="QLabel" name="lblHarcamaKategorileri_2">
-                 <property name="font">
-                  <font>
-                   <pointsize>12</pointsize>
-                   <weight>75</weight>
-                   <italic>false</italic>
-                   <bold>true</bold>
-                  </font>
-                 </property>
-                 <property name="text">
-                  <string>Harcama Kategorileri</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QWidget" name="wgtHarcamaGrafigi" native="true"/>
-               </item>
-              </layout>
-             </widget>
+              <item>
+               <layout class="QVBoxLayout" name="lytPanelSol">
+                <property name="spacing">
+                 <number>20</number>
+                </property>
+                <item>
+                 <widget class="QFrame" name="frmSonIslemler">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>200</height>
+                   </size>
+                  </property>
+                  <property name="frameShape">
+                   <enum>QFrame::StyledPanel</enum>
+                  </property>
+                  <property name="frameShadow">
+                   <enum>QFrame::Raised</enum>
+                  </property>
+                  <layout class="QVBoxLayout" name="verticalLayout">
+                   <property name="leftMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>12</number>
+                   </property>
+                   <item>
+                    <widget class="QFrame" name="frame">
+                     <property name="frameShape">
+                      <enum>QFrame::StyledPanel</enum>
+                     </property>
+                     <property name="frameShadow">
+                      <enum>QFrame::Raised</enum>
+                     </property>
+                     <layout class="QHBoxLayout" name="horizontalLayout_3">
+                      <item>
+                       <widget class="QLabel" name="lblSonIslemler">
+                        <property name="font">
+                         <font>
+                          <pointsize>12</pointsize>
+                          <weight>75</weight>
+                          <bold>true</bold>
+                         </font>
+                        </property>
+                        <property name="text">
+                         <string>Son 5 İşlem</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="horizontalSpacer">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>0</width>
+                          <height>17</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                      <item>
+                       <widget class="QPushButton" name="btnYeniIslem">
+                        <property name="text">
+                         <string> + Yeni İşlem</string>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QTableWidget" name="tblSonIslemler">
+                     <property name="editTriggers">
+                      <set>QAbstractItemView::NoEditTriggers</set>
+                     </property>
+                     <property name="alternatingRowColors">
+                      <bool>true</bool>
+                     </property>
+                     <property name="showGrid">
+                      <bool>false</bool>
+                     </property>
+                     <attribute name="horizontalHeaderStretchLastSection">
+                      <bool>false</bool>
+                     </attribute>
+                     <attribute name="verticalHeaderVisible">
+                      <bool>false</bool>
+                     </attribute>
+                     <column>
+                      <property name="text">
+                       <string>Tarih</string>
+                      </property>
+                     </column>
+                     <column>
+                      <property name="text">
+                       <string>Açıklama</string>
+                      </property>
+                     </column>
+                     <column>
+                      <property name="text">
+                       <string>Kategori</string>
+                      </property>
+                     </column>
+                     <column>
+                      <property name="text">
+                       <string>Tutar</string>
+                      </property>
+                     </column>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QFrame" name="frmHarcamaGrafigi">
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>200</height>
+                   </size>
+                  </property>
+                  <property name="frameShape">
+                   <enum>QFrame::StyledPanel</enum>
+                  </property>
+                  <property name="frameShadow">
+                   <enum>QFrame::Raised</enum>
+                  </property>
+                  <layout class="QVBoxLayout" name="verticalLayout_4">
+                   <property name="leftMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>16</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>12</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="lblHarcamaKategorileri_2">
+                     <property name="font">
+                      <font>
+                       <pointsize>12</pointsize>
+                       <weight>75</weight>
+                       <italic>false</italic>
+                       <bold>true</bold>
+                      </font>
+                     </property>
+                     <property name="text">
+                      <string>Harcama Kategorileri</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QWidget" name="wgtHarcamaGrafigi" native="true">
+                     <layout class="QVBoxLayout" name="lytHarcamaGrafigi">
+                      <property name="leftMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="topMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="rightMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="bottomMargin">
+                       <number>0</number>
+                      </property>
+                     </layout>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QVBoxLayout" name="lytPanelSag" stretch="0,0,1">
+                <property name="spacing">
+                 <number>20</number>
+                </property>
+                <item>
+                 <widget class="QFrame" name="frmPanelTakvim">
+                  <layout class="QVBoxLayout" name="lytPanelTakvim">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="lblTakvimBaslik">
+                     <property name="text">
+                      <string>Takvim</string>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="HatirlaticiTakvimi" name="calPanelTakvimi">
+                     <property name="locale">
+                      <locale language="Turkish" country="Turkey"/>
+                     </property>
+                     <property name="firstDayOfWeek">
+                      <enum>Qt::Monday</enum>
+                     </property>
+                     <property name="verticalHeaderFormat">
+                      <enum>QCalendarWidget::NoVerticalHeader</enum>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QFrame" name="frmPanelBildirimler">
+                  <layout class="QVBoxLayout" name="lytPanelBildirimler">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>12</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>12</number>
+                   </property>
+                   <item>
+                    <layout class="QHBoxLayout" name="lytBildirimBaslik" stretch="1,0">
+                     <item>
+                      <widget class="QLabel" name="lblBildirimBaslik">
+                       <property name="text">
+                        <string>Bildirimler</string>
+                       </property>
+                      </widget>
+                     </item>
+                     <item>
+                      <widget class="QToolButton" name="btnHatirlaticiMenu">
+                       <property name="minimumSize">
+                        <size>
+                         <width>28</width>
+                         <height>28</height>
+                        </size>
+                       </property>
+                       <property name="cursor">
+                        <cursorShape>PointingHandCursor</cursorShape>
+                       </property>
+                       <property name="focusPolicy">
+                        <enum>Qt::StrongFocus</enum>
+                       </property>
+                       <property name="accessibleName">
+                        <string>Hatırlatıcı menüsü</string>
+                       </property>
+                       <property name="text">
+                        <string>+</string>
+                       </property>
+                       <property name="icon">
+                        <iconset resource="islem_kaydi_simgeler.qrc">
+                         <normaloff>:/hatirlatici/arti.png</normaloff>:/hatirlatici/arti.png</iconset>
+                       </property>
+                       <property name="iconSize">
+                        <size>
+                         <width>14</width>
+                         <height>14</height>
+                        </size>
+                       </property>
+                       <property name="popupMode">
+                        <enum>QToolButton::InstantPopup</enum>
+                       </property>
+                      </widget>
+                     </item>
+                    </layout>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="lblBildirimDurumu">
+                     <property name="text">
+                      <string>Henüz hatırlatıcı yok.</string>
+                     </property>
+                     <property name="wordWrap">
+                      <bool>true</bool>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <layout class="QVBoxLayout" name="lytHatirlaticiKartlari">
+                     <property name="spacing">
+                      <number>8</number>
+                     </property>
+                    </layout>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="spcPanelSagAlt">
+                  <property name="orientation">
+                   <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>0</width>
+                    <height>0</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+              </item>
+             </layout>
             </item>
-           </layout>
-          </item>
-          <item>
-           <layout class="QVBoxLayout" name="lytPanelSag" stretch="0,0,1">
-            <property name="spacing">
-             <number>20</number>
-            </property>
             <item>
-             <widget class="QFrame" name="frmPanelTakvim">
-              <layout class="QVBoxLayout" name="lytPanelTakvim">
-               <property name="spacing">
-                <number>8</number>
-               </property>
-               <item>
-                <widget class="QLabel" name="lblTakvimBaslik">
-                 <property name="text">
-                  <string>Takvim</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="HatirlaticiTakvimi" name="calPanelTakvimi">
-                 <property name="locale">
-                  <locale language="Turkish" country="Turkey"/>
-                 </property>
-                 <property name="firstDayOfWeek">
-                  <enum>Qt::Monday</enum>
-                 </property>
-                 <property name="verticalHeaderFormat">
-                  <enum>QCalendarWidget::NoVerticalHeader</enum>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </widget>
-            </item>
-            <item>
-             <widget class="QFrame" name="frmPanelBildirimler">
-              <layout class="QVBoxLayout" name="lytPanelBildirimler">
-               <property name="spacing">
-                <number>8</number>
-               </property>
-               <property name="topMargin">
-                <number>12</number>
-               </property>
-               <property name="bottomMargin">
-                <number>12</number>
-               </property>
-               <item>
-                <layout class="QHBoxLayout" name="lytBildirimBaslik" stretch="1,0">
-                 <item>
-                  <widget class="QLabel" name="lblBildirimBaslik">
-                   <property name="text">
-                    <string>Bildirimler</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QToolButton" name="btnHatirlaticiMenu">
-                   <property name="minimumSize">
-                    <size>
-                     <width>28</width>
-                     <height>28</height>
-                    </size>
-                   </property>
-                   <property name="cursor">
-                    <cursorShape>PointingHandCursor</cursorShape>
-                   </property>
-                   <property name="focusPolicy">
-                    <enum>Qt::StrongFocus</enum>
-                   </property>
-                   <property name="accessibleName">
-                    <string>Hatırlatıcı menüsü</string>
-                   </property>
-                   <property name="text">
-                    <string>+</string>
-                   </property>
-                   <property name="iconSize">
-                    <size>
-                     <width>14</width>
-                     <height>14</height>
-                    </size>
-                   </property>
-                   <property name="popupMode">
-                    <enum>QToolButton::InstantPopup</enum>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-               <item>
-                <widget class="QLabel" name="lblBildirimDurumu">
-                 <property name="text">
-                  <string>Henüz hatırlatıcı yok.</string>
-                 </property>
-                 <property name="wordWrap">
-                  <bool>true</bool>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <layout class="QVBoxLayout" name="lytHatirlaticiKartlari">
-                 <property name="spacing">
-                  <number>8</number>
-                 </property>
-                </layout>
-               </item>
-              </layout>
-             </widget>
-            </item>
-            <item>
-             <spacer name="spcPanelSagAlt">
+             <spacer name="verticalSpacer">
               <property name="orientation">
                <enum>Qt::Vertical</enum>
               </property>
               <property name="sizeHint" stdset="0">
                <size>
-                <width>0</width>
+                <width>20</width>
                 <height>0</height>
                </size>
               </property>
              </spacer>
             </item>
            </layout>
-          </item>
-         </layout>
+          </widget>
+         </widget>
         </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="sayfaGelirGiderAlani">
+       <layout class="QVBoxLayout" name="lytGelirGiderSayfasi">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
         <item>
-         <spacer name="verticalSpacer">
-          <property name="orientation">
-           <enum>Qt::Vertical</enum>
+         <widget class="QScrollArea" name="scrGelirGider">
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
           </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>20</width>
-            <height>0</height>
-           </size>
+          <property name="verticalScrollBarPolicy">
+           <enum>Qt::ScrollBarAlwaysOn</enum>
           </property>
-         </spacer>
+          <property name="widgetResizable">
+           <bool>true</bool>
+          </property>
+          <widget class="QWidget" name="wgtGelirGiderIcerik"/>
+         </widget>
         </item>
        </layout>
       </widget>
@@ -1059,6 +1196,8 @@ QLabel#lblGiderTutar { color: #943B54; }</string>
    <header>hatirlaticilar</header>
   </customwidget>
  </customwidgets>
- <resources/>
+ <resources>
+  <include location="islem_kaydi_simgeler.qrc"/>
+ </resources>
  <connections/>
 </ui>

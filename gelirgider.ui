@@ -377,7 +377,31 @@ font: bold 13px &quot;Segoe UI&quot;;</string>
            </layout>
           </widget>
          </item>
+         <item row="0" column="0">
+          <widget class="QToolButton" name="btnProfilMenu">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="focusPolicy">
+            <enum>Qt::StrongFocus</enum>
+           </property>
+           <property name="accessibleName">
+            <string>Profil menüsü</string>
+           </property>
+           <property name="popupMode">
+            <enum>QToolButton::InstantPopup</enum>
+           </property>
+          </widget>
+         </item>
         </layout>
+        <zorder>wgtProfilIcerik</zorder>
+        <zorder>btnProfilMenu</zorder>
        </widget>
       </item>
      </layout>

@@ -3,7 +3,7 @@ from pathlib import Path
 
 from PyQt5 import uic
 from PyQt5.QtCore import QDate, QLocale, QPointF, Qt
-from PyQt5.QtGui import QColor, QFont, QIcon, QPainter, QPen, QPixmap, QTextCharFormat
+from PyQt5.QtGui import QColor, QFont, QIcon, QPainter, QPixmap, QTextCharFormat
 from PyQt5.QtWidgets import (
     QCalendarWidget,
     QDialog,
@@ -28,21 +28,6 @@ TURKCE = QLocale(QLocale.Turkish, QLocale.Turkey)
 def renk_simgesi(renk):
     simge = QPixmap(12, 12)
     simge.fill(QColor(RENKLER[renk][0]))
-    return QIcon(simge)
-
-
-def arti_simgesi():
-    simge = QPixmap(28, 28)
-    simge.setDevicePixelRatio(2)
-    simge.fill(Qt.transparent)
-    cizim = QPainter(simge)
-    cizim.setRenderHint(QPainter.Antialiasing)
-    kalem = QPen(QColor("#50354B"), 1.6)
-    kalem.setCapStyle(Qt.RoundCap)
-    cizim.setPen(kalem)
-    cizim.drawLine(3, 7, 11, 7)
-    cizim.drawLine(7, 3, 7, 11)
-    cizim.end()
     return QIcon(simge)
 
 
@@ -85,16 +70,11 @@ class HatirlaticiFormu(QDialog):
 
         self.btnHatirlaticiKaydet.clicked.connect(self.kaydet)
         self.btnHatirlaticiVazgec.clicked.connect(self.formdan_cik)
-        self.btnHatirlaticiListeKapat.clicked.connect(self.reject)
         self.btnSeciliHatirlaticiyiDuzenle.clicked.connect(self.seciliyi_duzenle)
         self.btnSeciliHatirlaticiyiSil.clicked.connect(self.seciliyi_sil)
         self.lstHatirlaticilar.itemActivated.connect(self.seciliyi_duzenle)
 
         if kayitlar is None:
-            self.stkHatirlatici.setCurrentWidget(self.sayfaHatirlaticiForm)
-            self.setWindowTitle("Yeni Hatırlatıcı")
-            self.lblHatirlaticiFormBasligi.setText("Yeni Hatırlatıcı")
-            self.btnHatirlaticiKaydet.setDefault(True)
             self.txtHatirlaticiAdi.setFocus()
         else:
             for indeks, (baslik, tarih, renk) in sorted(
@@ -174,7 +154,6 @@ class Hatirlaticilar:
         menu.addAction("Hatırlatıcı ekle", self.ekle)
         self.duzenle_eylemi = menu.addAction("Hatırlatıcıları düzenle", self.duzenle)
         self.duzenle_eylemi.setEnabled(False)
-        pencere.btnHatirlaticiMenu.setIcon(arti_simgesi())
         pencere.btnHatirlaticiMenu.setMenu(menu)
 
     def ekle(self):

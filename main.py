@@ -27,7 +27,7 @@ if __name__ == "__main__":
         gelir_gider.tabloyu_doldur()
 
     def paneli_yenile():
-        sayfalar.setCurrentWidget(pencere.scrPanelIcerik)
+        sayfalar.setCurrentWidget(pencere.sayfaGostergePaneli)
         yenile(pencere, islemler)
         pencere.statusBar().showMessage("Gösterge paneli yenilendi.", 2500)
 
