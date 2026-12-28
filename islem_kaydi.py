@@ -6,7 +6,7 @@ from PyQt5.QtCore import QDate
 from PyQt5.QtWidgets import QDialog, QMessageBox
 
 import islem_kaydi_simgeler_rc  # Ok simgelerini Qt kaynaklarına kaydeder.
-from kategoriler import kategori_ekle, kategorileri_hazirla
+from kategoriler import kategori_adlari, kategori_ekle, kategorileri_hazirla
 
 
 def islem_olustur(tarih, aciklama, kategori, tur, tutar_metni):
@@ -44,22 +44,30 @@ class IslemFormu(QDialog):
         ui_yolu = Path(__file__).resolve().with_suffix(".ui")
         uic.loadUi(str(ui_yolu), self)
         self.dtIslemTarihi.setDate(QDate.currentDate())
-        self.cmbKategori.addItems(self.kategoriler)
+        self.kategori_bos_secimi = self.cmbKategori.itemText(0)
+        self.kategorileri_guncelle()
 
+        self.cmbIslemTuru.currentIndexChanged.connect(self.kategorileri_guncelle)
         self.btnKategoriEkle.clicked.connect(self.kategori_ekle)
         self.btnIslemKaydet.clicked.connect(self.kaydet)
         self.btnIslemSil.hide() #yalnızca düzenleme modunda gösterilecek.
         self.btnIslemSil.clicked.connect(self.silme_onayi_al)
 
+    def kategorileri_guncelle(self):
+        kutu = self.cmbKategori
+        secilen = kutu.currentData()
+        kutu.clear()
+        kutu.addItem(self.kategori_bos_secimi)
+        tur = self.cmbIslemTuru.currentText().lower()
+        for ad in kategori_adlari(self.kategoriler, tur):
+            kutu.addItem(ad, ad)
+        kutu.setCurrentIndex(max(0, kutu.findData(secilen)))
+
     def kategori_ekle(self):
-        ad = kategori_ekle(self, self.kategoriler)
-        if ad is None:
-            return
-
-        if self.cmbKategori.findText(ad) == -1:
-            self.cmbKategori.addItem(ad)
-
-        self.cmbKategori.setCurrentText(ad)
+        ad = kategori_ekle(self, self.kategoriler, self.cmbIslemTuru.currentText().lower())
+        if ad is not None:
+            self.kategorileri_guncelle()
+            self.cmbKategori.setCurrentIndex(self.cmbKategori.findData(ad))
 
     def duzenlemeye_hazirla(self, islem):
         tarih, aciklama, kategori, tur, tutar = islem[:5]
@@ -74,14 +82,12 @@ class IslemFormu(QDialog):
         self.dtIslemTarihi.setDate(QDate.fromString(tarih, "dd.MM.yyyy"))
         self.txtAciklama.setText(aciklama)
 
-        if self.cmbKategori.findText(kategori) == -1:
-            self.cmbKategori.addItem(kategori)
-
-        self.cmbKategori.setCurrentText(kategori)
-    
+        if self.cmbKategori.findData(kategori) == -1:
+            self.cmbKategori.addItem(kategori, kategori)
+        self.cmbKategori.setCurrentIndex(self.cmbKategori.findData(kategori))
 
     def kaydet(self):
-        kategori = self.cmbKategori.currentText() if self.cmbKategori.currentIndex() > 0 else None
+        kategori = self.cmbKategori.currentData()
         try:
             self.yeni_islem = islem_olustur(
                 self.dtIslemTarihi.date(),

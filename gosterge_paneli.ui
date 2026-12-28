@@ -99,7 +99,9 @@ QPushButton#btnAnalizRapor {
 }
 
 QPushButton#btnGostergePaneli:checked,
-QPushButton#btnGelirGider:checked {
+QPushButton#btnGelirGider:checked,
+QPushButton#btnButceKategoriler:checked,
+QPushButton#btnAnalizRapor:checked {
     background-color: #50354B;
     border-color: #704C66;
     color: #FFFFFF;
@@ -181,6 +183,12 @@ QPushButton#btnAnalizRapor:focus {
        </item>
        <item>
         <widget class="QPushButton" name="btnButceKategoriler">
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
          <property name="text">
           <string>Bütçe ve Kategoriler</string>
          </property>
@@ -188,6 +196,12 @@ QPushButton#btnAnalizRapor:focus {
        </item>
        <item>
         <widget class="QPushButton" name="btnAnalizRapor">
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
          <property name="text">
           <string>Analiz ve Rapor</string>
          </property>
@@ -211,6 +225,78 @@ QPushButton#btnAnalizRapor:focus {
     </item>
     <item>
      <widget class="QStackedWidget" name="stkSayfalar">
+      <property name="styleSheet">
+       <string notr="true">QWidget[finansSayfasi="true"] {
+    background: #FBF6F9;
+    color: #402539;
+    font: 14px "Segoe UI";
+}
+
+QWidget[finansSayfasi="true"] QLabel#lblSayfaBaslik {
+    color: #402539;
+    font: bold 26px "Georgia";
+}
+
+QWidget[finansSayfasi="true"] QLabel[bolumBasligi="true"] {
+    font-weight: bold;
+}
+
+QWidget[finansSayfasi="true"] QFrame[ozetKarti="true"] {
+    background: white;
+    border: 1px solid #E7D7E2;
+    border-radius: 10px;
+}
+
+QWidget[finansSayfasi="true"] QLabel[raporTutari="true"] {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+QWidget[finansSayfasi="true"] QLabel#lblRaporGelir { color: #246348; }
+QWidget[finansSayfasi="true"] QLabel#lblRaporGider { color: #943B54; }
+
+QWidget[finansSayfasi="true"] QTableWidget {
+    background: white;
+    alternate-background-color: #FBF6F9;
+    color: #402539;
+    gridline-color: #EEE2EA;
+    border: 1px solid #E7D7E2;
+    selection-background-color: #F0D9E7;
+    selection-color: #402539;
+}
+
+QWidget[finansSayfasi="true"] QHeaderView::section {
+    background: #F3E7F0;
+    color: #402539;
+    padding: 6px;
+    border: none;
+    font-weight: bold;
+}
+
+QWidget[finansSayfasi="true"] QPushButton,
+QWidget[finansSayfasi="true"] QDateEdit {
+    background: white;
+    color: #402539;
+    border: 1px solid #CFB4C7;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+QWidget[finansSayfasi="true"] QDateEdit {
+    min-width: 140px;
+}
+
+QWidget[finansSayfasi="true"] QPushButton:hover,
+QWidget[finansSayfasi="true"] QPushButton:focus,
+QWidget[finansSayfasi="true"] QDateEdit:focus {
+    border-color: #8D567D;
+}
+
+QWidget[finansSayfasi="true"] QPushButton:disabled {
+    color: #796D75;
+    background: #F2ECF0;
+}</string>
+      </property>
       <property name="currentIndex">
        <number>0</number>
       </property>

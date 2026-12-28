@@ -31,6 +31,24 @@ def para_yazisi(tutar):
     return f"{tutar:.2f} TL".replace(".", ",")
 
 
+def aylik_ozet(islemler, ay):
+    gelir = 0
+    gider = 0
+    kategori_giderleri = {}
+    for islem in islemler:
+        tarih = islem_tarihi(islem)
+        if tarih.year() != ay.year() or tarih.month() != ay.month():
+            continue
+
+        kategori, tur, tutar = islem[2:5]
+        if tur == "gelir":
+            gelir += tutar
+        elif tur == "gider":
+            gider += tutar
+            kategori_giderleri[kategori] = kategori_giderleri.get(kategori, 0) + tutar
+    return gelir, gider, kategori_giderleri
+
+
 def yildizli_mi(islem):
     # Yıldız, işlem bilgilerinden sonra gelen isteğe bağlı altıncı alandır.
     return len(islem) > 5 and islem[5]

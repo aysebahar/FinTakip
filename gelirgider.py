@@ -11,7 +11,7 @@ from PyQt5.QtWidgets import (
 import islem_kaydi_simgeler_rc  # Açılır kutuların ok simgelerini yükler.
 from islem_kaydi import islem_olustur
 from islemler import islem_tarihi, tablo_satirlarini_yaz, tarih_sirasina_diz, yildizli_mi
-from kategoriler import kategori_ekle
+from kategoriler import kategori_adlari, kategori_ekle
 
 
 def arama_metni(metin):
@@ -66,9 +66,11 @@ class GelirGider(QWidget):
         self.filtre_tarihlerini_ayarla()
         self.dtYeniIslemTarihi.setDate(QDate.currentDate())
         self.kategorileri_guncelle()
+        self.cmbFiltreTur.currentIndexChanged.connect(self.filtre_kategorilerini_guncelle)
         self.cmbFiltreKategori.currentIndexChanged.connect(self.kategori_secimini_hatirla)
         self.cmbFiltreKategori.activated.connect(self.kategori_eklemeyi_ac)
         self.btnFiltrele.clicked.connect(self.filtreyi_uygula)
+        self.btnYeniGelir.toggled.connect(self.yeni_islem_kategorilerini_guncelle)
         self.btnYeniKategoriEkle.clicked.connect(self.formdan_kategori_ekle)
         self.btnYeniIslemKaydet.clicked.connect(self.yeni_islemi_kaydet)
         self.txtIslemAra.textChanged.connect(self.tabloyu_doldur)
@@ -93,17 +95,40 @@ class GelirGider(QWidget):
         self.dtBitis.setDate(max(tarihler, default=bugun))
 
     def kategorileri_guncelle(self):
-        self.kategori_kutusunu_doldur(
-            self.cmbFiltreKategori, "Tümü", self.secilen_kategori, yeni_kategori_secimi=True
-        )
-        kutu = self.cmbYeniKategori
-        self.kategori_kutusunu_doldur(kutu, "Kategori seç", kutu.currentData())
+        self.filtre_kategorilerini_guncelle()
+        self.yeni_islem_kategorilerini_guncelle()
 
-    def kategori_kutusunu_doldur(self, kutu, ilk_secenek, secilen, yeni_kategori_secimi=False):
+        if self.aktif_filtre is not None:
+            baslangic, bitis, kategori, tur = self.aktif_filtre
+            if kategori is not None and kategori not in kategori_adlari(self.kategoriler, tur):
+                self.aktif_filtre = (baslangic, bitis, None, tur)
+                self.tabloyu_doldur()
+
+    def filtre_kategorilerini_guncelle(self):
+        tur = self.filtre_turu()
+        if self.secilen_kategori not in kategori_adlari(self.kategoriler, tur):
+            self.secilen_kategori = None
+        self.kategori_kutusunu_doldur(
+            self.cmbFiltreKategori, "Tümü", self.secilen_kategori,
+            yeni_kategori_secimi=True, tur=tur,
+        )
+
+    def yeni_islem_turu(self):
+        return "gelir" if self.btnYeniGelir.isChecked() else "gider"
+
+    def yeni_islem_kategorilerini_guncelle(self):
+        kutu = self.cmbYeniKategori
+        self.kategori_kutusunu_doldur(
+            kutu, "Kategori seç", kutu.currentData(), tur=self.yeni_islem_turu()
+        )
+
+    def kategori_kutusunu_doldur(
+        self, kutu, ilk_secenek, secilen, yeni_kategori_secimi=False, tur=None
+    ):
         onceki_durum = kutu.blockSignals(True)
         kutu.clear()
         kutu.addItem(ilk_secenek)
-        for kategori in self.kategoriler:
+        for kategori in kategori_adlari(self.kategoriler, tur):
             kutu.addItem(kategori, kategori)
         if yeni_kategori_secimi:
             kutu.addItem("+ Yeni kategori…")
@@ -119,17 +144,17 @@ class GelirGider(QWidget):
 
     def kategori_eklemeyi_ac(self, sira):
         if sira == self.cmbFiltreKategori.count() - 1:
-            kategori_ekle(self, self.kategoriler)
+            kategori_ekle(self, self.kategoriler, self.filtre_turu())
             self.kategorileri_guncelle()
 
     def formdan_kategori_ekle(self):
-        kategori = kategori_ekle(self, self.kategoriler)
+        kategori = kategori_ekle(self, self.kategoriler, self.yeni_islem_turu())
         if kategori is not None:
             self.kategorileri_guncelle()
             self.cmbYeniKategori.setCurrentIndex(self.cmbYeniKategori.findData(kategori))
 
     def yeni_islemi_kaydet(self):
-        tur = "gelir" if self.btnYeniGelir.isChecked() else "gider"
+        tur = self.yeni_islem_turu()
         try:
             islem = islem_olustur(
                 self.dtYeniIslemTarihi.date(),
@@ -149,6 +174,11 @@ class GelirGider(QWidget):
         self.dtYeniIslemTarihi.setDate(QDate.currentDate())
         self.lblYeniIslemDurumu.setText("İşlem kaydedildi.")
 
+    def filtre_turu(self):
+        if self.cmbFiltreTur.currentIndex() > 0:
+            return self.cmbFiltreTur.currentText().lower()
+        return None
+
     def filtreyi_uygula(self):
         baslangic = self.dtBaslangic.date()
         bitis = self.dtBitis.date()
@@ -158,11 +188,7 @@ class GelirGider(QWidget):
             )
             return
 
-        tur = None
-        if self.cmbFiltreTur.currentIndex() > 0:
-            tur = self.cmbFiltreTur.currentText().lower()
-
-        self.aktif_filtre = (baslangic, bitis, self.secilen_kategori, tur)
+        self.aktif_filtre = (baslangic, bitis, self.secilen_kategori, self.filtre_turu())
         self.tabloyu_doldur()
 
     def tarih_sirasini_degistir(self, eskiden_yeniye):

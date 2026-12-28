@@ -20,11 +20,13 @@ if __name__ == "__main__":
     pencere = pencereyi_hazirla()
     islemler = list(ORNEK_ISLEMLER)
     kategoriler = kategorileri_hazirla(islemler)
-    sayfalar, gelir_gider = sayfalari_hazirla(pencere, islemler, kategoriler)
+    sayfalar, gelir_gider, butce, analiz = sayfalari_hazirla(pencere, islemler, kategoriler)
 
     def ekranlari_yenile():
         yenile(pencere, islemler)
         gelir_gider.tabloyu_doldur()
+        butce.yenile()
+        analiz.yenile()
 
     def paneli_yenile():
         sayfalar.setCurrentWidget(pencere.sayfaGostergePaneli)

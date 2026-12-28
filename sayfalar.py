@@ -1,5 +1,7 @@
 from PyQt5.QtWidgets import QMenu
 
+from analiz_rapor import AnalizRapor
+from butce_kategoriler import ButceKategoriler
 from gelirgider import GelirGider
 
 
@@ -17,16 +19,27 @@ def sayfalari_hazirla(pencere, islemler, kategoriler):
     profil_menusunu_bagla(gelir_gider.btnProfilMenu)
 
     sayfalar = pencere.stkSayfalar
-    menu_dugmeleri = (pencere.btnGostergePaneli, pencere.btnGelirGider)
+    butce = ButceKategoriler(islemler, kategoriler)
+    analiz = AnalizRapor(islemler)
+    sayfalar.addWidget(butce)
+    sayfalar.addWidget(analiz)
+
+    butce.kategoriler_degisti.connect(gelir_gider.kategorileri_guncelle)
+
+    menu_dugmeleri = {
+        pencere.sayfaGostergePaneli: pencere.btnGostergePaneli,
+        pencere.sayfaGelirGiderAlani: pencere.btnGelirGider,
+        butce: pencere.btnButceKategoriler,
+        analiz: pencere.btnAnalizRapor,
+    }
+    for sayfa, dugme in menu_dugmeleri.items():
+        dugme.clicked.connect(lambda _tiklandi, sayfa=sayfa: sayfalar.setCurrentWidget(sayfa))
 
     def aktif_menuyu_guncelle(sayfa_no):
-        menu_dugmeleri[sayfa_no].setChecked(True)
+        aktif_sayfa = sayfalar.widget(sayfa_no)
+        menu_dugmeleri[aktif_sayfa].setChecked(True)
+        if aktif_sayfa is butce:
+            butce.yenile()
 
     sayfalar.currentChanged.connect(aktif_menuyu_guncelle)
-    pencere.btnGostergePaneli.clicked.connect(
-        lambda: sayfalar.setCurrentWidget(pencere.sayfaGostergePaneli)
-    )
-    pencere.btnGelirGider.clicked.connect(
-        lambda: sayfalar.setCurrentWidget(pencere.sayfaGelirGiderAlani)
-    )
-    return sayfalar, gelir_gider
+    return sayfalar, gelir_gider, butce, analiz

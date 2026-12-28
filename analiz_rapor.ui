@@ -1,0 +1,909 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AnalizRapor</class>
+ <widget class="QWidget" name="sayfaAnalizRapor">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>920</width>
+    <height>730</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#sayfaAnalizRapor,
+   QWidget#wgtRaporKaydirmaIcerigi,
+   QScrollArea#scrRapor {
+       background-color: #FBF6F9;
+       border: none;
+   }
+   
+   QLabel#lblSayfaBaslik {
+       color: #402539;
+       font: bold 26px "Georgia";
+   }
+   
+   QFrame[raporKarti="true"] {
+       background-color: #FFFFFF;
+       border: 1px solid #E6DCE4;
+       border-radius: 14px;
+   }
+   
+   QLabel[raporBolumu="true"] {
+       color: #382B36;
+       font: bold 16px "Segoe UI";
+   }
+   
+   QLabel[raporIkincil="true"],
+   QFrame#frmRaporFiltre QLabel {
+       color: #6C5264;
+       font: 13px "Segoe UI";
+   }
+   
+   QLabel[raporDegeri="true"] {
+       color: #402539;
+       font: bold 14px "Segoe UI";
+   }
+   
+   QLabel#lblRaporGelir { color: #246348; }
+   QLabel#lblRaporGider { color: #943B54; }
+   QLabel#lblRaporHata { color: #93354A; font: 13px "Segoe UI"; }
+   
+   QFrame#frmRaporFiltre QDateEdit,
+   QFrame#frmRaporFiltre QComboBox {
+       background-color: #FAF7F9;
+       color: #382B36;
+       border: 1px solid #E9DCE5;
+       border-radius: 8px;
+       padding: 5px 8px;
+       font: 13px "Segoe UI";
+   }
+   
+   QFrame#frmRaporFiltre QDateEdit:focus,
+   QFrame#frmRaporFiltre QComboBox:focus { border-color: #A87393; }
+   
+   QPushButton#btnAnalizEt {
+       background-color: #382B36;
+       color: white;
+       border: 1px solid #382B36;
+       border-radius: 8px;
+       padding: 6px 12px;
+       font: bold 13px "Segoe UI";
+   }
+   
+   QPushButton#btnAnalizEt:hover,
+   QPushButton#btnAnalizEt:focus { background-color: #50354B; }
+   
+   QPushButton#btnRaporCsv {
+       background-color: #FAF7F9;
+       color: #50354B;
+       border: 1px solid #DCCBD7;
+       border-radius: 8px;
+       padding: 6px 12px;
+       font: bold 13px "Segoe UI";
+   }
+   
+   QPushButton#btnRaporCsv:hover,
+   QPushButton#btnRaporCsv:focus { background-color: #F3E9F0; border-color: #A87393; }
+   
+   QTableWidget#tblKategoriGiderleri {
+       color: #402539;
+       background-color: #FFFFFF;
+       alternate-background-color: #FBF6F9;
+       border: none;
+       font: 13px "Segoe UI";
+   }
+   
+   QTableWidget#tblKategoriGiderleri QHeaderView::section {
+       background-color: #F3E9F0;
+       color: #624B5C;
+       border: none;
+       padding: 7px;
+       font: bold 12px "Segoe UI";
+   }
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="lytRaporSayfa">
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QScrollArea" name="scrRapor">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="wgtRaporKaydirmaIcerigi">
+      <layout class="QHBoxLayout" name="lytRaporGenislik" stretch="1,0">
+       <property name="sizeConstraint">
+        <enum>QLayout::SetMinAndMaxSize</enum>
+       </property>
+       <property name="leftMargin">
+        <number>24</number>
+       </property>
+       <property name="topMargin">
+        <number>24</number>
+       </property>
+       <property name="rightMargin">
+        <number>24</number>
+       </property>
+       <property name="bottomMargin">
+        <number>24</number>
+       </property>
+       <property name="spacing">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QWidget" name="wgtRaporGovde">
+         <property name="maximumSize">
+          <size>
+           <width>1220</width>
+           <height>16777215</height>
+          </size>
+         </property>
+         <layout class="QVBoxLayout" name="lytRaporGovde">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <property name="spacing">
+           <number>14</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblSayfaBaslik">
+            <property name="text">
+             <string>Analiz ve Rapor</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="frmRaporFiltre">
+            <property name="raporKarti" stdset="0">
+             <bool>true</bool>
+            </property>
+            <layout class="QVBoxLayout" name="lytRaporFiltre">
+             <property name="leftMargin">
+              <number>16</number>
+             </property>
+             <property name="topMargin">
+              <number>14</number>
+             </property>
+             <property name="rightMargin">
+              <number>16</number>
+             </property>
+             <property name="bottomMargin">
+              <number>14</number>
+             </property>
+             <property name="spacing">
+              <number>10</number>
+             </property>
+             <item>
+              <layout class="QHBoxLayout" name="lytRaporFiltreAlanlari" stretch="1,2">
+               <property name="spacing">
+                <number>12</number>
+               </property>
+               <item>
+                <layout class="QHBoxLayout" name="lytRaporTarihler" stretch="1,1">
+                 <item>
+                  <layout class="QVBoxLayout" name="RaporBaslangic">
+                   <property name="spacing">
+                    <number>4</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="lblRaporBaslangic">
+                     <property name="text">
+                      <string>Başlangıç tarihi</string>
+                     </property>
+                     <property name="buddy">
+                      <cstring>dtRaporBaslangic</cstring>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QDateEdit" name="dtRaporBaslangic">
+                     <property name="maximumSize">
+                      <size>
+                       <width>170</width>
+                       <height>16777215</height>
+                      </size>
+                     </property>
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>36</height>
+                      </size>
+                     </property>
+                     <property name="displayFormat">
+                      <string>dd.MM.yyyy</string>
+                     </property>
+                     <property name="calendarPopup">
+                      <bool>true</bool>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <layout class="QVBoxLayout" name="RaporBitis">
+                   <property name="spacing">
+                    <number>4</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="lblRaporBitis">
+                     <property name="text">
+                      <string>Bitiş tarihi</string>
+                     </property>
+                     <property name="buddy">
+                      <cstring>dtRaporBitis</cstring>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QDateEdit" name="dtRaporBitis">
+                     <property name="maximumSize">
+                      <size>
+                       <width>170</width>
+                       <height>16777215</height>
+                      </size>
+                     </property>
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>36</height>
+                      </size>
+                     </property>
+                     <property name="displayFormat">
+                      <string>dd.MM.yyyy</string>
+                     </property>
+                     <property name="calendarPopup">
+                      <bool>true</bool>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="lytRaporEylemleri" stretch="0,0,1,0">
+                 <item>
+                  <layout class="QVBoxLayout" name="RaporKategori">
+                   <property name="spacing">
+                    <number>4</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="lblRaporKategoriFiltre">
+                     <property name="text">
+                      <string>Kategori</string>
+                     </property>
+                     <property name="buddy">
+                      <cstring>cmbRaporKategori</cstring>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QComboBox" name="cmbRaporKategori">
+                     <property name="maximumSize">
+                      <size>
+                       <width>200</width>
+                       <height>16777215</height>
+                      </size>
+                     </property>
+                     <property name="minimumSize">
+                      <size>
+                       <width>125</width>
+                       <height>36</height>
+                      </size>
+                     </property>
+                     <property name="sizeAdjustPolicy">
+                      <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
+                     </property>
+                     <property name="minimumContentsLength">
+                      <number>10</number>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item alignment="Qt::AlignBottom">
+                  <widget class="QPushButton" name="btnAnalizEt">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>36</height>
+                    </size>
+                   </property>
+                   <property name="text">
+                    <string>Analiz Et</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="spcRaporEylemleri">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>0</width>
+                     <height>0</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item alignment="Qt::AlignBottom">
+                  <widget class="QPushButton" name="btnRaporCsv">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>36</height>
+                    </size>
+                   </property>
+                   <property name="text">
+                    <string>CSV Olarak Dışa Aktar</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblRaporHata">
+            <property name="text">
+             <string></string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="lytRaporKarsilastirma" stretch="3,1">
+            <property name="spacing">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QFrame" name="frmRaporCubuk">
+              <property name="raporKarti" stdset="0">
+               <bool>true</bool>
+              </property>
+              <layout class="QVBoxLayout" name="lytRaporCubuk">
+               <property name="leftMargin">
+                <number>16</number>
+               </property>
+               <property name="topMargin">
+                <number>14</number>
+               </property>
+               <property name="rightMargin">
+                <number>16</number>
+               </property>
+               <property name="bottomMargin">
+                <number>14</number>
+               </property>
+               <property name="spacing">
+                <number>10</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lblRaporCubukBaslik">
+                 <property name="text">
+                  <string>Gelir / Gider Karşılaştırması</string>
+                 </property>
+                 <property name="raporBolumu" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="AylikGelirGiderGrafigi" name="grafikRaporCubuk">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>225</height>
+                  </size>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="frmRaporOzet">
+              <property name="minimumSize">
+               <size>
+                <width>245</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="raporKarti" stdset="0">
+               <bool>true</bool>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>355</width>
+                <height>16777215</height>
+               </size>
+              </property>
+              <layout class="QVBoxLayout" name="lytRaporOzet">
+               <property name="leftMargin">
+                <number>16</number>
+               </property>
+               <property name="topMargin">
+                <number>14</number>
+               </property>
+               <property name="rightMargin">
+                <number>16</number>
+               </property>
+               <property name="bottomMargin">
+                <number>14</number>
+               </property>
+               <property name="spacing">
+                <number>10</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lblRaporOzetBaslik">
+                 <property name="text">
+                  <string>İstatistiksel Özet</string>
+                 </property>
+                 <property name="raporBolumu" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblRaporAralik">
+                 <property name="text">
+                  <string></string>
+                 </property>
+                 <property name="raporIkincil" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QGridLayout" name="lytRaporIstatistik">
+                 <property name="horizontalSpacing">
+                  <number>8</number>
+                 </property>
+                 <property name="verticalSpacing">
+                  <number>12</number>
+                 </property>
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="lblRaporGelirBaslik">
+                   <property name="text">
+                    <string>Toplam gelir</string>
+                   </property>
+                   <property name="raporIkincil" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLabel" name="lblRaporGelir">
+                   <property name="text">
+                    <string>—</string>
+                   </property>
+                   <property name="raporDegeri" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="lblRaporGiderBaslik">
+                   <property name="text">
+                    <string>Toplam gider</string>
+                   </property>
+                   <property name="raporIkincil" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QLabel" name="lblRaporGider">
+                   <property name="text">
+                    <string>—</string>
+                   </property>
+                   <property name="raporDegeri" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="lblRaporBakiyeBaslik">
+                   <property name="text">
+                    <string>Net tasarruf</string>
+                   </property>
+                   <property name="raporIkincil" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QLabel" name="lblRaporBakiye">
+                   <property name="text">
+                    <string>—</string>
+                   </property>
+                   <property name="raporDegeri" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="0">
+                  <widget class="QLabel" name="lblRaporOrtalamaBaslik">
+                   <property name="text">
+                    <string>Aylık ort. gider</string>
+                   </property>
+                   <property name="raporIkincil" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="1">
+                  <widget class="QLabel" name="lblRaporOrtalama">
+                   <property name="text">
+                    <string>—</string>
+                   </property>
+                   <property name="raporDegeri" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="4" column="0">
+                  <widget class="QLabel" name="lblRaporKategoriBaslik">
+                   <property name="text">
+                    <string>En büyük kategori</string>
+                   </property>
+                   <property name="raporIkincil" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="4" column="1">
+                  <widget class="QLabel" name="lblRaporKategori">
+                   <property name="text">
+                    <string>—</string>
+                   </property>
+                   <property name="raporDegeri" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="5" column="0">
+                  <widget class="QLabel" name="lblRaporTasarrufBaslik">
+                   <property name="text">
+                    <string>Tasarruf oranı</string>
+                   </property>
+                   <property name="raporIkincil" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="5" column="1">
+                  <widget class="QLabel" name="lblRaporTasarruf">
+                   <property name="text">
+                    <string>—</string>
+                   </property>
+                   <property name="raporDegeri" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="6" column="0">
+                  <widget class="QLabel" name="lblRaporIslemSayisiBaslik">
+                   <property name="text">
+                    <string>İşlem sayısı</string>
+                   </property>
+                   <property name="raporIkincil" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="6" column="1">
+                  <widget class="QLabel" name="lblRaporIslemSayisi">
+                   <property name="text">
+                    <string>—</string>
+                   </property>
+                   <property name="raporDegeri" stdset="0">
+                    <bool>true</bool>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <spacer name="spcRaporOzet">
+                 <property name="orientation">
+                  <enum>Qt::Vertical</enum>
+                 </property>
+                 <property name="sizeType">
+                  <enum>QSizePolicy::Expanding</enum>
+                 </property>
+                 <property name="sizeHint">
+                  <size>
+                   <width>0</width>
+                   <height>0</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="lytRaporDagilim" stretch="1,2">
+            <property name="spacing">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QFrame" name="frmRaporPasta">
+              <property name="raporKarti" stdset="0">
+               <bool>true</bool>
+              </property>
+              <layout class="QVBoxLayout" name="lytRaporPasta">
+               <property name="leftMargin">
+                <number>16</number>
+               </property>
+               <property name="topMargin">
+                <number>14</number>
+               </property>
+               <property name="rightMargin">
+                <number>16</number>
+               </property>
+               <property name="bottomMargin">
+                <number>14</number>
+               </property>
+               <property name="spacing">
+                <number>10</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lblRaporPastaBaslik">
+                 <property name="text">
+                  <string>Gider Dağılımı</string>
+                 </property>
+                 <property name="raporBolumu" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="KategoriGiderGrafigi" name="grafikRaporPasta">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>200</height>
+                  </size>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="frmRaporKategori">
+              <property name="raporKarti" stdset="0">
+               <bool>true</bool>
+              </property>
+              <layout class="QVBoxLayout" name="lytRaporKategori">
+               <property name="leftMargin">
+                <number>16</number>
+               </property>
+               <property name="topMargin">
+                <number>14</number>
+               </property>
+               <property name="rightMargin">
+                <number>16</number>
+               </property>
+               <property name="bottomMargin">
+                <number>14</number>
+               </property>
+               <property name="spacing">
+                <number>10</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lblKategoriGiderleri">
+                 <property name="text">
+                  <string>Kategoriye Göre Giderler</string>
+                 </property>
+                 <property name="raporBolumu" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lblRaporBos">
+                 <property name="text">
+                  <string>Bu tarih aralığında gider kaydı yok.</string>
+                 </property>
+                 <property name="raporIkincil" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QTableWidget" name="tblKategoriGiderleri">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>170</height>
+                  </size>
+                 </property>
+                 <property name="editTriggers">
+                  <set>QAbstractItemView::NoEditTriggers</set>
+                 </property>
+                 <property name="alternatingRowColors">
+                  <bool>true</bool>
+                 </property>
+                 <property name="showGrid">
+                  <bool>false</bool>
+                 </property>
+                 <property name="selectionMode">
+                  <enum>QAbstractItemView::NoSelection</enum>
+                 </property>
+                 <attribute name="verticalHeaderVisible">
+                  <bool>false</bool>
+                 </attribute>
+                 <column>
+                  <property name="text">
+                   <string>Kategori</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Harcama</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Gider Payı</string>
+                  </property>
+                 </column>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="spcRaporAlt">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Expanding</enum>
+            </property>
+            <property name="sizeHint">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="spcRaporSag">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Expanding</enum>
+         </property>
+         <property name="sizeHint">
+          <size>
+           <width>0</width>
+           <height>0</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>AylikGelirGiderGrafigi</class>
+   <extends>QWidget</extends>
+   <header>rapor_grafikleri</header>
+  </customwidget>
+  <customwidget>
+   <class>KategoriGiderGrafigi</class>
+   <extends>QWidget</extends>
+   <header>rapor_grafikleri</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
