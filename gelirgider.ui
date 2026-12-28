@@ -1,0 +1,770 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>sayfaGelirGider</class>
+ <widget class="QWidget" name="sayfaGelirGider">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>850</width>
+    <height>620</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#sayfaGelirGider {
+    background-color: #FAF7F9;
+}
+
+QLabel {
+    color: #6C5264;
+    font: 13px &quot;Segoe UI&quot;;
+}
+
+QLabel#lblGelirGiderBaslik {
+    color: #2D1E2B;
+    font: bold 28px &quot;Segoe UI&quot;;
+}
+
+QFrame#frmIslemFiltreleri,
+QFrame#frmIslemListesi,
+QFrame#frmYeniIslemAlani {
+    background-color: #FFFFFF;
+    border: 1px solid #E6DCE4;
+    border-radius: 14px;
+}
+
+QLabel#lblIslemKayitlariBaslik,
+QLabel#lblGelirGiderYeniIslemEkle {
+    color: #382B36;
+    font: bold 15px &quot;Segoe UI&quot;;
+}
+
+QDateEdit, QComboBox, QLineEdit {
+    background-color: #FAF7F9;
+    color: #382B36;
+    border: 1px solid #E9DCE5;
+    border-radius: 8px;
+    padding-left: 8px;
+    font: 13px &quot;Segoe UI&quot;;
+}
+
+QDateEdit:focus, QComboBox:focus, QLineEdit:focus {
+    border-color: #A87393;
+}
+
+QPushButton#btnFiltrele,
+QPushButton#btnYeniIslemKaydet {
+    background-color: #382B36;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font: bold 13px &quot;Segoe UI&quot;;
+}
+
+QPushButton#btnFiltrele:hover,
+QPushButton#btnYeniIslemKaydet:hover {
+    background-color: #50354B;
+}
+
+QPushButton#btnYeniGelir,
+QPushButton#btnYeniGider,
+QPushButton#btnYeniKategoriEkle,
+QPushButton#btnTarihSirasi {
+    color: #523E4E;
+    background-color: #FAF7F9;
+    border: 1px solid #E9DCE5;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font: 13px &quot;Segoe UI&quot;;
+}
+
+QPushButton#btnYeniGelir:checked,
+QPushButton#btnYeniGider:checked {
+    background-color: #F0DCE9;
+    border-color: #C8A7BC;
+}
+
+QPushButton#btnYeniGelir:hover,
+QPushButton#btnYeniGider:hover,
+QPushButton#btnYeniKategoriEkle:hover,
+QPushButton#btnTarihSirasi:hover,
+QPushButton#btnTarihSirasi:focus {
+    border-color: #A87393;
+}
+
+QPushButton#btnGelirGiderDuzenle,
+QPushButton#btnGelirGiderSil,
+QToolButton#btnGelirGiderYildiz {
+    color: #382B36;
+    background-color: #F5EEF3;
+    border: 1px solid #E6DCE4;
+    border-radius: 6px;
+}
+
+QPushButton#btnGelirGiderDuzenle:hover,
+QPushButton#btnGelirGiderDuzenle:focus,
+QPushButton#btnGelirGiderSil:hover,
+QPushButton#btnGelirGiderSil:focus,
+QToolButton#btnGelirGiderYildiz:hover,
+QToolButton#btnGelirGiderYildiz:focus {
+    border-color: #A87393;
+}
+
+QPushButton#btnGelirGiderSil {
+    color: #93354A;
+}
+
+QToolButton#btnGelirGiderYildiz {
+    font: 16px &quot;Segoe UI Symbol&quot;;
+}
+
+QToolButton#btnGelirGiderYildiz:checked {
+    color: #B77B00;
+    background-color: #FFF4D0;
+    border-color: #EBC968;
+}
+
+QTableWidget#tblGelirGider {
+    background-color: #FFFFFF;
+    alternate-background-color: #F8F1F6;
+    color: #382B36;
+    selection-background-color: #F0D6E4;
+    selection-color: #402539;
+    border: none;
+    font: 13px &quot;Segoe UI&quot;;
+}
+
+QTableWidget#tblGelirGider QHeaderView,
+QTableWidget#tblGelirGider QHeaderView::section {
+    background-color: #F5EEF3;
+}
+
+QTableWidget#tblGelirGider QHeaderView::section {
+    color: #5E4959;
+    border: none;
+    padding: 8px;
+}
+
+QFrame#frmPanelProfil {
+    background-color: #FFFFFF;
+    border: 1px solid #E9DCE5;
+    border-radius: 24px;
+}
+
+QToolButton#btnProfilMenu {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 24px;
+}
+
+QToolButton#btnProfilMenu:hover {
+    border-color: #C8A7BC;
+}
+
+QToolButton#btnProfilMenu:focus {
+    border-color: #A87393;
+}
+
+QToolButton#btnProfilMenu::menu-indicator {
+    image: none;
+    width: 0;
+    height: 0;
+}
+
+QLabel#lblProfilAdi {
+    color: #382B36;
+    font: bold 14px &quot;Segoe UI&quot;;
+}
+
+QLabel#lblProfilAltBaslik {
+    color: #765F70;
+    font: 11px &quot;Segoe UI&quot;;
+}
+
+QLabel#lblProfilMenuOku {
+    color: #765F70;
+    font: 12px &quot;Segoe UI Symbol&quot;;
+}
+
+QLabel#lblProfilAvatar {
+    background-color: #382B36;
+    color: #FFFFFF;
+    border-radius: 16px;
+    font: bold 13px &quot;Segoe UI&quot;;
+}
+
+QComboBox, QDateEdit {
+    padding-right: 29px;
+}
+
+QComboBox::drop-down, QDateEdit::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 27px;
+    border: none;
+    background: transparent;
+}
+
+QComboBox::down-arrow, QDateEdit::down-arrow {
+    image: url(:/islem_kaydi/ok-asagi.png);
+    width: 12px;
+    height: 8px;
+}
+
+QFrame#frmIslemFiltreleri QLabel {
+    font: 14px &quot;Segoe UI&quot;;
+}
+
+QLabel#lblIslemKayitlariBaslik,
+QLabel#lblGelirGiderYeniIslemEkle {
+    color: #382B36;
+    font: bold 20px &quot;Segoe UI&quot;;
+}
+</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout" stretch="0,0,1">
+   <property name="spacing">
+    <number>16</number>
+   </property>
+   <property name="leftMargin">
+    <number>28</number>
+   </property>
+   <property name="topMargin">
+    <number>26</number>
+   </property>
+   <property name="rightMargin">
+    <number>28</number>
+   </property>
+   <property name="bottomMargin">
+    <number>28</number>
+   </property>
+   <item>
+    <widget class="QWidget" name="wgtGelirGiderUst" native="true">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>61</height>
+      </size>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,0">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="lblGelirGiderBaslik">
+        <property name="styleSheet">
+         <string notr="true">QLabel#lblGelirGiderBaslik {
+    color: #2D1E2B;
+    font: bold 28px &quot;Segoe UI&quot;;
+}</string>
+        </property>
+        <property name="text">
+         <string>Gelir/Gider Yönetimi</string>
+        </property>
+       </widget>
+      </item>
+      <item alignment="Qt::AlignVCenter">
+       <widget class="QFrame" name="frmPanelProfil">
+        <property name="minimumSize">
+         <size>
+          <width>148</width>
+          <height>48</height>
+         </size>
+        </property>
+        <layout class="QGridLayout" name="lytProfilKart_2">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item row="0" column="0">
+          <widget class="QWidget" name="wgtProfilIcerik" native="true">
+           <layout class="QHBoxLayout" name="lytProfilIcerik_2" stretch="1,0,0">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <property name="leftMargin">
+             <number>14</number>
+            </property>
+            <property name="topMargin">
+             <number>6</number>
+            </property>
+            <property name="rightMargin">
+             <number>8</number>
+            </property>
+            <property name="bottomMargin">
+             <number>6</number>
+            </property>
+            <item>
+             <layout class="QVBoxLayout" name="lytProfilMetni">
+              <property name="spacing">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="lblProfilAdi">
+                <property name="text">
+                 <string>Misafir</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblProfilAltBaslik">
+                <property name="text">
+                 <string>Profilim</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblProfilMenuOku">
+              <property name="text">
+               <string>▾</string>
+              </property>
+             </widget>
+            </item>
+            <item alignment="Qt::AlignVCenter">
+             <widget class="QLabel" name="lblProfilAvatar">
+              <property name="minimumSize">
+               <size>
+                <width>32</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>32</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #382B36;
+color: #FFFFFF;
+border-radius: 16px;
+font: bold 13px &quot;Segoe UI&quot;;</string>
+              </property>
+              <property name="text">
+               <string>M</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="frmIslemFiltreleri">
+     <property name="frameShape">
+      <enum>QFrame::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Raised</enum>
+     </property>
+     <layout class="QGridLayout" name="gridLayout">
+      <property name="horizontalSpacing">
+       <number>12</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>6</number>
+      </property>
+      <item row="0" column="1">
+       <widget class="QLabel" name="label_2">
+        <property name="text">
+         <string>Bitiş Tarihi</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QLabel" name="label_4">
+        <property name="text">
+         <string>Tür</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QComboBox" name="cmbFiltreTur">
+        <property name="minimumSize">
+         <size>
+          <width>95</width>
+          <height>36</height>
+         </size>
+        </property>
+        <item>
+         <property name="text">
+          <string>Tümü</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Gelir</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Gider</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QComboBox" name="cmbFiltreKategori">
+        <property name="minimumSize">
+         <size>
+          <width>150</width>
+          <height>36</height>
+         </size>
+        </property>
+        <item>
+         <property name="text">
+          <string>Tümü</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QDateEdit" name="dtBitis">
+        <property name="minimumSize">
+         <size>
+          <width>125</width>
+          <height>36</height>
+         </size>
+        </property>
+        <property name="displayFormat">
+         <string>dd.MM.yyyy</string>
+        </property>
+        <property name="calendarPopup">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="0">
+       <widget class="QLabel" name="label">
+        <property name="text">
+         <string>Başlangıç Tarihi</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="label_3">
+        <property name="text">
+         <string>Kategori</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QDateEdit" name="dtBaslangic">
+        <property name="minimumSize">
+         <size>
+          <width>125</width>
+          <height>36</height>
+         </size>
+        </property>
+        <property name="displayFormat">
+         <string>dd.MM.yyyy</string>
+        </property>
+        <property name="calendarPopup">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="4">
+       <widget class="QPushButton" name="btnFiltrele">
+        <property name="minimumSize">
+         <size>
+          <width>100</width>
+          <height>36</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>Filtrele</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="frmGelirGiderGovde">
+     <property name="frameShape">
+      <enum>QFrame::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Raised</enum>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,0">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="frmIslemListesi">
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_2">
+         <item>
+          <widget class="QLabel" name="lblIslemKayitlariBaslik">
+           <property name="text">
+            <string>İşlem Kayıtları</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="lytIslemArama" stretch="1,0">
+           <item>
+            <widget class="QLineEdit" name="txtIslemAra">
+             <property name="minimumSize"><size><width>100</width><height>34</height></size></property>
+             <property name="placeholderText"><string>İşlemlerde ara…</string></property>
+             <property name="accessibleName"><string>İşlemlerde ara</string></property>
+             <property name="clearButtonEnabled"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnTarihSirasi">
+             <property name="minimumSize"><size><width>110</width><height>34</height></size></property>
+             <property name="text"><string>En yeni önce</string></property>
+             <property name="toolTip"><string>Tarih sırasını değiştir</string></property>
+             <property name="checkable"><bool>true</bool></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="IslemTablosu" name="tblGelirGider">
+           <property name="editTriggers">
+            <set>QAbstractItemView::NoEditTriggers</set>
+           </property>
+           <property name="alternatingRowColors">
+            <bool>true</bool>
+           </property>
+           <property name="selectionBehavior">
+            <enum>QAbstractItemView::SelectRows</enum>
+           </property>
+           <property name="showGrid">
+            <bool>false</bool>
+           </property>
+           <attribute name="horizontalHeaderDefaultSectionSize">
+            <number>80</number>
+           </attribute>
+           <attribute name="verticalHeaderVisible">
+            <bool>false</bool>
+           </attribute>
+           <column>
+            <property name="text">
+             <string>Tarih</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Açıklama</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Kategori</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Tutar</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>İşlem</string>
+            </property>
+           </column>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="frmYeniIslemAlani">
+        <property name="minimumSize">
+         <size><width>208</width><height>0</height></size>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_3">
+         <property name="spacing"><number>8</number></property>
+         <property name="leftMargin"><number>14</number></property>
+         <property name="topMargin"><number>12</number></property>
+         <property name="rightMargin"><number>14</number></property>
+         <property name="bottomMargin"><number>12</number></property>
+         <item>
+          <widget class="QLabel" name="lblGelirGiderYeniIslemEkle">
+           <property name="text"><string>Yeni İşlem Ekle</string></property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="lytYeniIslemTuru" stretch="1,1">
+           <item>
+            <widget class="QPushButton" name="btnYeniGelir">
+             <property name="minimumSize"><size><width>0</width><height>32</height></size></property>
+             <property name="text"><string>Gelir</string></property>
+             <property name="checkable"><bool>true</bool></property>
+             <property name="checked"><bool>true</bool></property>
+             <property name="autoExclusive"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnYeniGider">
+             <property name="minimumSize"><size><width>0</width><height>32</height></size></property>
+             <property name="text"><string>Gider</string></property>
+             <property name="checkable"><bool>true</bool></property>
+             <property name="autoExclusive"><bool>true</bool></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="lytYeniTutar">
+           <property name="spacing"><number>3</number></property>
+           <item>
+            <widget class="QLabel" name="lblYeniTutar">
+             <property name="text"><string>Tutar</string></property>
+             <property name="buddy"><cstring>txtYeniTutar</cstring></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtYeniTutar">
+             <property name="minimumSize"><size><width>0</width><height>34</height></size></property>
+             <property name="placeholderText"><string>00,00</string></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="lytYeniKategori">
+           <property name="spacing"><number>3</number></property>
+           <item>
+            <widget class="QLabel" name="lblYeniKategori">
+             <property name="text"><string>Kategori</string></property>
+             <property name="buddy"><cstring>cmbYeniKategori</cstring></property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="lytYeniKategoriSecimi" stretch="1,0">
+             <item>
+              <widget class="QComboBox" name="cmbYeniKategori">
+               <property name="minimumSize"><size><width>0</width><height>34</height></size></property>
+               <property name="sizeAdjustPolicy"><enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum></property>
+               <property name="minimumContentsLength"><number>8</number></property>
+               <item><property name="text"><string>Kategori seç</string></property></item>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnYeniKategoriEkle">
+               <property name="minimumSize"><size><width>34</width><height>34</height></size></property>
+               <property name="text"><string>+</string></property>
+               <property name="toolTip"><string>Yeni kategori ekle</string></property>
+               <property name="accessibleName"><string>Yeni kategori ekle</string></property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="lytYeniTarih">
+           <property name="spacing"><number>3</number></property>
+           <item>
+            <widget class="QLabel" name="lblYeniTarih">
+             <property name="text"><string>Tarih</string></property>
+             <property name="buddy"><cstring>dtYeniIslemTarihi</cstring></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QDateEdit" name="dtYeniIslemTarihi">
+             <property name="minimumSize"><size><width>0</width><height>34</height></size></property>
+             <property name="displayFormat"><string>dd.MM.yyyy</string></property>
+             <property name="calendarPopup"><bool>true</bool></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="lytYeniAciklama">
+           <property name="spacing"><number>3</number></property>
+           <item>
+            <widget class="QLabel" name="lblYeniAciklama">
+             <property name="text"><string>Açıklama</string></property>
+             <property name="buddy"><cstring>txtYeniAciklama</cstring></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="txtYeniAciklama">
+             <property name="minimumSize"><size><width>0</width><height>34</height></size></property>
+             <property name="placeholderText"><string>Örn. Market alışverişi</string></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnYeniIslemKaydet">
+           <property name="minimumSize"><size><width>0</width><height>36</height></size></property>
+           <property name="text"><string>Kaydet</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblYeniIslemDurumu">
+           <property name="wordWrap"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spcYeniIslem">
+           <property name="orientation"><enum>Qt::Vertical</enum></property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>IslemTablosu</class>
+   <extends>QTableWidget</extends>
+   <header>gelirgider</header>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="islem_kaydi_simgeler.qrc"/>
+ </resources>
+ <connections/>
+</ui>

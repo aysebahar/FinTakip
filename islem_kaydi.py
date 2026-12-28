@@ -1,0 +1,105 @@
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+from PyQt5 import uic
+from PyQt5.QtCore import QDate
+from PyQt5.QtWidgets import QDialog, QMessageBox
+
+import islem_kaydi_simgeler_rc  # Ok simgelerini Qt kaynaklarına kaydeder.
+from kategoriler import kategori_ekle, kategorileri_hazirla
+
+
+def islem_olustur(tarih, aciklama, kategori, tur, tutar_metni):
+    try:
+        tutar = Decimal(tutar_metni.strip().replace(",", "."))
+    except InvalidOperation:
+        raise ValueError("Örneğin 250,50 gibi bir tutar gir.") from None
+
+    if not tutar.is_finite() or tutar <= 0:
+        raise ValueError("Tutar sıfırdan büyük olmalı.")
+    if not kategori:
+        raise ValueError("Bir kategori seç.")
+
+    return (tarih.toString("dd.MM.yyyy"), aciklama.strip(), kategori, tur.lower(), tutar)
+
+
+def silme_onaylandi_mi(ebeveyn):
+    cevap = QMessageBox.question(
+        ebeveyn,
+        "İşlemi Sil",
+        "Bu işlemi silmek istediğine emin misin?",
+        QMessageBox.Yes | QMessageBox.No,
+        QMessageBox.No,
+    )
+    return cevap == QMessageBox.Yes
+
+
+class IslemFormu(QDialog):
+    SILME_ONAYLANDI = 2
+    def __init__(self, ebeveyn=None, kategoriler=None):
+        super().__init__(ebeveyn)
+        self.yeni_islem = None
+        self.kategoriler = kategorileri_hazirla() if kategoriler is None else kategoriler
+
+        ui_yolu = Path(__file__).resolve().with_suffix(".ui")
+        uic.loadUi(str(ui_yolu), self)
+        self.dtIslemTarihi.setDate(QDate.currentDate())
+        self.cmbKategori.addItems(self.kategoriler)
+
+        self.btnKategoriEkle.clicked.connect(self.kategori_ekle)
+        self.btnIslemKaydet.clicked.connect(self.kaydet)
+        self.btnIslemSil.hide() #yalnızca düzenleme modunda gösterilecek.
+        self.btnIslemSil.clicked.connect(self.silme_onayi_al)
+
+    def kategori_ekle(self):
+        ad = kategori_ekle(self, self.kategoriler)
+        if ad is None:
+            return
+
+        if self.cmbKategori.findText(ad) == -1:
+            self.cmbKategori.addItem(ad)
+
+        self.cmbKategori.setCurrentText(ad)
+
+    def duzenlemeye_hazirla(self, islem):
+        tarih, aciklama, kategori, tur, tutar = islem[:5]
+
+        self.setWindowTitle("İşlemi Düzenle")
+        self.lblYeniIslemBaslik.setText("İşlemi düzenle")
+
+        self.btnIslemSil.show()  # Düzenleme modunda silme butonunu göster.
+
+        self.cmbIslemTuru.setCurrentText(tur.capitalize())
+        self.txtTutar.setText(str(tutar).replace(".", ","))
+        self.dtIslemTarihi.setDate(QDate.fromString(tarih, "dd.MM.yyyy"))
+        self.txtAciklama.setText(aciklama)
+
+        if self.cmbKategori.findText(kategori) == -1:
+            self.cmbKategori.addItem(kategori)
+
+        self.cmbKategori.setCurrentText(kategori)
+    
+
+    def kaydet(self):
+        kategori = self.cmbKategori.currentText() if self.cmbKategori.currentIndex() > 0 else None
+        try:
+            self.yeni_islem = islem_olustur(
+                self.dtIslemTarihi.date(),
+                self.txtAciklama.text(),
+                kategori,
+                self.cmbIslemTuru.currentText(),
+                self.txtTutar.text(),
+            )
+        except ValueError as hata:
+            QMessageBox.warning(self, "İşlem kaydedilemedi", str(hata))
+            return
+
+        self.accept()
+
+    def silme_onayi_al(self):
+        if silme_onaylandi_mi(self):
+            self.done(self.SILME_ONAYLANDI)
+
+
+def islem_formunu_hazirla(ebeveyn=None, kategoriler=None):
+    return IslemFormu(ebeveyn, kategoriler)

@@ -1,0 +1,28 @@
+
+    QScrollBar:vertical {
+        background-color: #F5EEF3;
+        border: none;
+        width: 9px;
+        margin: 0;
+        border-radius: 4px;
+    }
+
+    QScrollBar::handle:vertical {
+        background-color: #B77C9C;
+        min-height: 28px;
+        border-radius: 4px;
+    }
+
+    QScrollBar::handle:vertical:hover {
+        background-color: #965B7D;
+    }
+
+    QScrollBar::add-line:vertical,
+    QScrollBar::sub-line:vertical {
+        height: 0;
+    }
+
+    QScrollBar::add-page:vertical,
+    QScrollBar::sub-page:vertical {
+        background: transparent;
+    }

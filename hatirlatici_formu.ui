@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>sayfaHatirlatici</class>
+ <widget class="QDialog" name="sayfaHatirlatici">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>436</width>
+    <height>350</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>400</width>
+    <height>0</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Yeni Hatırlatıcı</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog#sayfaHatirlatici {
+    background-color: #FAF7F9;
+}
+
+QLabel {
+    color: #5E4959;
+    font: bold 13px &quot;Segoe UI&quot;;
+}
+
+QLabel#lblHatirlaticiFormBasligi {
+    color: #2D1E2B;
+    font: bold 26px &quot;Segoe UI&quot;;
+}
+
+QFrame#frmHatirlaticiAlanlari, QFrame#frmHatirlaticiListe {
+    background-color: #FFFFFF;
+    border: 1px solid #EADDE5;
+    border-radius: 14px;
+}
+
+QLineEdit, QDateEdit, QComboBox {
+    background-color: #FFFFFF;
+    color: #382B36;
+    border: 1px solid #E1D3DC;
+    border-radius: 9px;
+    font: 14px &quot;Segoe UI&quot;;
+    min-height: 36px;
+    padding-left: 10px;
+}
+
+QLineEdit:focus, QDateEdit:focus, QComboBox:focus {
+    border-color: #A87393;
+    background-color: #FFFBFD;
+}
+
+QComboBox, QDateEdit {
+    padding-right: 30px;
+}
+
+QComboBox::drop-down, QDateEdit::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 28px;
+    border: none;
+    border-left: 1px solid #EADDE5;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    background-color: #F5EEF3;
+}
+
+QComboBox::down-arrow, QDateEdit::down-arrow {
+    image: url(:/islem_kaydi/ok-asagi.png);
+    width: 12px;
+    height: 8px;
+}
+
+QListWidget, QComboBox QAbstractItemView {
+    color: #382B36;
+    background-color: #FFFFFF;
+    border: 1px solid #EADDE5;
+    font: 13px &quot;Segoe UI&quot;;
+    selection-background-color: #F2DBE7;
+    selection-color: #402539;
+}
+
+QListWidget {
+    border-radius: 9px;
+    padding: 3px;
+}
+
+QListWidget::item {
+    padding: 7px 9px;
+    border-radius: 6px;
+}
+
+QPushButton {
+    background-color: #F5EEF3;
+    color: #5E4959;
+    border: 1px solid #E5D5DF;
+    border-radius: 9px;
+    min-height: 36px;
+    min-width: 76px;
+    padding: 0 12px;
+    font: bold 13px &quot;Segoe UI&quot;;
+}
+
+QPushButton:hover {
+    background-color: #EEDFE9;
+}
+
+QPushButton#btnHatirlaticiKaydet, QPushButton#btnSeciliHatirlaticiyiDuzenle {
+    background-color: #50354B;
+    color: #FFFFFF;
+    border-color: transparent;
+}
+
+QPushButton#btnHatirlaticiKaydet:hover, QPushButton#btnSeciliHatirlaticiyiDuzenle:hover {
+    background-color: #684D61;
+}
+
+QPushButton#btnSeciliHatirlaticiyiSil {
+    background-color: #FFF0F2;
+    color: #A63248;
+    border-color: #EAC5CD;
+}
+
+QPushButton#btnSeciliHatirlaticiyiSil:hover {
+    background-color: #FBE1E7;
+}
+
+QPushButton:focus {
+    border-color: #B77C9C;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="lytHatirlaticiPencere">
+   <property name="spacing">
+    <number>16</number>
+   </property>
+   <property name="leftMargin">
+    <number>24</number>
+   </property>
+   <property name="topMargin">
+    <number>20</number>
+   </property>
+   <property name="rightMargin">
+    <number>24</number>
+   </property>
+   <property name="bottomMargin">
+    <number>20</number>
+   </property>
+   <item>
+    <widget class="QLabel" name="lblHatirlaticiFormBasligi">
+     <property name="text">
+      <string>Yeni Hatırlatıcı</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QStackedWidget" name="stkHatirlatici">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="sayfaHatirlaticiForm">
+      <layout class="QVBoxLayout" name="lytHatirlaticiForm">
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QFrame" name="frmHatirlaticiAlanlari">
+         <layout class="QGridLayout" name="lytHatirlaticiAlanlari" columnstretch="1,1">
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="topMargin">
+           <number>16</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <property name="bottomMargin">
+           <number>16</number>
+          </property>
+          <property name="horizontalSpacing">
+           <number>12</number>
+          </property>
+          <property name="verticalSpacing">
+           <number>6</number>
+          </property>
+          <item row="0" column="0" colspan="2">
+           <widget class="QLabel" name="lblHatirlaticiAdi">
+            <property name="text">
+             <string>Hatırlatıcı adı</string>
+            </property>
+            <property name="buddy">
+             <cstring>txtHatirlaticiAdi</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0" colspan="2">
+           <widget class="QLineEdit" name="txtHatirlaticiAdi">
+            <property name="placeholderText">
+             <string>Örn. Telefon faturası</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="lblHatirlaticiTarihi">
+            <property name="text">
+             <string>Tarih</string>
+            </property>
+            <property name="buddy">
+             <cstring>dtHatirlaticiTarihi</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLabel" name="lblHatirlaticiRengi">
+            <property name="text">
+             <string>Renk</string>
+            </property>
+            <property name="buddy">
+             <cstring>cmbHatirlaticiRengi</cstring>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QDateEdit" name="dtHatirlaticiTarihi">
+            <property name="locale">
+             <locale language="Turkish" country="Turkey"/>
+            </property>
+            <property name="displayFormat">
+             <string>dd.MM.yyyy</string>
+            </property>
+            <property name="calendarPopup">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QComboBox" name="cmbHatirlaticiRengi"/>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="lytHatirlaticiFormDugmeleri" stretch="1,0,0">
+         <item>
+          <spacer name="spcHatirlaticiForm">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>0</width>
+             <height>0</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnHatirlaticiVazgec">
+           <property name="text">
+            <string>Vazgeç</string>
+           </property>
+           <property name="autoDefault">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnHatirlaticiKaydet">
+           <property name="text">
+            <string>Kaydet</string>
+           </property>
+           <property name="default">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="sayfaHatirlaticiListe">
+      <layout class="QVBoxLayout" name="lytHatirlaticiListe">
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QFrame" name="frmHatirlaticiListe">
+         <layout class="QVBoxLayout" name="lytHatirlaticiSecim">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="topMargin">
+           <number>14</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <property name="bottomMargin">
+           <number>14</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lblHatirlaticiSecim">
+            <property name="text">
+             <string>Kayıtlı Hatırlatıcılarınız</string>
+            </property>
+            <property name="buddy">
+             <cstring>lstHatirlaticilar</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QListWidget" name="lstHatirlaticilar">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>146</height>
+             </size>
+            </property>
+            <property name="horizontalScrollBarPolicy">
+             <enum>Qt::ScrollBarAlwaysOff</enum>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="lytHatirlaticiListeDugmeleri" stretch="0,1,0,0">
+         <item>
+          <widget class="QPushButton" name="btnSeciliHatirlaticiyiSil">
+           <property name="text"><string>Sil</string></property>
+           <property name="autoDefault"><bool>false</bool></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="spcHatirlaticiListe">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>0</width>
+             <height>0</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnHatirlaticiListeKapat">
+           <property name="text">
+            <string>Kapat</string>
+           </property>
+           <property name="autoDefault">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnSeciliHatirlaticiyiDuzenle">
+           <property name="text">
+            <string>Düzenle</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="islem_kaydi_simgeler.qrc"/>
+ </resources>
+ <connections/>
+</ui>
