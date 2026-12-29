@@ -7,8 +7,9 @@ from PyQt5.QtCore import QDate, QIODevice, QLocale, QSaveFile, QSignalBlocker, Q
 from PyQt5.QtGui import QIcon, QPixmap
 from PyQt5.QtWidgets import QBoxLayout, QFileDialog, QHeaderView, QMessageBox, QTableWidgetItem, QWidget
 
+from arayuz_stili import mesaj_goster, temayi_uygula
 from islemler import islem_tarihi, para_yazisi, tarih_sirasina_diz
-from rapor_grafikleri import dilim_rengi
+from rapor_grafikleri import dilim_rengi, gider_payi_yazisi
 
 
 def csv_metni(metin):
@@ -25,15 +26,11 @@ class AnalizRapor(QWidget):
 
         uic.loadUi(str(Path(__file__).with_suffix(".ui")), self)
         self.setAttribute(Qt.WA_StyledBackground)
+        temayi_uygula(self)
         turkce = QLocale(QLocale.Turkish, QLocale.Turkey)
-        bugun = QDate.currentDate()
-        ilk_ay = QDate(bugun.year(), bugun.month(), 1)
-        baslangic = ilk_ay.addMonths(-3)
-        bitis = ilk_ay.addMonths(1).addDays(-1)
-        for kutu, tarih in ((self.dtRaporBaslangic, baslangic), (self.dtRaporBitis, bitis)):
+        for kutu in (self.dtRaporBaslangic, self.dtRaporBitis):
             kutu.setLocale(turkce)
-            kutu.setDate(tarih)
-        self.filtre = (baslangic, bitis, None)
+        self.oturumu_sifirla()
 
         baslik = self.tblKategoriGiderleri.horizontalHeader()
         baslik.setSectionResizeMode(QHeaderView.ResizeToContents)
@@ -41,18 +38,37 @@ class AnalizRapor(QWidget):
         self.lblRaporKategori.setTextFormat(Qt.PlainText)
         self.btnAnalizEt.clicked.connect(self.filtreyi_uygula)
         self.btnRaporCsv.clicked.connect(self.csv_disa_aktar)
-        self.lblRaporHata.hide()
         self.yenile()
 
-    def resizeEvent(self, olay):
-        super().resizeEvent(olay)
-        dar = olay.size().width() < 805
-        yon = QBoxLayout.TopToBottom if dar else QBoxLayout.LeftToRight
-        if self.lytRaporKarsilastirma.direction() == yon:
+    def oturumu_sifirla(self):
+        bugun = QDate.currentDate()
+        ilk_ay = QDate(bugun.year(), bugun.month(), 1)
+        baslangic = ilk_ay.addMonths(-3)
+        bitis = ilk_ay.addMonths(1).addDays(-1)
+        self.dtRaporBaslangic.setDate(baslangic)
+        self.dtRaporBitis.setDate(bitis)
+        self.cmbRaporKategori.setCurrentIndex(0)
+        self.lblRaporHata.hide()
+        self.filtre = (baslangic, bitis, None)
+
+    def boyutu_uygula(self, pencere_genisligi, kenar_boslugu):
+        dar = pencere_genisligi < 1080
+        genis = pencere_genisligi >= 1440
+        self.lytRaporGenislik.setContentsMargins(kenar_boslugu, 3, kenar_boslugu, 24)
+        temayi_uygula(self, genis)
+        if getattr(self, "_yerlesim_modu", None) == (dar, genis):
             return
+
+        self._yerlesim_modu = dar, genis
+        yon = QBoxLayout.TopToBottom if dar else QBoxLayout.LeftToRight
         for yerlesim in (self.lytRaporFiltreAlanlari, self.lytRaporKarsilastirma, self.lytRaporDagilim):
             yerlesim.setDirection(yon)
-        self.frmRaporOzet.setMaximumWidth(16777215 if dar else 355)
+            yerlesim.setSpacing(17 if genis else 14)
+        self.frmRaporOzet.setMaximumWidth(16777215 if dar else (475 if genis else 325))
+        self.grafikRaporCubuk.setMinimumHeight(285 if genis else 225)
+        self.grafikRaporPasta.setMinimumHeight(270 if genis else 220)
+        self.tblKategoriGiderleri.setMinimumHeight(205 if genis else 170)
+        self.tblKategoriGiderleri.verticalHeader().setDefaultSectionSize(42 if genis else 34)
         QTimer.singleShot(0, self.kaydirma_alanini_guncelle)
 
     def kaydirma_alanini_guncelle(self):
@@ -139,7 +155,7 @@ class AnalizRapor(QWidget):
             renk = QPixmap(12, 12)
             renk.fill(dilim_rengi(satir))
             tablo.setItem(satir, 0, QTableWidgetItem(QIcon(renk), kategori))
-            pay = f"%{tutar / gider * 100:.1f}".replace(".", ",")
+            pay = gider_payi_yazisi(tutar, gider)
             for sutun, metin in enumerate((para_yazisi(tutar), pay), start=1):
                 hucre = QTableWidgetItem(metin)
                 hucre.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
@@ -176,8 +192,8 @@ class AnalizRapor(QWidget):
         belge = QSaveFile(dosya)
         veri = cikti.getvalue().encode("utf-8-sig")
         if not belge.open(QIODevice.WriteOnly) or belge.write(veri) != len(veri) or not belge.commit():
-            QMessageBox.warning(self, "Rapor kaydedilemedi", belge.errorString())
+            mesaj_goster(self, "Rapor kaydedilemedi", belge.errorString(), QMessageBox.Warning)
             return
 
         self.lblRaporHata.hide()
-        QMessageBox.information(self, "Rapor kaydedildi", f"{len(self.rapor_islemleri)} işlem CSV’ye aktarıldı.")
+        mesaj_goster(self, "Rapor kaydedildi", f"{len(self.rapor_islemleri)} işlem CSV’ye aktarıldı.")

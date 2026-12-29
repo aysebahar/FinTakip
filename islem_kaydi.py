@@ -1,21 +1,26 @@
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from pathlib import Path
+import re
 
 from PyQt5 import uic
 from PyQt5.QtCore import QDate
 from PyQt5.QtWidgets import QDialog, QMessageBox
 
 import islem_kaydi_simgeler_rc  # Ok simgelerini Qt kaynaklarına kaydeder.
+from arayuz_stili import mesaj_goster, onay_sor, temayi_uygula
 from kategoriler import kategori_adlari, kategori_ekle, kategorileri_hazirla
 
 
-def islem_olustur(tarih, aciklama, kategori, tur, tutar_metni):
-    try:
-        tutar = Decimal(tutar_metni.strip().replace(",", "."))
-    except InvalidOperation:
-        raise ValueError("Örneğin 250,50 gibi bir tutar gir.") from None
+def tutari_oku(metin):
+    metin = metin.strip()
+    if not re.fullmatch(r"[+-]?(?:\d+(?:[.,]\d{1,2})?|[.,]\d{1,2})", metin):
+        raise ValueError("Tutar en fazla iki ondalık basamak içermeli. Örn. 250,50.")
+    return Decimal(metin.replace(",", "."))
 
-    if not tutar.is_finite() or tutar <= 0:
+
+def islem_olustur(tarih, aciklama, kategori, tur, tutar_metni):
+    tutar = tutari_oku(tutar_metni)
+    if tutar <= 0:
         raise ValueError("Tutar sıfırdan büyük olmalı.")
     if not kategori:
         raise ValueError("Bir kategori seç.")
@@ -24,22 +29,16 @@ def islem_olustur(tarih, aciklama, kategori, tur, tutar_metni):
 
 
 def silme_onaylandi_mi(ebeveyn):
-    cevap = QMessageBox.question(
-        ebeveyn,
-        "İşlemi Sil",
-        "Bu işlemi silmek istediğine emin misin?",
-        QMessageBox.Yes | QMessageBox.No,
-        QMessageBox.No,
-    )
-    return cevap == QMessageBox.Yes
+    return onay_sor(ebeveyn, "İşlemi Sil", "Bu işlemi silmek istediğine emin misin?")
 
 
 class IslemFormu(QDialog):
     SILME_ONAYLANDI = 2
-    def __init__(self, ebeveyn=None, kategoriler=None):
+    def __init__(self, ebeveyn=None, kategoriler=None, finans_kaydet=None):
         super().__init__(ebeveyn)
         self.yeni_islem = None
         self.kategoriler = kategorileri_hazirla() if kategoriler is None else kategoriler
+        self.finans_kaydet = finans_kaydet
 
         ui_yolu = Path(__file__).resolve().with_suffix(".ui")
         uic.loadUi(str(ui_yolu), self)
@@ -52,6 +51,10 @@ class IslemFormu(QDialog):
         self.btnIslemKaydet.clicked.connect(self.kaydet)
         self.btnIslemSil.hide() #yalnızca düzenleme modunda gösterilecek.
         self.btnIslemSil.clicked.connect(self.silme_onayi_al)
+
+    def showEvent(self, olay):
+        super().showEvent(olay)
+        temayi_uygula(self, zorla=True)
 
     def kategorileri_guncelle(self):
         kutu = self.cmbKategori
@@ -66,8 +69,19 @@ class IslemFormu(QDialog):
     def kategori_ekle(self):
         ad = kategori_ekle(self, self.kategoriler, self.cmbIslemTuru.currentText().lower())
         if ad is not None:
+            if self.finans_kaydet is not None:
+                self.finans_kaydet()
             self.kategorileri_guncelle()
-            self.cmbKategori.setCurrentIndex(self.cmbKategori.findData(ad))
+            self.cmbKategori.setCurrentIndex(max(0, self.cmbKategori.findData(ad)))
+
+    def odeme_icin_hazirla(self, aciklama, kategori):
+        self.setWindowTitle("Hatırlatıcı Ödemesi")
+        self.lblYeniIslemBaslik.setText("Hatırlatıcı ödemesi")
+        self.cmbIslemTuru.setCurrentText("Gider")
+        self.cmbIslemTuru.setEnabled(False)
+        self.txtAciklama.setText(aciklama)
+        self.cmbKategori.setCurrentIndex(max(0, self.cmbKategori.findData(kategori)))
+        self.txtTutar.setFocus()
 
     def duzenlemeye_hazirla(self, islem):
         tarih, aciklama, kategori, tur, tutar = islem[:5]
@@ -97,7 +111,7 @@ class IslemFormu(QDialog):
                 self.txtTutar.text(),
             )
         except ValueError as hata:
-            QMessageBox.warning(self, "İşlem kaydedilemedi", str(hata))
+            mesaj_goster(self, "İşlem kaydedilemedi", str(hata), QMessageBox.Warning)
             return
 
         self.accept()
@@ -107,5 +121,5 @@ class IslemFormu(QDialog):
             self.done(self.SILME_ONAYLANDI)
 
 
-def islem_formunu_hazirla(ebeveyn=None, kategoriler=None):
-    return IslemFormu(ebeveyn, kategoriler)
+def islem_formunu_hazirla(ebeveyn=None, kategoriler=None, finans_kaydet=None):
+    return IslemFormu(ebeveyn, kategoriler, finans_kaydet)

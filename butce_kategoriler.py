@@ -4,10 +4,10 @@ from pathlib import Path
 from PyQt5 import uic
 from PyQt5.QtCore import QDate, QLocale, QSignalBlocker, Qt, pyqtSignal
 from PyQt5.QtWidgets import (
+    QBoxLayout,
     QHeaderView,
     QHBoxLayout,
     QLabel,
-    QMessageBox,
     QProgressBar,
     QStatusBar,
     QTableWidgetItem,
@@ -15,23 +15,27 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from islemler import aylik_ozet, para_yazisi
+from arayuz_stili import kategori_uyari_stilini_uygula, mesaj_goster, onay_sor, temayi_uygula
+from islemler import aylik_ozet, kategori_limit_durumu, kategori_limit_yuzdesi, para_yazisi
 from kategoriler import kategori_adlari, kategori_ekle
 
 
 class ButceKategoriler(QWidget):
     kategoriler_degisti = pyqtSignal()
+    limitler_degisti = pyqtSignal()
 
-    def __init__(self, islemler, kategoriler):
+    def __init__(self, islemler, kategoriler, limitler, finans_kaydet):
         super().__init__()
         self.islemler = islemler
         self.kategoriler = kategoriler
-        self.limitler = {}
+        self.limitler = limitler
+        self.finans_kaydet = finans_kaydet
         self.limit_taslaklari = {}
         self.turkce = QLocale(QLocale.Turkish, QLocale.Turkey)
 
         uic.loadUi(str(Path(__file__).with_suffix(".ui")), self)
         self.setAttribute(Qt.WA_StyledBackground)
+        temayi_uygula(self)
         self.dtButceAyi.setLocale(self.turkce)
         self.dtButceAyi.setDate(QDate.currentDate())
         self.tblButce.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
@@ -48,6 +52,23 @@ class ButceKategoriler(QWidget):
         self.btnButceLimiti.clicked.connect(self.limitleri_kaydet)
         self.dugmeleri_guncelle()
 
+    def boyutu_uygula(self, pencere_genisligi, kenar_boslugu):
+        dar = pencere_genisligi < 1030
+        genis = pencere_genisligi >= 1440
+        self.lytSayfa.setContentsMargins(kenar_boslugu, 3, kenar_boslugu, 24)
+        temayi_uygula(self, genis)
+        if getattr(self, "_yerlesim_modu", None) == (dar, genis):
+            return
+
+        self._yerlesim_modu = dar, genis
+        self.lytButceTabloSatiri.setDirection(QBoxLayout.TopToBottom if dar else QBoxLayout.LeftToRight)
+        form_genisligi = 370 if genis else 295
+        self.frmKategoriYonetimi.setMinimumWidth(0 if dar else form_genisligi)
+        self.frmKategoriYonetimi.setMaximumWidth(16777215 if dar else form_genisligi)
+        self.lytButceTabloSatiri.setAlignment(self.frmKategoriYonetimi, Qt.Alignment() if dar else Qt.AlignTop)
+        self.tblButce.setFixedHeight(425 if genis else 335)
+        self.tblButce.verticalHeader().setDefaultSectionSize(60 if genis else 49)
+
     def secili_satir(self):
         secim = self.tblButce.selectedItems()
         return secim[0].row() if secim else None
@@ -57,6 +78,15 @@ class ButceKategoriler(QWidget):
         if satir is not None:
             return self.tblButce.item(satir, 0).text()
         return None
+
+    def kategoriyi_sec(self, kategori):
+        for satir in range(self.tblButce.rowCount()):
+            hucre = self.tblButce.item(satir, 0)
+            if hucre.text() == kategori:
+                self.tblButce.selectRow(satir)
+                self.tblButce.scrollToItem(hucre)
+                self.scrButce.ensureWidgetVisible(self.tblButce)
+                return
 
     def kategori_limiti(self, anahtar):
         return self.limit_taslaklari.get(anahtar, self.limitler.get(anahtar, 0))
@@ -107,6 +137,9 @@ class ButceKategoriler(QWidget):
 
     def yenile(self):
         secili_kategori = self.secili_kategori()
+        for anahtar in list(self.limit_taslaklari):
+            if "gider" not in self.kategoriler.get(anahtar[2], ()):
+                del self.limit_taslaklari[anahtar]
         tur = self.secili_tur()
         gider_gorunumu = tur == "gider"
         adlar = kategori_adlari(self.kategoriler, tur)
@@ -182,21 +215,18 @@ class ButceKategoriler(QWidget):
         harcama_hucresi = self.tblButce.cellWidget(satir, 2)
         cubuk = harcama_hucresi.findChild(QProgressBar)
         yuzde_etiketi = harcama_hucresi.findChild(QLabel, "lblHarcamaYuzdesi")
-        yuzde = round(harcama / limit * 100) if limit else 0
+        yuzde = kategori_limit_yuzdesi(harcama, limit)
         cubuk.setValue(min(yuzde, 100))
         yuzde_etiketi.setText(f"%{yuzde}" if limit else "—")
 
-        limit_asildi = limit > 0 and harcama > limit
-        if yuzde_etiketi.property("limitAsildi") != limit_asildi:
-            yuzde_etiketi.setProperty("limitAsildi", limit_asildi)
-            yuzde_etiketi.style().unpolish(yuzde_etiketi)
-            yuzde_etiketi.style().polish(yuzde_etiketi)
-            yuzde_etiketi.update()
+        durum = kategori_limit_durumu(yuzde)
+        for gosterge in (yuzde_etiketi, cubuk):
+            kategori_uyari_stilini_uygula(gosterge, durum)
 
     def yeni_kategori(self):
         tur = self.secili_tur()
         ad = kategori_ekle(self, self.kategoriler, tur, ad=self.txtKategoriAdi.text())
-        if ad is not None:
+        if ad is not None and self.finans_kaydet():
             self.txtKategoriAdi.clear()
             self.yenile()
             self.tblButce.selectRow(kategori_adlari(self.kategoriler, tur).index(ad))
@@ -208,7 +238,7 @@ class ButceKategoriler(QWidget):
             return
         tur = self.secili_tur()
         if any(islem[2] == kategori and islem[3] == tur for islem in self.islemler):
-            QMessageBox.information(
+            mesaj_goster(
                 self, "Kategori silinemedi", "Bu kategori kayıtlı işlemlerde kullanılıyor."
             )
             return
@@ -216,35 +246,48 @@ class ButceKategoriler(QWidget):
         soru = f"“{kategori}” kategorisi silinsin mi?"
         if tur == "gider":
             soru = f"“{kategori}” kategorisi ve varsa limitleri silinsin mi?"
-        cevap = QMessageBox.question(
-            self, "Kategori Sil", soru,
-            QMessageBox.Yes | QMessageBox.No, QMessageBox.No,
-        )
-        if cevap == QMessageBox.Yes:
+        if onay_sor(self, "Kategori Sil", soru):
             self.kategoriler[kategori].remove(tur)
             if not self.kategoriler[kategori]:
                 del self.kategoriler[kategori]
             if tur == "gider":
-                for limitler in (self.limitler, self.limit_taslaklari):
-                    for anahtar in list(limitler):
-                        if anahtar[2] == kategori:
-                            del limitler[anahtar]
+                for anahtar in list(self.limitler):
+                    if anahtar[2] == kategori:
+                        del self.limitler[anahtar]
+            if not self.finans_kaydet():
+                return
+            if tur == "gider":
+                for anahtar in list(self.limit_taslaklari):
+                    if anahtar[2] == kategori:
+                        del self.limit_taslaklari[anahtar]
             self.yenile()
             self.kategoriler_degisti.emit()
+            if tur == "gider":
+                self.limitler_degisti.emit()
 
     def limitleri_kaydet(self):
         donem = self.secili_donem()
-        for anahtar in list(self.limit_taslaklari):
-            if anahtar[:2] != donem:
-                continue
-
-            limit = self.limit_taslaklari.pop(anahtar)
+        taslaklar = {anahtar: limit for anahtar, limit in self.limit_taslaklari.items() if anahtar[:2] == donem}
+        for anahtar, limit in taslaklar.items():
             if limit:
                 self.limitler[anahtar] = limit
             else:
                 self.limitler.pop(anahtar, None)
+        if not self.finans_kaydet():
+            return
+        for anahtar in taslaklar:
+            del self.limit_taslaklari[anahtar]
 
         self.dugmeleri_guncelle()
         durum_cubugu = self.window().findChild(QStatusBar)
         if durum_cubugu is not None:
             durum_cubugu.showMessage("Aylık limitler kaydedildi.", 2500)
+        self.limitler_degisti.emit()
+
+    def oturumu_sifirla(self):
+        self.limit_taslaklari.clear()
+        self.txtKategoriAdi.clear()
+        self.tblButce.clearSelection()
+        with QSignalBlocker(self.dtButceAyi), QSignalBlocker(self.cmbKategoriTuru):
+            self.dtButceAyi.setDate(QDate.currentDate())
+            self.cmbKategoriTuru.setCurrentText("Gider")

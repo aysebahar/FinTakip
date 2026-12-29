@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>HesapFormu</class>
+ <widget class="QDialog" name="hesapFormu">
+  <property name="minimumSize"><size><width>430</width><height>0</height></size></property>
+  <property name="finZemin" stdset="0"><bool>true</bool></property>
+  <layout class="QVBoxLayout" name="lytHesapFormu">
+   <property name="spacing"><number>13</number></property>
+   <property name="leftMargin"><number>20</number></property>
+   <property name="topMargin"><number>18</number></property>
+   <property name="rightMargin"><number>20</number></property>
+   <property name="bottomMargin"><number>18</number></property>
+   <item>
+    <widget class="QFrame" name="frmHesapBaslik">
+     <property name="finVurgu" stdset="0"><bool>true</bool></property>
+     <layout class="QVBoxLayout" name="lytHesapBaslik">
+      <property name="leftMargin"><number>13</number></property>
+      <property name="topMargin"><number>10</number></property>
+      <property name="rightMargin"><number>13</number></property>
+      <property name="bottomMargin"><number>10</number></property>
+      <item>
+       <widget class="QLabel" name="lblHesapBaslik">
+        <property name="finRol" stdset="0"><string>bolum</string></property>
+        <property name="text"><string>Kullanıcı girişi</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="frmHesapAlanlari">
+     <property name="finKart" stdset="0"><bool>true</bool></property>
+     <layout class="QVBoxLayout" name="lytHesapAlanlari">
+      <property name="spacing"><number>7</number></property>
+      <property name="leftMargin"><number>14</number></property>
+      <property name="topMargin"><number>13</number></property>
+      <property name="rightMargin"><number>14</number></property>
+      <property name="bottomMargin"><number>13</number></property>
+      <item>
+       <widget class="QLabel" name="lblHesapAd">
+        <property name="text"><string>Görünen ad</string></property>
+        <property name="buddy"><cstring>txtHesapAd</cstring></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="txtHesapAd">
+        <property name="maxLength"><number>60</number></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblHesapKullanici">
+        <property name="text"><string>Kullanıcı adı</string></property>
+        <property name="buddy"><cstring>txtHesapKullanici</cstring></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="txtHesapKullanici">
+        <property name="maxLength"><number>40</number></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblHesapParola">
+        <property name="text"><string>Parola</string></property>
+        <property name="buddy"><cstring>txtHesapParola</cstring></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="txtHesapParola">
+        <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+        <property name="maxLength"><number>256</number></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblHesapYeniParola">
+        <property name="text"><string>Yeni parola</string></property>
+        <property name="buddy"><cstring>txtHesapYeniParola</cstring></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="txtHesapYeniParola">
+        <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+        <property name="maxLength"><number>256</number></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblHesapParolaTekrar">
+        <property name="text"><string>Parolayı tekrar gir</string></property>
+        <property name="buddy"><cstring>txtHesapParolaTekrar</cstring></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="txtHesapParolaTekrar">
+        <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+        <property name="maxLength"><number>256</number></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblHesapAciklama">
+        <property name="finRol" stdset="0"><string>ikincil</string></property>
+        <property name="wordWrap"><bool>true</bool></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblHesapHata">
+        <property name="finRol" stdset="0"><string>hata</string></property>
+        <property name="textFormat"><enum>Qt::PlainText</enum></property>
+        <property name="wordWrap"><bool>true</bool></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="lytHesapDugmeleri" stretch="1,0,0">
+     <property name="spacing"><number>8</number></property>
+     <item>
+      <spacer name="spcHesapDugmeleri">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnHesapVazgec">
+       <property name="text"><string>Vazgeç</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnHesapOnay">
+       <property name="text"><string>Giriş yap</string></property>
+       <property name="default"><bool>true</bool></property>
+       <property name="finDugme" stdset="0"><string>birincil</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="lytHesapGecisleri">
+     <property name="spacing"><number>8</number></property>
+     <item>
+      <widget class="QPushButton" name="btnHesapKurulum">
+       <property name="text"><string>Kullanıcı hesabı oluştur</string></property>
+       <property name="autoDefault"><bool>false</bool></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnHesapRol">
+       <property name="text"><string>Yönetici girişine geç</string></property>
+       <property name="autoDefault"><bool>false</bool></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

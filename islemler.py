@@ -1,7 +1,11 @@
+from decimal import Decimal
+
 from PyQt5.QtCore import QDate, Qt
 from PyQt5.QtGui import QColor
 from PyQt5.QtWidgets import QDialog, QTableWidgetItem
 
+from arayuz_stili import mesaj_goster, tema_rengi
+from hatirlaticilar import odeme_kategorisi
 from islem_kaydi import islem_formunu_hazirla, silme_onaylandi_mi
 
 
@@ -32,14 +36,20 @@ def para_yazisi(tutar):
 
 
 def aylik_ozet(islemler, ay):
+    return islem_ozeti(
+        islem for islem in islemler if islem_ayi_uyuyor(islem_tarihi(islem), ay)
+    )
+
+
+def islem_ayi_uyuyor(tarih, ay):
+    return (tarih.year(), tarih.month()) == (ay.year(), ay.month())
+
+
+def islem_ozeti(islemler):
     gelir = 0
     gider = 0
     kategori_giderleri = {}
     for islem in islemler:
-        tarih = islem_tarihi(islem)
-        if tarih.year() != ay.year() or tarih.month() != ay.month():
-            continue
-
         kategori, tur, tutar = islem[2:5]
         if tur == "gelir":
             gelir += tutar
@@ -47,6 +57,18 @@ def aylik_ozet(islemler, ay):
             gider += tutar
             kategori_giderleri[kategori] = kategori_giderleri.get(kategori, 0) + tutar
     return gelir, gider, kategori_giderleri
+
+
+def kategori_limit_yuzdesi(harcama, limit):
+    return int(Decimal(harcama) * 100 / Decimal(limit)) if limit > 0 else 0
+
+
+def kategori_limit_durumu(yuzde):
+    if yuzde >= 100:
+        return "doldu"
+    if yuzde >= 85:
+        return "yakin"
+    return "normal"
 
 
 def yildizli_mi(islem):
@@ -75,7 +97,7 @@ def tablo_satirlarini_yaz(tablo, kayitlar):
             isaret, renk = "-", "#A63248"
 
         tutar_hucresi = QTableWidgetItem(isaret + para_yazisi(tutar))
-        tutar_hucresi.setForeground(QColor(renk))
+        tutar_hucresi.setForeground(QColor(tema_rengi(renk)))
         tutar_hucresi.setTextAlignment(Qt.AlignRight | Qt.AlignVCenter)
         tablo.setItem(satir, 3, tutar_hucresi)
 
@@ -87,21 +109,41 @@ def kayit_indeksini_al(tablo, satir):
     return tarih_hucresi.data(Qt.UserRole)
 
 
-def islem_dugmelerini_bagla(pencere, gelir_gider, islemler, kategoriler, yenile):
+def islem_dugmelerini_bagla(pencere, gelir_gider, islemler, kategoriler, finans_kaydet, yenile):
     def kaydi_ekle(islem):
         islemler.insert(0, islem)
+        if not finans_kaydet():
+            return False
         yenile()
+        return True
 
     def yeni_islem():
-        form = islem_formunu_hazirla(pencere, kategoriler)
+        form = islem_formunu_hazirla(pencere, kategoriler, finans_kaydet)
         sonuc = form.exec_()
         gelir_gider.kategorileri_guncelle()
         if sonuc == QDialog.Accepted:
             kaydi_ekle(form.yeni_islem)
 
+    def hatirlatici_odemesi(kayit_indeksi):
+        hatirlaticilar = pencere.hatirlaticilar
+        if not 0 <= kayit_indeksi < len(hatirlaticilar.kayitlar):
+            return
+        kayit = hatirlaticilar.kayitlar[kayit_indeksi]
+        if kayit.odendi:
+            return
+
+        form = islem_formunu_hazirla(pencere, kategoriler, finans_kaydet)
+        form.odeme_icin_hazirla(kayit.baslik, odeme_kategorisi(kayit, kategoriler))
+        sonuc = form.exec_()
+        gelir_gider.kategorileri_guncelle()
+        if sonuc == QDialog.Accepted and hatirlaticilar.odemeyi_tamamla(kayit_indeksi, kayit, form.yeni_islem[2]):
+            kaydi_ekle(form.yeni_islem)
+            hatirlaticilar.yenile()
+
     def kaydi_sil(kayit_indeksi):
         islemler.pop(kayit_indeksi)
-        yenile()
+        if finans_kaydet():
+            yenile()
 
     def islemi_duzenle(tablo, satir):
         kayit_indeksi = kayit_indeksini_al(tablo, satir)
@@ -109,15 +151,22 @@ def islem_dugmelerini_bagla(pencere, gelir_gider, islemler, kategoriler, yenile)
             return
 
         islem = islemler[kayit_indeksi]
-        form = islem_formunu_hazirla(pencere, kategoriler)
+        form = islem_formunu_hazirla(pencere, kategoriler, finans_kaydet)
         form.duzenlemeye_hazirla(islem)
         sonuc = form.exec_()
         gelir_gider.kategorileri_guncelle()
 
+        if sonuc not in (QDialog.Accepted, form.SILME_ONAYLANDI):
+            return
+        if not 0 <= kayit_indeksi < len(islemler) or islemler[kayit_indeksi] is not islem:
+            mesaj_goster(pencere, "İşlem güncellendi", "Son kayıtlar yüklendi. Düzenlemek istediğin işlemi yeniden aç.")
+            return
+
         if sonuc == QDialog.Accepted:
             islemler[kayit_indeksi] = yildiz_durumunu_ayarla(form.yeni_islem, yildizli_mi(islem))
-            yenile()
-        elif sonuc == form.SILME_ONAYLANDI:
+            if finans_kaydet():
+                yenile()
+        else:
             kaydi_sil(kayit_indeksi)
 
     def islemi_sil(satir):
@@ -132,10 +181,12 @@ def islem_dugmelerini_bagla(pencere, gelir_gider, islemler, kategoriler, yenile)
 
         islem = islemler[kayit_indeksi]
         islemler[kayit_indeksi] = yildiz_durumunu_ayarla(islem, not yildizli_mi(islem))
-        gelir_gider.tabloyu_doldur()
+        if finans_kaydet():
+            gelir_gider.tabloyu_doldur()
 
     pencere.btnYeniIslem.clicked.connect(yeni_islem)
-    gelir_gider.yeni_islem_kaydedildi.connect(kaydi_ekle)
+    pencere.hatirlaticilar.odeme_istendi.connect(hatirlatici_odemesi)
+    gelir_gider.btnYeniIslemKaydet.clicked.connect(lambda: gelir_gider.yeni_islemi_kaydet(kaydi_ekle))
     pencere.tblSonIslemler.cellDoubleClicked.connect(
         lambda satir, _sutun: islemi_duzenle(pencere.tblSonIslemler, satir)
     )

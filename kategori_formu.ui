@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>KategoriFormu</class>
+ <widget class="QDialog" name="kategoriFormu">
+  <property name="minimumSize">
+   <size>
+    <width>372</width>
+    <height>0</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Kategori Ekle</string>
+  </property>
+  <property name="finZemin" stdset="0">
+   <bool>true</bool>
+  </property>
+  <layout class="QVBoxLayout" name="lytKategoriFormu">
+   <property name="spacing"><number>13</number></property>
+   <property name="leftMargin"><number>20</number></property>
+   <property name="topMargin"><number>18</number></property>
+   <property name="rightMargin"><number>20</number></property>
+   <property name="bottomMargin"><number>18</number></property>
+   <item>
+    <widget class="QFrame" name="frmKategoriFormBaslik">
+     <property name="finVurgu" stdset="0"><bool>true</bool></property>
+     <layout class="QVBoxLayout" name="lytKategoriFormBaslik">
+      <property name="leftMargin"><number>13</number></property>
+      <property name="topMargin"><number>10</number></property>
+      <property name="rightMargin"><number>13</number></property>
+      <property name="bottomMargin"><number>10</number></property>
+      <item>
+       <widget class="QLabel" name="lblKategoriFormBaslik">
+        <property name="finRol" stdset="0"><string>bolum</string></property>
+        <property name="text"><string>Yeni kategori</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="frmKategoriFormAlanlari">
+     <property name="finKart" stdset="0"><bool>true</bool></property>
+     <layout class="QVBoxLayout" name="lytKategoriFormAlanlari">
+      <property name="spacing"><number>7</number></property>
+      <property name="leftMargin"><number>14</number></property>
+      <property name="topMargin"><number>13</number></property>
+      <property name="rightMargin"><number>14</number></property>
+      <property name="bottomMargin"><number>13</number></property>
+      <item>
+       <widget class="QLabel" name="lblKategoriFormAdi">
+        <property name="text"><string>Kategori adı</string></property>
+        <property name="buddy"><cstring>txtKategoriFormAdi</cstring></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="txtKategoriFormAdi">
+        <property name="placeholderText"><string>Örn. Kitap ve kırtasiye</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblKategoriFormTuru">
+        <property name="text"><string>Kategori türü</string></property>
+        <property name="buddy"><cstring>cmbKategoriFormTuru</cstring></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="cmbKategoriFormTuru">
+        <item><property name="text"><string>Gider</string></property></item>
+        <item><property name="text"><string>Gelir</string></property></item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblKategoriFormHata">
+        <property name="finRol" stdset="0"><string>hata</string></property>
+        <property name="wordWrap"><bool>true</bool></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="lytKategoriFormDugmeleri" stretch="1,0,0">
+     <property name="spacing"><number>8</number></property>
+     <item>
+      <spacer name="spcKategoriFormDugmeleri">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnKategoriFormVazgec">
+       <property name="text"><string>Vazgeç</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnKategoriFormKaydet">
+       <property name="text"><string>Kaydet</string></property>
+       <property name="default"><bool>true</bool></property>
+       <property name="finDugme" stdset="0"><string>birincil</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

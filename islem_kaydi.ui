@@ -2,6 +2,50 @@
 <ui version="4.0">
  <class>sayfaIslemKaydi</class>
  <widget class="QDialog" name="sayfaIslemKaydi">
+  <property name="styleSheet">
+   <string notr="true">QPushButton#btnKategoriEkle {
+    background-color: #F5EEF3;
+    color: #50354B;
+    border: 1px solid #E1D3DC;
+    border-radius: 7px;
+    min-height: 26px;
+    min-width: 0px;
+    padding: 0px 10px;
+    font: bold 12px "Segoe UI";
+}
+
+QPushButton#btnKategoriEkle:hover {
+    background-color: #EEDFE9;
+}
+
+QPushButton#btnKategoriEkle:pressed {
+    background-color: #E5CCDC;
+}
+
+QPushButton#btnKategoriEkle:focus {
+    border-color: #A87393;
+}
+
+QFrame#frmTutar {
+    background-color: #FAF7F9;
+    border: 1px solid #E9DCE5;
+    border-radius: 8px;
+    min-height: 36px;
+}
+
+QLineEdit#txtTutar {
+    border: none;
+    background: transparent;
+    min-height: 34px;
+}
+
+QLabel#lblTL {
+    padding-right: 10px;
+}</string>
+  </property>
+  <property name="finZemin" stdset="0">
+   <bool>true</bool>
+  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -18,153 +62,6 @@
   </property>
   <property name="windowTitle">
    <string>Yeni İşlem</string>
-  </property>
-  <property name="styleSheet">
-   <string notr="true">QDialog#sayfaIslemKaydi {
-    background-color: #FAF7F9;
-}
-
-QFrame#frmIslemAlanlari {
-    background-color: #FFFFFF;
-    border: 1px solid #EADDE5;
-    border-radius: 14px;
-}
-
-QLabel {
-    color: #5E4959;
-    font: bold 13px &quot;Segoe UI&quot;;
-}
-
-QLabel#lblYeniIslemBaslik {
-    color: #2D1E2B;
-    font: bold 28px &quot;Segoe UI&quot;;
-}
-
-QLineEdit, QComboBox, QDateEdit, QDoubleSpinBox {
-    background-color: #FFFFFF;
-    color: #382B36;
-    border: 1px solid #E1D3DC;
-    border-radius: 9px;
-    font: 14px &quot;Segoe UI&quot;;
-    min-height: 36px;
-    padding-left: 10px;
-    selection-background-color: #F2DBE7;
-    selection-color: #402539;
-}
-
-QComboBox, QDateEdit, QDoubleSpinBox {
-    padding-right: 34px;
-}
-
-QLineEdit:hover, QComboBox:hover, QDateEdit:hover, QDoubleSpinBox:hover {
-    border-color: #C8A7BC;
-}
-
-QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QDoubleSpinBox:focus {
-    border-color: #A87393;
-    background-color: #FFFBFD;
-}
-
-QComboBox::drop-down, QDateEdit::drop-down {
-    subcontrol-origin: padding;
-    subcontrol-position: top right;
-    width: 30px;
-    border: none;
-    border-left: 1px solid #EADDE5;
-    border-top-right-radius: 8px;
-    border-bottom-right-radius: 8px;
-    background-color: #F5EEF3;
-}
-
-QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {
-    subcontrol-origin: padding;
-    width: 30px;
-    border: none;
-    border-left: 1px solid #EADDE5;
-    background-color: #F5EEF3;
-}
-
-QDoubleSpinBox::up-button {
-    subcontrol-position: top right;
-    border-top-right-radius: 8px;
-}
-
-QDoubleSpinBox::down-button {
-    subcontrol-position: bottom right;
-    border-top: 1px solid #EADDE5;
-    border-bottom-right-radius: 8px;
-}
-
-QComboBox::drop-down:hover, QDateEdit::drop-down:hover,
-QDoubleSpinBox::up-button:hover, QDoubleSpinBox::down-button:hover {
-    background-color: #EEDFE9;
-}
-
-QComboBox::drop-down:pressed, QDateEdit::drop-down:pressed,
-QDoubleSpinBox::up-button:pressed, QDoubleSpinBox::down-button:pressed {
-    background-color: #E5CCDC;
-}
-
-QComboBox::down-arrow, QDateEdit::down-arrow, QDoubleSpinBox::down-arrow {
-    image: url(:/islem_kaydi/ok-asagi.png);
-    width: 12px;
-    height: 8px;
-}
-
-QDoubleSpinBox::up-arrow {
-    image: url(:/islem_kaydi/ok-yukari.png);
-    width: 12px;
-    height: 8px;
-}
-
-QComboBox QAbstractItemView {
-    background-color: #FFFFFF;
-    color: #382B36;
-    border: 1px solid #E1D3DC;
-    selection-background-color: #F2DBE7;
-    selection-color: #402539;
-    padding: 4px;
-}
-
-QPushButton {
-    border: 1px solid transparent;
-    border-radius: 9px;
-    min-height: 36px;
-    min-width: 84px;
-    padding: 0 14px;
-    font: bold 14px &quot;Segoe UI&quot;;
-}
-
-QPushButton#btnIslemVazgec {
-    background-color: #F5EEF3;
-    border-color: #E5D5DF;
-    color: #5E4959;
-}
-
-QPushButton#btnIslemVazgec:hover {
-    background-color: #EEDFE9;
-}
-
-QPushButton#btnIslemVazgec:pressed {
-    background-color: #E5CCDC;
-}
-
-QPushButton#btnIslemKaydet {
-    background-color: #50354B;
-    color: #FFFFFF;
-}
-
-QPushButton#btnIslemKaydet:hover {
-    background-color: #684D61;
-}
-
-QPushButton#btnIslemKaydet:pressed {
-    background-color: #382539;
-}
-
-QPushButton#btnIslemKaydet:focus, QPushButton#btnIslemVazgec:focus {
-    border-color: #B77C9C;
-}</string>
   </property>
   <layout class="QVBoxLayout" name="duzenIslemPenceresi">
    <property name="spacing">
@@ -183,14 +80,44 @@ QPushButton#btnIslemKaydet:focus, QPushButton#btnIslemVazgec:focus {
     <number>20</number>
    </property>
    <item>
-    <widget class="QLabel" name="lblYeniIslemBaslik">
-     <property name="text">
-      <string>Yeni işlem</string>
+    <widget class="QFrame" name="frmIslemDialogBaslik">
+     <property name="finVurgu" stdset="0">
+      <bool>true</bool>
      </property>
+     <layout class="QVBoxLayout" name="lytIslemDialogBaslik">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
+      <property name="rightMargin">
+       <number>13</number>
+      </property>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="leftMargin">
+       <number>13</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="lblYeniIslemBaslik">
+        <property name="finRol" stdset="0">
+         <string>bolum</string>
+        </property>
+        <property name="text">
+         <string>Yeni işlem</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
     </widget>
    </item>
    <item>
     <widget class="QFrame" name="frmIslemAlanlari">
+     <property name="finKart" stdset="0">
+      <bool>true</bool>
+     </property>
      <layout class="QGridLayout" name="duzenIslemAlanlari" columnstretch="1,1">
       <property name="leftMargin">
        <number>18</number>
@@ -228,7 +155,7 @@ QPushButton#btnIslemKaydet:focus, QPushButton#btnIslemVazgec:focus {
         <item>
          <widget class="QDateEdit" name="dtIslemTarihi">
           <property name="locale">
-           <locale language="Turkish" country="Turkey"/>
+           <locale language="Turkish" country="Turkey" />
           </property>
           <property name="displayFormat">
            <string>dd.MM.yyyy</string>
@@ -383,30 +310,6 @@ QPushButton#btnIslemKaydet:focus, QPushButton#btnIslemVazgec:focus {
               </item>
               <item>
                <widget class="QPushButton" name="btnKategoriEkle">
-                <property name="styleSheet">
-                 <string notr="true">QPushButton#btnKategoriEkle {
-    background-color: #F5EEF3;
-    color: #50354B;
-    border: 1px solid #E1D3DC;
-    border-radius: 7px;
-    min-height: 26px;
-    min-width: 0px;
-    padding: 0px 10px;
-    font: bold 12px &quot;Segoe UI&quot;;
-}
-
-QPushButton#btnKategoriEkle:hover {
-    background-color: #EEDFE9;
-}
-
-QPushButton#btnKategoriEkle:pressed {
-    background-color: #E5CCDC;
-}
-
-QPushButton#btnKategoriEkle:focus {
-    border-color: #A87393;
-}</string>
-                </property>
                 <property name="text">
                  <string>+ Kategori Ekle</string>
                 </property>
@@ -471,24 +374,6 @@ QPushButton#btnKategoriEkle:focus {
         </item>
         <item>
          <widget class="QFrame" name="frmTutar">
-          <property name="styleSheet">
-           <string notr="true">QFrame#frmTutar {
-    background-color: #FFFFFF;
-    border: 1px solid #E1D3DC;
-    border-radius: 9px;
-    min-height: 36px;
-}
-
-QLineEdit#txtTutar {
-    border: none;
-    background: transparent;
-    min-height: 34px;
-}
-
-QLabel#lblTL {
-    padding-right: 10px;
-}</string>
-          </property>
           <property name="frameShape">
            <enum>QFrame::NoFrame</enum>
           </property>
@@ -537,27 +422,8 @@ QLabel#lblTL {
      </property>
      <item>
       <widget class="QPushButton" name="btnIslemSil">
-       <property name="styleSheet">
-        <string notr="true">QPushButton#btnIslemSil {
-    background-color: #FFF0F2;
-    color: #A63248;
-    border: 1px solid #EAC5CD;
-    border-radius: 9px;
-    min-height: 36px;
-    padding: 0px 14px;
-}
-
-QPushButton#btnIslemSil:hover {
-    background-color: #FBE1E7;
-}
-
-QPushButton#btnIslemSil:pressed {
-    background-color: #F4CDD7;
-}
-
-QPushButton#btnIslemSil:focus {
-    border-color: #A63248;
-}</string>
+       <property name="finDugme" stdset="0">
+        <string>sil</string>
        </property>
        <property name="text">
         <string>İşlemi Sil</string>
@@ -589,6 +455,9 @@ QPushButton#btnIslemSil:focus {
      </item>
      <item>
       <widget class="QPushButton" name="btnIslemKaydet">
+       <property name="finDugme" stdset="0">
+        <string>birincil</string>
+       </property>
        <property name="text">
         <string>Kaydet</string>
        </property>
@@ -609,7 +478,7 @@ QPushButton#btnIslemSil:focus {
   <tabstop>btnIslemKaydet</tabstop>
  </tabstops>
  <resources>
-  <include location="islem_kaydi_simgeler.qrc"/>
+  <include location="islem_kaydi_simgeler.qrc" />
  </resources>
  <connections>
   <connection>

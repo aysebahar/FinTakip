@@ -1,0 +1,180 @@
+QWidget[finZemin="true"], QScrollArea[finZemin="true"] {
+    background-color: #F7F4F7;
+    border: none;
+}
+
+QFrame[finKart="true"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E6DCE4;
+    border-radius: 14px;
+}
+
+QFrame[finVurgu="true"] {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #66445F, stop:1 #824F70);
+    border: none;
+    border-radius: 11px;
+}
+
+QLabel {
+    color: #624B5C;
+    font: @METIN@ "Segoe UI";
+}
+QLabel[finRol="bolum"] { color: #382B36; font-size: @BOLUM@; font-weight: bold; }
+QLabel[finRol="ikincil"] { color: #6C5264; font-size: @KUCUK@; }
+QLabel[finRol="deger"] { color: #402539; font-weight: bold; }
+QLabel[finRol="gelir"] { color: #246348; font-weight: bold; }
+QLabel[finRol="gider"] { color: #943B54; font-weight: bold; }
+QLabel[finRol="hata"] { color: #93354A; }
+QFrame[finVurgu="true"] QLabel { color: #FBEBF3; }
+QFrame[finVurgu="true"] QLabel[finRol="bolum"] { color: #FFFFFF; }
+QFrame[finVurgu="true"] QLabel[finRol="buyuk"] {
+    color: #FFFFFF;
+    font-size: @VURGU@;
+    font-weight: bold;
+}
+
+QLineEdit, QComboBox, QDateEdit, QDoubleSpinBox {
+    color: #382B36;
+    background-color: #FAF7F9;
+    border: 1px solid #E9DCE5;
+    border-radius: 8px;
+    min-height: @ALAN@;
+    padding: 6px 9px;
+    font: @METIN@ "Segoe UI";
+    selection-background-color: #F0D6E4;
+    selection-color: #402539;
+}
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QDoubleSpinBox:focus {
+    border-color: #AD7897;
+    background-color: #FFFFFF;
+}
+QLineEdit:disabled, QComboBox:disabled, QDateEdit:disabled, QDoubleSpinBox:disabled {
+    color: #80727D;
+    background-color: #F2ECF0;
+}
+QComboBox, QDateEdit { padding-right: 25px; }
+QComboBox::drop-down, QDateEdit::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 23px;
+    border: none;
+}
+QComboBox::down-arrow, QDateEdit::down-arrow {
+    image: url(:/islem_kaydi/ok-asagi.png);
+    width: 12px;
+    height: 8px;
+}
+QDateEdit[finAySecici="true"] { min-width: 130px; }
+QDateEdit[finAySecici="true"]::up-button, QDateEdit[finAySecici="true"]::down-button {
+    subcontrol-origin: padding;
+    width: 22px;
+    border: none;
+    background: #F4ECF2;
+}
+QDateEdit[finAySecici="true"]::up-button { subcontrol-position: top right; }
+QDateEdit[finAySecici="true"]::down-button { subcontrol-position: bottom right; }
+QDateEdit[finAySecici="true"]::up-button:hover, QDateEdit[finAySecici="true"]::down-button:hover {
+    background: #F0DCE9;
+}
+QDateEdit[finAySecici="true"]::up-arrow {
+    image: url(:/islem_kaydi/ok-yukari.png);
+    width: 10px;
+    height: 6px;
+}
+QDateEdit[finAySecici="true"]::down-arrow { width: 10px; height: 6px; }
+QComboBox QAbstractItemView {
+    color: #382B36;
+    background: #FFFFFF;
+    border: 1px solid #E6DCE4;
+    selection-background-color: #F0D6E4;
+    selection-color: #402539;
+}
+
+QPushButton {
+    color: #654559;
+    background-color: #FFFFFF;
+    border: 1px solid #E9DCE5;
+    border-radius: 8px;
+    min-height: @ALAN@;
+    padding: 5px 10px;
+    font: bold @METIN@ "Segoe UI";
+}
+QPushButton:hover, QPushButton:focus {
+    background-color: #F3E3ED;
+    border-color: #B481A0;
+}
+QPushButton:checked {
+    background-color: #F0DCE9;
+    border-color: #C8A7BC;
+}
+QPushButton[finDugme="birincil"] {
+    color: #FFFFFF;
+    background-color: #68445E;
+    border-color: #68445E;
+}
+QPushButton[finDugme="birincil"]:hover, QPushButton[finDugme="birincil"]:focus {
+    background-color: #7A5170;
+    border-color: #7A5170;
+}
+QPushButton[finDugme="sil"] {
+    color: #93354A;
+    background-color: #FFF3F5;
+    border-color: #EAC5CD;
+}
+QPushButton[finDugme="sil"]:hover, QPushButton[finDugme="sil"]:focus {
+    background-color: #FBE1E7;
+    border-color: #C98090;
+}
+QPushButton:disabled, QPushButton[finDugme="birincil"]:disabled, QPushButton[finDugme="sil"]:disabled {
+    color: #796675;
+    background-color: #F2ECF0;
+    border-color: #E4D7E0;
+}
+
+QTableWidget, QListWidget {
+    color: #382B36;
+    background-color: #FFFFFF;
+    alternate-background-color: #FAF6F8;
+    selection-background-color: #F2DFEA;
+    selection-color: #382B36;
+    border: none;
+    font: @METIN@ "Segoe UI";
+}
+QPushButton#btnGelirGiderSil, QPushButton#btnGelirGiderDuzenle {
+    min-height: 18px;
+    padding: 2px 4px;
+    font-size: @KUCUK@;
+}
+QToolButton#btnGelirGiderYildiz {
+    min-width: 21px;
+    min-height: 22px;
+    color: #654559;
+    background: #FFFFFF;
+    border: 1px solid #E9DCE5;
+    border-radius: 6px;
+    font: 15px "Segoe UI Symbol";
+}
+QToolButton#btnGelirGiderYildiz:hover, QToolButton#btnGelirGiderYildiz:focus {
+    border-color: #B481A0;
+}
+QToolButton#btnGelirGiderYildiz:checked {
+    color: #956300;
+    background: #FFF4D0;
+    border-color: #EBC968;
+}
+QHeaderView, QHeaderView::section {
+    color: #624B5C;
+    background: #F4ECF2;
+    border: none;
+}
+QHeaderView::section { padding: 8px 7px; font: bold @METIN@ "Segoe UI"; }
+QListWidget::item { padding: 7px 9px; border-radius: 7px; }
+QListWidget#lstHatirlaticilar::item:selected,
+QListWidget#lstHatirlaticilar::item:selected:!active {
+    color: #382B36;
+    background: #E8CAE0;
+    border: 1px solid #A8799D;
+}
+
+QProgressBar { background: #F3E8EF; border: none; border-radius: 5px; }
+QProgressBar::chunk { background: #AD668B; border-radius: 5px; }

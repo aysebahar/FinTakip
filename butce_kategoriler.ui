@@ -2,6 +2,17 @@
 <ui version="4.0">
  <class>sayfaButceKategoriler</class>
  <widget class="QWidget" name="sayfaButceKategoriler">
+  <property name="styleSheet">
+   <string notr="true">QTableWidget#tblButce QLabel#lblHarcamaYuzdesi { font-weight: bold; min-width: 38px; }
+QTableWidget#tblButce QLabel#lblHarcamaYuzdesi[kategoriUyari="yakin"] { color: #956300; }
+QTableWidget#tblButce QLabel#lblHarcamaYuzdesi[kategoriUyari="doldu"] { color: #93354A; }
+QTableWidget#tblButce QProgressBar { min-height: 9px; max-height: 9px; }
+QTableWidget#tblButce QProgressBar[kategoriUyari="yakin"]::chunk { background-color: #AD761F; }
+QTableWidget#tblButce QProgressBar[kategoriUyari="doldu"]::chunk { background-color: #A63248; }</string>
+  </property>
+  <property name="finZemin" stdset="0">
+   <bool>true</bool>
+  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -10,698 +21,423 @@
     <height>545</height>
    </rect>
   </property>
-  <property name="styleSheet">
-   <string notr="true">/* Sayfa ve başlık */
-QWidget#sayfaButceKategoriler {
-    background-color: #FBF6F9;
-}
-
-QLabel#lblSayfaBaslik {
-    color: #402539;
-    font: bold 26px &quot;Georgia&quot;;
-}
-
-QLabel#lblButceAyi {
-    color: #624B5C;
-    font: 13px &quot;Segoe UI&quot;;
-}
-
-/* Ay ve kategori türü seçicileri */
-QDateEdit#dtButceAyi,
-QComboBox#cmbKategoriTuru {
-    background-color: #FFFCFE;
-    color: #402539;
-    border: 1px solid #DCCBD7;
-    border-radius: 7px;
-    padding: 6px 9px;
-    min-height: 20px;
-    font: 13px &quot;Segoe UI&quot;;
-}
-
-QComboBox#cmbKategoriTuru {
-    min-width: 85px;
-}
-
-QComboBox#cmbKategoriTuru QAbstractItemView {
-    background-color: #FFFCFE;
-    color: #402539;
-    selection-background-color: #F0DDE9;
-    selection-color: #402539;
-}
-
-QDateEdit#dtButceAyi:disabled {
-    background-color: #F2ECF0;
-    color: #82717E;
-}
-
-/* Kategori tablosu */
-QTableWidget#tblButce {
-    background-color: #FFFCFE;
-    color: #402539;
-    border: 1px solid #E4D7E0;
-    border-radius: 11px;
-    padding: 3px;
-    selection-background-color: #F0DDE9;
-    selection-color: #402539;
-    font: bold 15px &quot;&quot;Segoe UI&quot;&quot;;
-}
-
-
-QTableWidget#tblButce QHeaderView::section {
-    background-color: #F3E9F0;
-    color: #684E60;
-    border: none;
-    padding: 9px 6px;
-    font: bold 14px &quot;Segoe UI&quot;;
-}
-
-/* Harcama tutarı, çubuğu ve yüzdesi */
-QTableWidget#tblButce QProgressBar {
-    background-color: #E8DFE5;
-    border: none;
-    border-radius: 5px;
-    min-height: 11px;
-    max-height: 11px;
-}
-
-QTableWidget#tblButce QProgressBar::chunk {
-    background-color: #8B677F;
-    border-radius: 5px;
-}
-
-QTableWidget#tblButce QLabel#lblHarcamaTutari {
-    color: #624B5C;
-    font: 12px &quot;Segoe UI&quot;;
-}
-
-QTableWidget#tblButce QLabel#lblHarcamaYuzdesi {
-    color: #624B5C;
-    font: bold 14px &quot;Segoe UI&quot;;
-    min-width: 38px;
-}
-
-QTableWidget#tblButce QLabel#lblHarcamaYuzdesi[limitAsildi="true"] {
-    color: #93354A;
-}
-
-/* Ekleme ve silme düğmeleri */
-QPushButton#btnKategoriEkle,
-QPushButton#btnKategoriSil {
-    background-color: #FFFCFE;
-    color: #50354B;
-    border: 1px solid #DCCBD7;
-    border-radius: 7px;
-    padding: 7px 12px;
-    font: 13px &quot;Segoe UI&quot;;
-}
-
-QPushButton#btnKategoriEkle:hover,
-QPushButton#btnKategoriSil:hover {
-    background-color: #F3E9F0;
-    border-color: #B796AD;
-}
-
-QPushButton#btnKategoriSil:disabled {
-    background-color: #F2ECF0;
-    color: #82717E;
-    border-color: #E4D7E0;
-}
-
-/* Limitleri Kaydet */
-QPushButton#btnButceLimiti {
-    background-color: #68475F;
-    color: #FFFFFF;
-    border: 1px solid #68475F;
-    border-radius: 7px;
-    padding: 7px 13px;
-    font: bold 13px &quot;Segoe UI&quot;;
-}
-
-QPushButton#btnButceLimiti:hover {
-    background-color: #7C5572;
-    border-color: #7C5572;
-}
-
-QPushButton#btnButceLimiti:disabled {
-    background-color: #EDE3EA;
-    color: #796675;
-    border-color: #E4D7E0;
-}</string>
-  </property>
-  <property name="finansSayfasi" stdset="0">
-   <bool>true</bool>
-  </property>
-  <layout class="QVBoxLayout" name="lytSayfa">
+  <layout class="QVBoxLayout" name="lytButceSayfasi">
    <property name="spacing">
-    <number>14</number>
-   </property>
-   <property name="leftMargin">
-    <number>24</number>
-   </property>
-   <property name="topMargin">
-    <number>24</number>
-   </property>
-   <property name="rightMargin">
-    <number>24</number>
+    <number>0</number>
    </property>
    <property name="bottomMargin">
-    <number>24</number>
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
    </property>
    <item>
-    <widget class="QLabel" name="lblSayfaBaslik">
-     <property name="text">
-      <string>Bütçe ve Kategoriler</string>
+    <widget class="QScrollArea" name="scrButce">
+     <property name="widgetResizable">
+      <bool>true</bool>
      </property>
-    </widget>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="lytButceDonemi">
-     <item>
-      <widget class="QLabel" name="lblButceAyi">
-       <property name="text">
-        <string>Ay</string>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="finZemin" stdset="0">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="wgtButceIcerik">
+      <property name="finZemin" stdset="0">
+       <bool>true</bool>
+      </property>
+      <layout class="QVBoxLayout" name="lytSayfa">
+       <property name="spacing">
+        <number>14</number>
        </property>
-       <property name="buddy">
-        <cstring>dtButceAyi</cstring>
+       <property name="leftMargin">
+        <number>20</number>
        </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QDateEdit" name="dtButceAyi">
-       <property name="displayFormat">
-        <string>MMMM yyyy</string>
+       <property name="topMargin">
+        <number>3</number>
        </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="cmbKategoriTuru">
-       <property name="styleSheet">
-        <string notr="true">/* Sayfa ve başlık */
-QWidget#sayfaButceKategoriler {
-    background-color: #FBF6F9;
-}
-
-QLabel#lblSayfaBaslik {
-    color: #402539;
-    font: bold 26px &quot;Georgia&quot;;
-}
-
-QLabel#lblButceAyi {
-    color: #624B5C;
-    font: 13px &quot;Segoe UI&quot;;
-}
-
-/* Ay ve kategori türü seçicileri */
-QDateEdit#dtButceAyi,
-QComboBox#cmbKategoriTuru {
-    background-color: #FFFCFE;
-    color: #402539;
-    border: 1px solid #DCCBD7;
-    border-radius: 7px;
-    padding: 6px 9px;
-    min-height: 20px;
-    font: 13px &quot;Segoe UI&quot;;
-}
-
-QComboBox#cmbKategoriTuru {
-    min-width: 85px;
-}
-
-QComboBox#cmbKategoriTuru QAbstractItemView {
-    background-color: #FFFCFE;
-    color: #402539;
-    selection-background-color: #F0DDE9;
-    selection-color: #402539;
-}
-
-QDateEdit#dtButceAyi:disabled {
-    background-color: #F2ECF0;
-    color: #82717E;
-}
-
-/* Kategori tablosu */
-QTableWidget#tblButce {
-    background-color: #FFFCFE;
-    color: #402539;
-    border: 1px solid #E4D7E0;
-    border-radius: 11px;
-    padding: 3px;
-    selection-background-color: #F0DDE9;
-    selection-color: #402539;
-    font: 14px &quot;Segoe UI&quot;;
-}
-
-QTableWidget#tblButce::item {
-    padding-left: 9px;
-}
-
-QTableWidget#tblButce QHeaderView::section {
-    background-color: #F3E9F0;
-    color: #684E60;
-    border: none;
-    padding: 9px 6px;
-    font: bold 12px &quot;Segoe UI&quot;;
-}
-
-/* Harcama yüzdeleri */
-QTableWidget#tblButce QProgressBar {
-    background-color: #E8DFE5;
-    border: none;
-    border-radius: 4px;
-}
-
-QTableWidget#tblButce QProgressBar::chunk {
-    background-color: #8B677F;
-    border-radius: 4px;
-}
-
-QTableWidget#tblButce QLabel {
-    color: #624B5C;
-    font: bold 12px &quot;Segoe UI&quot;;
-}
-
-/* Ekleme ve silme düğmeleri */
-QPushButton#btnKategoriEkle,
-QPushButton#btnKategoriSil {
-    background-color: #FFFCFE;
-    color: #50354B;
-    border: 1px solid #DCCBD7;
-    border-radius: 7px;
-    padding: 7px 12px;
-    font: 13px &quot;Segoe UI&quot;;
-}
-
-QPushButton#btnKategoriEkle:hover,
-QPushButton#btnKategoriSil:hover {
-    background-color: #F3E9F0;
-    border-color: #B796AD;
-}
-
-QPushButton#btnKategoriSil:disabled {
-    background-color: #F2ECF0;
-    color: #82717E;
-    border-color: #E4D7E0;
-}
-
-/* Limitleri Kaydet */
-QPushButton#btnButceLimiti {
-    background-color: #68475F;
-    color: #FFFFFF;
-    border: 1px solid #68475F;
-    border-radius: 7px;
-    padding: 7px 13px;
-    font: bold 13px &quot;Segoe UI&quot;;
-}
-
-QPushButton#btnButceLimiti:hover {
-    background-color: #7C5572;
-    border-color: #7C5572;
-}
-
-QPushButton#btnButceLimiti:disabled {
-    background-color: #EDE3EA;
-    color: #796675;
-    border-color: #E4D7E0;
-}</string>
+       <property name="rightMargin">
+        <number>20</number>
        </property>
-       <property name="currentIndex">
-        <number>0</number>
+       <property name="bottomMargin">
+        <number>24</number>
        </property>
        <item>
-        <property name="text">
-         <string>Gider</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>Gelir</string>
-        </property>
-       </item>
-      </widget>
-     </item>
-     <item>
-      <spacer name="spcButceAyi">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>40</width>
-         <height>20</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="lytButceTabloSatiri" stretch="1,0,0">
-     <item>
-      <widget class="QWidget" name="wgtButceTabloAlani" native="true">
-       <property name="maximumSize">
-        <size>
-         <width>1100</width>
-         <height>16777215</height>
-        </size>
-       </property>
-       <layout class="QVBoxLayout" name="verticalLayout">
-        <property name="leftMargin">
-         <number>0</number>
-        </property>
-        <property name="topMargin">
-         <number>0</number>
-        </property>
-        <property name="rightMargin">
-         <number>0</number>
-        </property>
-        <property name="bottomMargin">
-         <number>0</number>
-        </property>
-        <item>
-         <widget class="QTableWidget" name="tblButce">
-          <property name="maximumSize">
-           <size>
-            <width>16777215</width>
-            <height>360</height>
-           </size>
+        <widget class="QFrame" name="frmButceDonemi">
+         <property name="finKart" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QHBoxLayout" name="lytButceDonemi">
+          <property name="bottomMargin">
+           <number>11</number>
           </property>
-          <property name="styleSheet">
-           <string notr="true"/>
+          <property name="rightMargin">
+           <number>16</number>
           </property>
-          <property name="editTriggers">
-           <set>QAbstractItemView::NoEditTriggers</set>
+          <property name="topMargin">
+           <number>11</number>
           </property>
-          <property name="alternatingRowColors">
-           <bool>false</bool>
-          </property>
-          <property name="selectionMode">
-           <enum>QAbstractItemView::SingleSelection</enum>
-          </property>
-          <property name="selectionBehavior">
-           <enum>QAbstractItemView::SelectRows</enum>
-          </property>
-          <property name="showGrid">
-           <bool>false</bool>
-          </property>
-          <attribute name="verticalHeaderVisible">
-           <bool>false</bool>
-          </attribute>
-          <attribute name="verticalHeaderDefaultSectionSize">
-           <number>48</number>
-          </attribute>
-          <column>
-           <property name="text">
-            <string>Kategori</string>
-           </property>
-          </column>
-          <column>
-           <property name="text">
-            <string>Aylık limit</string>
-           </property>
-          </column>
-          <column>
-           <property name="text">
-            <string>Bu Ay Harcanan</string>
-           </property>
-          </column>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-     </item>
-     <item alignment="Qt::AlignTop">
-      <widget class="QFrame" name="frmKategoriYonetimi">
-       <property name="minimumSize">
-        <size>
-         <width>240</width>
-         <height>120</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>280</width>
-         <height>16777215</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">QFrame#frmKategoriYonetimi {
-    background-color: #FFFFFF;
-    border: 1px solid #E6DCE4;
-    border-radius: 14px;
-}
-
-QLabel#lbKategoriYonetimiBaslik {
-    color: #382B36;
-    font: bold 15px &quot;Segoe UI&quot;;
-}
-
-QLabel#lblKategoriAdi,
-QLabel#lblKategoriLimiti,
-QLabel#lblSeciliKategori {
-    color: #6C5264;
-    font: 13px &quot;Segoe UI&quot;;
-}
-
-QLineEdit#txtKategoriAdi,
-QDoubleSpinBox#spnKategoriLimiti {
-    background-color: #FAF7F9;
-    color: #382B36;
-    border: 1px solid #E9DCE5;
-    border-radius: 8px;
-    padding-left: 8px;
-    font: 13px &quot;Segoe UI&quot;;
-}
-
-QDoubleSpinBox#spnKategoriLimiti {
-    padding-right: 8px;
-}
-
-QLineEdit#txtKategoriAdi:focus,
-QDoubleSpinBox#spnKategoriLimiti:focus {
-    border-color: #A87393;
-}
-
-QDoubleSpinBox#spnKategoriLimiti:disabled {
-    background-color: #F2ECF0;
-    color: #82717E;
-}
-
-QPushButton#btnKategoriEkle {
-    background-color: #382B36;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 12px;
-    font: bold 13px &quot;Segoe UI&quot;;
-}
-
-QPushButton#btnKategoriEkle:hover,
-QPushButton#btnKategoriEkle:focus {
-    background-color: #50354B;
-}
-
-QPushButton#btnKategoriSil {
-    background-color: #F5EEF3;
-    color: #93354A;
-    border: 1px solid #E6DCE4;
-    border-radius: 8px;
-    padding: 4px 9px;
-    font: 13px &quot;Segoe UI&quot;;
-}
-
-QPushButton#btnKategoriSil:hover:enabled,
-QPushButton#btnKategoriSil:focus {
-    border-color: #A87393;
-}
-
-QPushButton#btnKategoriSil:disabled {
-    background-color: #FAF7F9;
-    color: #82717E;
-    border-color: #E9DCE5;
-}</string>
-       </property>
-       <layout class="QVBoxLayout" name="verticalLayout_3">
-        <property name="spacing">
-         <number>8</number>
-        </property>
-        <property name="leftMargin">
-         <number>14</number>
-        </property>
-        <property name="topMargin">
-         <number>12</number>
-        </property>
-        <property name="rightMargin">
-         <number>14</number>
-        </property>
-        <property name="bottomMargin">
-         <number>12</number>
-        </property>
-        <item>
-         <widget class="QLabel" name="lbKategoriYonetimiBaslik">
-          <property name="text">
-           <string>Kategori Yönetimi</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <layout class="QVBoxLayout" name="verticalLayout_2">
-          <property name="spacing">
-           <number>3</number>
+          <property name="leftMargin">
+           <number>16</number>
           </property>
           <item>
-           <widget class="QLabel" name="lblKategoriAdi">
+           <widget class="QLabel" name="lblButceAyi">
             <property name="text">
-             <string>Kategori adı</string>
+             <string>Ay</string>
             </property>
             <property name="buddy">
-             <cstring>txtKategoriAdi</cstring>
+             <cstring>dtButceAyi</cstring>
             </property>
            </widget>
           </item>
           <item>
-           <widget class="QLineEdit" name="txtKategoriAdi">
-            <property name="minimumSize">
-             <size>
-              <width>0</width>
-              <height>34</height>
-             </size>
+           <widget class="QDateEdit" name="dtButceAyi">
+            <property name="finAySecici" stdset="0">
+             <bool>true</bool>
+            </property>
+            <property name="displayFormat">
+             <string>MMMM yyyy</string>
             </property>
            </widget>
           </item>
-         </layout>
-        </item>
-        <item>
-         <widget class="QPushButton" name="btnKategoriEkle">
-          <property name="minimumSize">
-           <size>
-            <width>0</width>
-            <height>36</height>
-           </size>
-          </property>
-          <property name="text">
-           <string>Kategori Ekle</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLabel" name="lblSeciliKategori">
-          <property name="text">
-           <string>Kategori seçilmedi</string>
-          </property>
-          <property name="wordWrap">
-           <bool>true</bool>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QWidget" name="wgtKategoriLimiti" native="true">
-          <layout class="QHBoxLayout" name="lytKategoriLimiti" stretch="0,1">
-           <property name="spacing">
-            <number>8</number>
-           </property>
-           <property name="leftMargin">
-            <number>0</number>
-           </property>
-           <property name="topMargin">
-            <number>0</number>
-           </property>
-           <property name="rightMargin">
-            <number>0</number>
-           </property>
-           <property name="bottomMargin">
-            <number>0</number>
-           </property>
-           <item>
-            <widget class="QLabel" name="lblKategoriLimiti">
+          <item>
+           <widget class="QComboBox" name="cmbKategoriTuru">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <item>
              <property name="text">
-              <string>Aylık limit (TL)</string>
+              <string>Gider</string>
              </property>
-             <property name="buddy">
-              <cstring>spnKategoriLimiti</cstring>
+            </item>
+            <item>
+             <property name="text">
+              <string>Gelir</string>
              </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QDoubleSpinBox" name="spnKategoriLimiti">
-             <property name="minimumSize">
-              <size>
-               <width>0</width>
-               <height>34</height>
-              </size>
-             </property>
-             <property name="toolTip">
-              <string>Limiti kaldırmak için 0 gir.</string>
-             </property>
-             <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-             </property>
-             <property name="buttonSymbols">
-              <enum>QAbstractSpinBox::NoButtons</enum>
-             </property>
-             <property name="decimals">
-              <number>2</number>
-             </property>
-             <property name="maximum">
-              <double>999999999.990000009536743</double>
-             </property>
-            </widget>
-           </item>
-          </layout>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="btnButceLimiti">
-          <property name="text">
-           <string>Limitleri Kaydet</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="btnKategoriSil">
-          <property name="minimumSize">
-           <size>
-            <width>0</width>
-            <height>34</height>
-           </size>
-          </property>
-          <property name="text">
-           <string>Kategori Sil</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-     </item>
-     <item>
-      <spacer name="spcButceTabloSagi">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>0</width>
-         <height>0</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <spacer name="verticalSpacer">
-     <property name="orientation">
-      <enum>Qt::Vertical</enum>
-     </property>
-     <property name="sizeHint" stdset="0">
-      <size>
-       <width>20</width>
-       <height>40</height>
-      </size>
-     </property>
-    </spacer>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spcButceAyi">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="lytButceTabloSatiri" stretch="1,0">
+         <item>
+          <widget class="QFrame" name="wgtButceTabloAlani" native="true">
+           <property name="finKart" stdset="0">
+            <bool>true</bool>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout">
+            <property name="leftMargin">
+             <number>15</number>
+            </property>
+            <property name="topMargin">
+             <number>13</number>
+            </property>
+            <property name="rightMargin">
+             <number>15</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblButceListeBaslik">
+              <property name="finRol" stdset="0">
+               <string>bolum</string>
+              </property>
+              <property name="text">
+               <string>Kategori bütçeleri</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="tblButce">
+              <property name="editTriggers">
+               <set>QAbstractItemView::NoEditTriggers</set>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionMode">
+               <enum>QAbstractItemView::SingleSelection</enum>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+              <property name="showGrid">
+               <bool>false</bool>
+              </property>
+              <attribute name="verticalHeaderVisible">
+               <bool>false</bool>
+              </attribute>
+              <attribute name="verticalHeaderDefaultSectionSize">
+               <number>48</number>
+              </attribute>
+              <column>
+               <property name="text">
+                <string>Kategori</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Aylık limit</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Bu Ay Harcanan</string>
+               </property>
+              </column>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item alignment="Qt::AlignTop">
+          <widget class="QFrame" name="frmKategoriYonetimi">
+           <property name="finKart" stdset="0">
+            <bool>true</bool>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>240</width>
+             <height>120</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>280</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_3">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <property name="leftMargin">
+             <number>14</number>
+            </property>
+            <property name="topMargin">
+             <number>12</number>
+            </property>
+            <property name="rightMargin">
+             <number>14</number>
+            </property>
+            <property name="bottomMargin">
+             <number>12</number>
+            </property>
+            <item>
+             <widget class="QFrame" name="frmButceYonetimBaslik">
+              <property name="finVurgu" stdset="0">
+               <bool>true</bool>
+              </property>
+              <layout class="QVBoxLayout" name="lytButceYonetimBaslik">
+               <property name="spacing">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>10</number>
+               </property>
+               <property name="rightMargin">
+                <number>13</number>
+               </property>
+               <property name="topMargin">
+                <number>10</number>
+               </property>
+               <property name="leftMargin">
+                <number>13</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lbKategoriYonetimiBaslik">
+                 <property name="finRol" stdset="0">
+                  <string>bolum</string>
+                 </property>
+                 <property name="text">
+                  <string>Kategori Yönetimi</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="verticalLayout_2">
+              <property name="spacing">
+               <number>3</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="lblKategoriAdi">
+                <property name="text">
+                 <string>Kategori adı</string>
+                </property>
+                <property name="buddy">
+                 <cstring>txtKategoriAdi</cstring>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="txtKategoriAdi">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>34</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnKategoriEkle">
+              <property name="finDugme" stdset="0">
+               <string>birincil</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>36</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Kategori Ekle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblSeciliKategori">
+              <property name="text">
+               <string>Kategori seçilmedi</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QWidget" name="wgtKategoriLimiti" native="true">
+              <layout class="QHBoxLayout" name="lytKategoriLimiti" stretch="0,1">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lblKategoriLimiti">
+                 <property name="text">
+                  <string>Aylık limit (TL)</string>
+                 </property>
+                 <property name="buddy">
+                  <cstring>spnKategoriLimiti</cstring>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QDoubleSpinBox" name="spnKategoriLimiti">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>34</height>
+                  </size>
+                 </property>
+                 <property name="toolTip">
+                  <string>Limiti kaldırmak için 0 gir.</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                 </property>
+                 <property name="buttonSymbols">
+                  <enum>QAbstractSpinBox::NoButtons</enum>
+                 </property>
+                 <property name="decimals">
+                  <number>2</number>
+                 </property>
+                 <property name="maximum">
+                  <double>999999999.990000009536743</double>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnButceLimiti">
+              <property name="finDugme" stdset="0">
+               <string>birincil</string>
+              </property>
+              <property name="text">
+               <string>Limitleri Kaydet</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnKategoriSil">
+              <property name="finDugme" stdset="0">
+               <string>sil</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>34</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>Kategori Sil</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
    </item>
   </layout>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

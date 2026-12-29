@@ -1,43 +1,47 @@
-from PyQt5.QtWidgets import QMenu
+from PyQt5.QtCore import Qt
 
 from analiz_rapor import AnalizRapor
+from arayuz_stili import temayi_uygula
 from butce_kategoriler import ButceKategoriler
 from gelirgider import GelirGider
+from profil import ProfilMenusu
 
 
-def profil_menusunu_bagla(dugme):
-    menu = QMenu(dugme)
-    menu.addAction("Hesabı düzenle").setEnabled(False)
-    menu.addAction("Tema ayarları").setEnabled(False)
-    dugme.setMenu(menu)
-
-
-def sayfalari_hazirla(pencere, islemler, kategoriler):
-    gelir_gider = GelirGider(islemler, kategoriler)
+def sayfalari_hazirla(pencere, finans, finans_kaydet):
+    gelir_gider = GelirGider(finans.islemler, finans.kategoriler, finans_kaydet)
     pencere.scrGelirGider.setWidget(gelir_gider)
-    profil_menusunu_bagla(pencere.btnProfilMenu)
-    profil_menusunu_bagla(gelir_gider.btnProfilMenu)
 
     sayfalar = pencere.stkSayfalar
-    butce = ButceKategoriler(islemler, kategoriler)
-    analiz = AnalizRapor(islemler)
+    butce = ButceKategoriler(finans.islemler, finans.kategoriler, finans.kategori_limitleri, finans_kaydet)
+    analiz = AnalizRapor(finans.islemler)
     sayfalar.addWidget(butce)
     sayfalar.addWidget(analiz)
+    pencere.finans_sayfalari = (gelir_gider, butce, analiz)
+    pencere.lblUstBaslik.setTextFormat(Qt.PlainText)
+    pencere.profil_menusu = ProfilMenusu(pencere)
+    pencere.renkleri_guncelle()
 
     butce.kategoriler_degisti.connect(gelir_gider.kategorileri_guncelle)
 
-    menu_dugmeleri = {
-        pencere.sayfaGostergePaneli: pencere.btnGostergePaneli,
-        pencere.sayfaGelirGiderAlani: pencere.btnGelirGider,
-        butce: pencere.btnButceKategoriler,
-        analiz: pencere.btnAnalizRapor,
+    menu_sayfalari = {
+        pencere.sayfaGostergePaneli: (pencere.btnGostergePaneli, "Merhaba"),
+        pencere.sayfaGelirGiderAlani: (pencere.btnGelirGider, "Gelir/Gider Yönetimi"),
+        butce: (pencere.btnButceKategoriler, "Bütçe ve Kategoriler"),
+        analiz: (pencere.btnAnalizRapor, "Analiz ve Rapor"),
     }
-    for sayfa, dugme in menu_dugmeleri.items():
+    for sayfa, (dugme, _) in menu_sayfalari.items():
         dugme.clicked.connect(lambda _tiklandi, sayfa=sayfa: sayfalar.setCurrentWidget(sayfa))
 
     def aktif_menuyu_guncelle(sayfa_no):
         aktif_sayfa = sayfalar.widget(sayfa_no)
-        menu_dugmeleri[aktif_sayfa].setChecked(True)
+        dugme, baslik = menu_sayfalari[aktif_sayfa]
+        dugme.setChecked(True)
+        if aktif_sayfa is pencere.sayfaGostergePaneli:
+            pencere.profil_menusu.selamlamayi_guncelle()
+        else:
+            pencere.lblUstBaslik.setText(baslik)
+            temali_sayfa = gelir_gider if aktif_sayfa is pencere.sayfaGelirGiderAlani else aktif_sayfa
+            temayi_uygula(temali_sayfa, pencere.width() >= 1440, zorla=True)
         if aktif_sayfa is butce:
             butce.yenile()
 
