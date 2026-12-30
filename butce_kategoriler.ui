@@ -204,7 +204,7 @@ QTableWidget#tblButce QProgressBar[kategoriUyari="doldu"]::chunk { background-co
               </column>
               <column>
                <property name="text">
-                <string>Bu Ay Harcanan</string>
+                <string>Harcanan</string>
                </property>
               </column>
              </widget>
@@ -386,6 +386,16 @@ QTableWidget#tblButce QProgressBar[kategoriUyari="doldu"]::chunk { background-co
                 </widget>
                </item>
               </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnLimitleriKopyala">
+              <property name="text">
+               <string>Geçen ayın limitlerini kopyala</string>
+              </property>
+              <property name="toolTip">
+               <string>Seçili aydan önceki ayın limitlerini boş kategorilere taslak olarak ekle.</string>
+              </property>
              </widget>
             </item>
             <item>

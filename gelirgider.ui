@@ -405,9 +405,6 @@
              <property name="checkable">
               <bool>true</bool>
              </property>
-             <property name="checked">
-              <bool>true</bool>
-             </property>
              <property name="autoExclusive">
               <bool>true</bool>
              </property>
@@ -425,6 +422,9 @@
               <string>Gider</string>
              </property>
              <property name="checkable">
+              <bool>true</bool>
+             </property>
+             <property name="checked">
               <bool>true</bool>
              </property>
              <property name="autoExclusive">
@@ -632,5 +632,18 @@
  <resources>
   <include location="islem_kaydi_simgeler.qrc" />
  </resources>
- <connections />
+ <connections>
+  <connection>
+   <sender>txtYeniTutar</sender>
+   <signal>returnPressed()</signal>
+   <receiver>btnYeniIslemKaydet</receiver>
+   <slot>click()</slot>
+  </connection>
+  <connection>
+   <sender>txtYeniAciklama</sender>
+   <signal>returnPressed()</signal>
+   <receiver>btnYeniIslemKaydet</receiver>
+   <slot>click()</slot>
+  </connection>
+ </connections>
 </ui>

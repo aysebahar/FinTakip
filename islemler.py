@@ -9,15 +9,6 @@ from hatirlaticilar import odeme_kategorisi
 from islem_kaydi import islem_formunu_hazirla, silme_onaylandi_mi
 
 
-# Tarih, açıklama, kategori, işlem türü, tutar
-ORNEK_ISLEMLER = (
-    ("16.12.2026", "Otobüs kartı", "Ulaşım", "gider", 80),
-    ("16.12.2026", "Kahve", "Yeme İçme", "gider", 40),
-    ("15.12.2026", "Burs ödemesi", "Burs", "gelir", 850),
-    ("16.12.2026", "Market alışverişi", "Market", "gider", 120),
-)
-
-
 def islem_tarihi(islem):
     return QDate.fromString(islem[0], "dd.MM.yyyy")
 
@@ -32,7 +23,7 @@ def tarih_sirasina_diz(islemler, yeniden_eskiye=True):
 
 
 def para_yazisi(tutar):
-    return f"{tutar:.2f} TL".replace(".", ",")
+    return f"{tutar:,.2f}".translate(str.maketrans(",.", ".,")) + " TL"
 
 
 def aylik_ozet(islemler, ay):
@@ -59,16 +50,13 @@ def islem_ozeti(islemler):
     return gelir, gider, kategori_giderleri
 
 
-def kategori_limit_yuzdesi(harcama, limit):
-    return int(Decimal(harcama) * 100 / Decimal(limit)) if limit > 0 else 0
-
-
-def kategori_limit_durumu(yuzde):
+def limit_kullanimi(harcama, limit):
+    yuzde = int(Decimal(harcama) * 100 / Decimal(limit)) if limit > 0 else 0
     if yuzde >= 100:
-        return "doldu"
-    if yuzde >= 85:
-        return "yakin"
-    return "normal"
+        return yuzde, "doldu"
+    if yuzde >= 80:
+        return yuzde, "yakin"
+    return yuzde, "normal"
 
 
 def yildizli_mi(islem):

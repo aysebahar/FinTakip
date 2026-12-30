@@ -1,15 +1,13 @@
-from contextlib import closing, contextmanager
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
-import json
-from pathlib import Path
-import sqlite3
+
+from pymongo import MongoClient
+from pymongo.errors import DuplicateKeyError, PyMongoError
 
 from PyQt5.QtCore import QDate, Qt
 
 from arayuz_stili import fintakip_ayarlari
-from hatirlaticilar import RENKLER, HatirlaticiKaydi
-from islemler import ORNEK_ISLEMLER
+from hatirlaticilar import RENKLER, HatirlaticiKaydi, aylik_hatirlaticilari_ilerlet
 from kategoriler import kategorileri_hazirla
 from misafir_ornekleri import misafir_orneklerini_ekle
 
@@ -40,23 +38,26 @@ class FinansVerisi:
         self.misafir_ornekleri_yuklendi = kaynak.misafir_ornekleri_yuklendi
 
     def kayda_donustur(self):
-        return json.dumps({
+        return {
             "islemler": [(*islem[:4], str(islem[4]), *islem[5:]) for islem in self.islemler],
-            "kategoriler": {ad: sorted(turler) for ad, turler in self.kategoriler.items()},
+            "kategoriler": [(ad, sorted(turler)) for ad, turler in self.kategoriler.items()],
             "kategori_limitleri": [
                 (yil, ay, kategori, str(limit))
                 for (yil, ay, kategori), limit in self.kategori_limitleri.items()
             ],
             "hatirlaticilar": [
-                (kayit.baslik, kayit.tarih.toString(Qt.ISODate), kayit.renk, kayit.kategori, kayit.odendi)
+                (
+                    kayit.baslik, kayit.tarih.toString(Qt.ISODate), kayit.renk,
+                    kayit.kategori, kayit.odendi, kayit.tekrar_gunu,
+                )
                 for kayit in self.hatirlaticilar
             ],
-            "aylik_limitler": self.aylik_limitler,
+            "aylik_limitler": self.aylik_limitler.copy(),
             "misafir_ornekleri_yuklendi": self.misafir_ornekleri_yuklendi,
-        }, ensure_ascii=False)
+        }
 
     @classmethod
-    def kayittan_olustur(cls, icerik):
+    def kayittan_olustur(cls, kayit):
         def tutar(deger):
             sayi = Decimal(deger)
             if not sayi.is_finite() or sayi <= 0:
@@ -64,58 +65,58 @@ class FinansVerisi:
             return sayi
 
         try:
-            kayit = json.loads(icerik)
             islemler = [
                 (tarih, aciklama, kategori, tur, tutar(deger), *yildiz)
                 for tarih, aciklama, kategori, tur, deger, *yildiz in kayit["islemler"]
             ]
-            kategoriler = {ad: set(turler) for ad, turler in kayit["kategoriler"].items()}
+            kategoriler = {ad: set(turler) for ad, turler in kayit["kategoriler"]}
             kategori_limitleri = {
                 (yil, ay, kategori): tutar(limit)
                 for yil, ay, kategori, limit in kayit["kategori_limitleri"]
             }
             hatirlaticilar = [
-                HatirlaticiKaydi(baslik, QDate.fromString(tarih, Qt.ISODate), renk, kategori, odendi)
-                for baslik, tarih, renk, kategori, odendi in kayit["hatirlaticilar"]
+                HatirlaticiKaydi(baslik, QDate.fromString(tarih, Qt.ISODate), renk, kategori, odendi, *tekrar)
+                for baslik, tarih, renk, kategori, odendi, *tekrar in kayit["hatirlaticilar"]
             ]
-            if any(not kayit.tarih.isValid() or kayit.renk not in RENKLER for kayit in hatirlaticilar):
+            if any(
+                not hatirlatici.tarih.isValid()
+                or hatirlatici.renk not in RENKLER
+                or type(hatirlatici.tekrar_gunu) is not int
+                or not 0 <= hatirlatici.tekrar_gunu <= 31
+                for hatirlatici in hatirlaticilar
+            ):
                 raise ValueError
             aylik_limitler = {ay: int(limit) for ay, limit in kayit["aylik_limitler"].items()}
             misafir_ornekleri_yuklendi = kayit.get("misafir_ornekleri_yuklendi", False) is True
         except (AttributeError, KeyError, TypeError, ValueError, InvalidOperation):
-            raise FinansKayitHatasi("Finans kayıtları okunamadı. Kayıt dosyasına dokunulmadı.") from None
+            raise FinansKayitHatasi("Finans kayıtları okunamadı.") from None
         return cls(islemler, kategoriler, kategori_limitleri, hatirlaticilar, aylik_limitler, misafir_ornekleri_yuklendi)
 
 
 class FinansDeposu:
     def __init__(self):
-        ayarlar = fintakip_ayarlari()
-        ayarlar.setFallbacksEnabled(False)
-        self.veritabani = Path(ayarlar.fileName()).with_name("finans.sqlite3")
-        self.ayarlar = ayarlar
-
-    @contextmanager
-    def baglan(self):
-        try:
-            self.veritabani.parent.mkdir(parents=True, exist_ok=True)
-            with closing(sqlite3.connect(self.veritabani, timeout=1)) as baglanti, baglanti:
-                baglanti.execute("""
-                    CREATE TABLE IF NOT EXISTS finans_kayitlari (
-                        profil TEXT PRIMARY KEY, surum INTEGER NOT NULL, icerik TEXT NOT NULL
-                    )
-                """)
-                yield baglanti
-        except (OSError, sqlite3.Error):
-            raise FinansKayitHatasi("Finans veritabanına erişilemedi. Yeniden dene.") from None
+        self.istemci = MongoClient(
+            "mongodb://127.0.0.1:27017",
+            serverSelectionTimeoutMS=3000,
+            timeoutMS=5000,
+        )
+        self.koleksiyon = self.istemci["fintakip"]["finans_kayitlari"]
+        self.ayarlar = fintakip_ayarlari()
+        self.ayarlar.setFallbacksEnabled(False)
 
     def oku(self, profil):
-        with self.baglan() as baglanti:
-            satir = baglanti.execute(
-                "SELECT surum, icerik FROM finans_kayitlari WHERE profil = ?", (profil,)
-            ).fetchone()
-        if satir is not None:
-            surum, icerik = satir
-            return FinansVerisi.kayittan_olustur(icerik), surum
+        try:
+            kayit = self.koleksiyon.find_one({"_id": profil})
+        except PyMongoError as hata:
+            raise FinansKayitHatasi(
+                "MongoDB’den finans kayıtları okunamadı. MongoDB servisinin çalıştığını kontrol et."
+            ) from hata
+
+        if kayit is not None:
+            surum = kayit.get("surum")
+            if isinstance(surum, bool) or not isinstance(surum, int) or surum < 1:
+                raise FinansKayitHatasi("MongoDB’deki finans kaydının sürümü geçersiz.")
+            return FinansVerisi.kayittan_olustur(kayit.get("icerik")), surum
         if profil != "misafir":
             return FinansVerisi(), 0
 
@@ -132,32 +133,37 @@ class FinansDeposu:
                     aylik_limitler[ay] = limit
         finally:
             self.ayarlar.endGroup()
-        return FinansVerisi(list(ORNEK_ISLEMLER), kategorileri_hazirla(ORNEK_ISLEMLER), aylik_limitler=aylik_limitler), 0
+        return FinansVerisi(aylik_limitler=aylik_limitler), 0
 
     def oturumu_ac(self, profil):
         for _ in range(3):
             finans, surum = self.oku(profil)
-            if profil != "misafir" or finans.misafir_ornekleri_yuklendi:
-                return finans, surum
+            bugun = QDate.currentDate()
+            ornek_eklenecek = profil == "misafir" and not finans.misafir_ornekleri_yuklendi
+            if ornek_eklenecek:
+                misafir_orneklerini_ekle(finans, bugun)
+                finans.misafir_ornekleri_yuklendi = True
 
-            misafir_orneklerini_ekle(finans, QDate.currentDate())
-            finans.misafir_ornekleri_yuklendi = True
+            tekrar_eklendi = aylik_hatirlaticilari_ilerlet(finans.hatirlaticilar, bugun)
+            if not (ornek_eklenecek or tekrar_eklendi):
+                return finans, surum
             yeni_surum = self.kaydet(profil, surum, finans)
             if yeni_surum is not None:
                 return finans, yeni_surum
-        raise FinansKayitHatasi("Misafir kayıtları başka bir pencerede değişti. Yeniden dene.")
+        raise FinansKayitHatasi("Finans kayıtları başka bir pencerede değişti. Yeniden dene.")
 
     def kaydet(self, profil, surum, finans):
         icerik = finans.kayda_donustur()
-        with self.baglan() as baglanti:
+        try:
             if surum == 0:
-                sonuc = baglanti.execute(
-                    "INSERT INTO finans_kayitlari VALUES (?, 1, ?) ON CONFLICT(profil) DO NOTHING",
-                    (profil, icerik),
-                )
-            else:
-                sonuc = baglanti.execute(
-                    "UPDATE finans_kayitlari SET surum = surum + 1, icerik = ? WHERE profil = ? AND surum = ?",
-                    (icerik, profil, surum),
-                )
-            return surum + 1 if sonuc.rowcount == 1 else None
+                self.koleksiyon.insert_one({"_id": profil, "surum": 1, "icerik": icerik})
+                return 1
+            sonuc = self.koleksiyon.update_one(
+                {"_id": profil, "surum": surum},
+                {"$set": {"icerik": icerik}, "$inc": {"surum": 1}},
+            )
+            return surum + 1 if sonuc.matched_count == 1 else None
+        except DuplicateKeyError:
+            return None
+        except PyMongoError as hata:
+            raise FinansKayitHatasi("Finans kayıtları MongoDB’ye yazılamadı. Bağlantıyı kontrol et.") from hata

@@ -197,6 +197,9 @@ QLabel#lblTL {
         </item>
         <item>
          <widget class="QComboBox" name="cmbIslemTuru">
+          <property name="currentIndex">
+           <number>1</number>
+          </property>
           <item>
            <property name="text">
             <string>Gelir</string>
@@ -313,6 +316,9 @@ QLabel#lblTL {
                 <property name="text">
                  <string>+ Kategori Ekle</string>
                 </property>
+                <property name="autoDefault">
+                 <bool>false</bool>
+                </property>
                </widget>
               </item>
              </layout>
@@ -428,6 +434,9 @@ QLabel#lblTL {
        <property name="text">
         <string>İşlemi Sil</string>
        </property>
+       <property name="autoDefault">
+        <bool>false</bool>
+       </property>
       </widget>
      </item>
      <item>
@@ -463,6 +472,9 @@ QLabel#lblTL {
        </property>
        <property name="autoDefault">
         <bool>false</bool>
+       </property>
+       <property name="default">
+        <bool>true</bool>
        </property>
       </widget>
      </item>

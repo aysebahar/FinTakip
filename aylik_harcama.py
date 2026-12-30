@@ -3,8 +3,8 @@ from decimal import Decimal
 from PyQt5.QtCore import QDate, QLocale
 from PyQt5.QtWidgets import QDialog, QInputDialog
 
-from arayuz_stili import sorgu_formunu_temale
-from islemler import aylik_ozet, para_yazisi
+from arayuz_stili import kategori_uyari_stilini_uygula, sorgu_formunu_temale
+from islemler import aylik_ozet, limit_kullanimi, para_yazisi
 
 
 class AylikHarcamaLimiti:
@@ -40,12 +40,10 @@ class AylikHarcamaLimiti:
         pencere.lblLimitToplam.setText(f"Limit {para_yazisi(limit)}")
         durum = "kaldı" if kalan >= 0 else "aşıldı"
         pencere.lblLimitKalan.setText(f"{para_yazisi(abs(kalan))} {durum}")
-        yuzde = round(gider / limit * 100)
+        yuzde, limit_durumu = limit_kullanimi(gider, limit)
         cubuk.setValue(min(yuzde, 100))
         cubuk.setToolTip(f"Aylık limitin %{yuzde} kadarı kullanıldı.")
-        cubuk.setProperty("limitDurumu", "asildi" if kalan < 0 else "yakin" if gider >= limit * Decimal("0.8") else "normal")
-        cubuk.style().unpolish(cubuk)
-        cubuk.style().polish(cubuk)
+        kategori_uyari_stilini_uygula(cubuk, limit_durumu)
 
     def duzenle(self):
         tarih = QDate.currentDate()

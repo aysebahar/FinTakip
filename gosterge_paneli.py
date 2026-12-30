@@ -12,7 +12,7 @@ from PyQt5.QtWidgets import (
 from arayuz_stili import etkin_tema, kategori_uyari_stilini_uygula, tasarimci_stilini_uygula, tema_rengi, temayi_uygula
 from hatirlaticilar import Hatirlaticilar
 from islemler import (
-    aylik_ozet, islem_ayi_uyuyor, islem_ozeti, islem_tarihi, kategori_limit_durumu, kategori_limit_yuzdesi,
+    aylik_ozet, islem_ayi_uyuyor, islem_ozeti, islem_tarihi, limit_kullanimi,
     para_yazisi, tablo_satirlarini_yaz, tarih_sirasina_diz,
 )
 
@@ -241,7 +241,7 @@ def butceyi_guncelle(pencere, islemler, limitler):
     donem = bugun.year(), bugun.month()
     _, _, harcamalar = aylik_ozet(islemler, bugun)
     oranlar = [
-        (kategori_limit_yuzdesi(harcamalar.get(kategori, 0), limit), kategori, limit)
+        (*limit_kullanimi(harcamalar.get(kategori, 0), limit), kategori, limit)
         for (yil, ay, kategori), limit in limitler.items()
         if (yil, ay) == donem and limit > 0
     ]
@@ -253,11 +253,10 @@ def butceyi_guncelle(pencere, islemler, limitler):
         pencere.lblPanelButceDurumu.setText("Bu ay için kategori limiti belirlenmedi.")
         return
 
-    yuzde, kategori, limit = max(oranlar)
+    yuzde, durum, kategori, limit = max(oranlar)
     pencere.lblPanelButceDurumu.setText(f"{kategori} · {para_yazisi(harcamalar.get(kategori, 0))} / {para_yazisi(limit)}")
     pencere.lblPanelButceYuzde.setText(f"%{yuzde}")
     cubuk.setValue(min(yuzde, 100))
-    durum = kategori_limit_durumu(yuzde)
     kategori_uyari_stilini_uygula(cubuk, durum)
     kategori_uyari_stilini_uygula(pencere.lblPanelButceYuzde, durum)
 
@@ -270,8 +269,7 @@ def butce_bildirimlerini_guncelle(pencere, donem, oranlar):
         eski.deleteLater()
 
     yeni_kirmizi_uyarilar = []
-    for yuzde, kategori, _ in sorted(oranlar, reverse=True):
-        durum = kategori_limit_durumu(yuzde)
+    for yuzde, durum, kategori, _ in sorted(oranlar, reverse=True):
         if durum == "normal":
             continue
         alt_yazi = "Bütçe limiti doldu" if durum == "doldu" else "Bütçe limitine yaklaşıldı"

@@ -16,7 +16,7 @@ from PyQt5.QtWidgets import (
 )
 
 from arayuz_stili import kategori_uyari_stilini_uygula, mesaj_goster, onay_sor, temayi_uygula
-from islemler import aylik_ozet, kategori_limit_durumu, kategori_limit_yuzdesi, para_yazisi
+from islemler import aylik_ozet, limit_kullanimi, para_yazisi
 from kategoriler import kategori_adlari, kategori_ekle
 
 
@@ -49,6 +49,7 @@ class ButceKategoriler(QWidget):
         self.spnKategoriLimiti.valueChanged.connect(self.panel_limiti_degisti)
         self.btnKategoriEkle.clicked.connect(self.yeni_kategori)
         self.btnKategoriSil.clicked.connect(self.secili_kategoriyi_sil)
+        self.btnLimitleriKopyala.clicked.connect(self.onceki_ayin_limitlerini_kopyala)
         self.btnButceLimiti.clicked.connect(self.limitleri_kaydet)
         self.dugmeleri_guncelle()
 
@@ -123,6 +124,7 @@ class ButceKategoriler(QWidget):
             with QSignalBlocker(self.spnKategoriLimiti):
                 self.spnKategoriLimiti.setValue(limit)
 
+        self.btnLimitleriKopyala.setEnabled(gider_gorunumu and bool(self.kopyalanabilir_limitler()))
         self.btnButceLimiti.setEnabled(
             gider_gorunumu
             and any(anahtar[:2] == donem for anahtar in self.limit_taslaklari)
@@ -150,6 +152,7 @@ class ButceKategoriler(QWidget):
         tablo.setColumnHidden(2, not gider_gorunumu)
         self.dtButceAyi.setEnabled(gider_gorunumu)
         self.lblButceAyi.setEnabled(gider_gorunumu)
+        self.btnLimitleriKopyala.setVisible(gider_gorunumu)
         self.btnButceLimiti.setVisible(gider_gorunumu)
         self.wgtKategoriLimiti.setVisible(gider_gorunumu)
         tablo.setRowCount(0)
@@ -180,15 +183,16 @@ class ButceKategoriler(QWidget):
 
     def harcama_hucresi_olustur(self, kategori, harcama):
         tutar = para_yazisi(harcama)
+        ipucu = f"Harcanan {tutar}"
         tutar_etiketi = QLabel(tutar)
         tutar_etiketi.setObjectName("lblHarcamaTutari")
-        tutar_etiketi.setToolTip(tutar)
+        tutar_etiketi.setToolTip(ipucu)
 
         cubuk = QProgressBar()
         cubuk.setRange(0, 100)
         cubuk.setTextVisible(False)
-        cubuk.setAccessibleName(f"{kategori} bu ay harcanan {tutar}")
-        cubuk.setToolTip(f"Bu ay harcanan {tutar}")
+        cubuk.setAccessibleName(f"{kategori} harcaması {tutar}")
+        cubuk.setToolTip(ipucu)
 
         yuzde_etiketi = QLabel()
         yuzde_etiketi.setObjectName("lblHarcamaYuzdesi")
@@ -215,11 +219,10 @@ class ButceKategoriler(QWidget):
         harcama_hucresi = self.tblButce.cellWidget(satir, 2)
         cubuk = harcama_hucresi.findChild(QProgressBar)
         yuzde_etiketi = harcama_hucresi.findChild(QLabel, "lblHarcamaYuzdesi")
-        yuzde = kategori_limit_yuzdesi(harcama, limit)
+        yuzde, durum = limit_kullanimi(harcama, limit)
         cubuk.setValue(min(yuzde, 100))
         yuzde_etiketi.setText(f"%{yuzde}" if limit else "—")
 
-        durum = kategori_limit_durumu(yuzde)
         for gosterge in (yuzde_etiketi, cubuk):
             kategori_uyari_stilini_uygula(gosterge, durum)
 
@@ -264,6 +267,30 @@ class ButceKategoriler(QWidget):
             self.kategoriler_degisti.emit()
             if tur == "gider":
                 self.limitler_degisti.emit()
+
+    def kopyalanabilir_limitler(self):
+        onceki_ay = self.dtButceAyi.date().addMonths(-1)
+        kaynak_donem = (onceki_ay.year(), onceki_ay.month())
+        donem = self.secili_donem()
+        return {
+            (*donem, kategori): limit
+            for (yil, ay, kategori), limit in self.limitler.items()
+            if (yil, ay) == kaynak_donem
+            and limit > 0
+            and "gider" in self.kategoriler.get(kategori, ())
+            and (*donem, kategori) not in self.limitler
+            and (*donem, kategori) not in self.limit_taslaklari
+        }
+
+    def onceki_ayin_limitlerini_kopyala(self):
+        limitler = self.kopyalanabilir_limitler()
+        if not limitler:
+            return
+        self.limit_taslaklari.update(limitler)
+        self.yenile()
+        durum_cubugu = self.window().findChild(QStatusBar)
+        if durum_cubugu is not None:
+            durum_cubugu.showMessage("Limitler taslağa kopyalandı. Kaydetmek için Limitleri Kaydet'e bas.", 4500)
 
     def limitleri_kaydet(self):
         donem = self.secili_donem()

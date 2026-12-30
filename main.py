@@ -22,6 +22,7 @@ if __name__ == "__main__":
     uygulama = QApplication(sys.argv)
     uygulama_temasini_degistir(kayitli_tema())
     depo = FinansDeposu()
+    uygulama.aboutToQuit.connect(depo.istemci.close)
     finans = FinansVerisi()
     son_kayit = FinansVerisi()
     profil = "misafir"

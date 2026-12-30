@@ -68,5 +68,7 @@ def kategori_ekle(ebeveyn, kategoriler, tur=None, ad=None):
     if not ad:
         return None
 
+    aranan = arama_metni(ad)
+    ad = next((mevcut for mevcut in kategoriler if arama_metni(mevcut) == aranan), ad)
     kategoriler.setdefault(ad, set()).add(tur)
     return ad

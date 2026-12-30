@@ -90,12 +90,13 @@
      <item>
       <widget class="QPushButton" name="btnKategoriFormVazgec">
        <property name="text"><string>Vazgeç</string></property>
+       <property name="autoDefault"><bool>false</bool></property>
       </widget>
      </item>
      <item>
       <widget class="QPushButton" name="btnKategoriFormKaydet">
        <property name="text"><string>Kaydet</string></property>
-       <property name="default"><bool>true</bool></property>
+       <property name="autoDefault"><bool>false</bool></property>
        <property name="finDugme" stdset="0"><string>birincil</string></property>
       </widget>
      </item>
@@ -104,5 +105,12 @@
   </layout>
  </widget>
  <resources/>
- <connections/>
+ <connections>
+  <connection>
+   <sender>txtKategoriFormAdi</sender>
+   <signal>returnPressed()</signal>
+   <receiver>btnKategoriFormKaydet</receiver>
+   <slot>click()</slot>
+  </connection>
+ </connections>
 </ui>

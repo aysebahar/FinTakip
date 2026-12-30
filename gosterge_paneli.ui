@@ -283,7 +283,9 @@ QFrame#frmPanelProfil, QFrame#frmHavaDurumu {
 QToolButton#btnProfilMenu { background: transparent; border: 1px solid transparent; border-radius: 13px; }
 QToolButton#btnProfilMenu:hover, QToolButton#btnProfilMenu:focus { border-color: #AD7897; }
 QToolButton#btnProfilMenu::menu-indicator { image: none; width: 0; height: 0; }
-QLabel#lblProfilAdi, QLabel#lblHavaKonum { color: #382B36; font: bold 15px &quot;Segoe UI&quot;; }
+QLabel#lblProfilAdi, QPushButton#btnHavaSehri { color: #382B36; font: bold 15px &quot;Segoe UI&quot;; }
+QPushButton#btnHavaSehri { background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 0 2px; text-align: left; }
+QPushButton#btnHavaSehri:hover, QPushButton#btnHavaSehri:focus { border-color: #C98FAE; }
 QLabel#lblProfilAltBaslik, QLabel#lblProfilMenuOku, QLabel#lblHavaDurumu { color: #684D60; font: 12px &quot;Segoe UI&quot;; }
 QLabel#lblHavaKaynak { font: 10px &quot;Segoe UI&quot;; }
 QLabel#lblProfilAvatar { color: #FFFFFF; background: #67445E; border-radius: 20px; font: bold 16px &quot;Segoe UI&quot;; }
@@ -291,7 +293,7 @@ QLabel#lblHavaSimge { color: #68415D; background: #F7E8F1; border-radius: 16px; 
 QFrame#frmOrtakUst[genisPencere=&quot;true&quot;] QLabel#lblUstBaslik { font-size: 34px; }
 QFrame#frmOrtakUst[genisPencere=&quot;true&quot;] QLabel#lblPanelTarihi { font-size: 15px; }
 QFrame#frmOrtakUst[genisPencere=&quot;true&quot;] QLabel#lblProfilAdi,
-QFrame#frmOrtakUst[genisPencere=&quot;true&quot;] QLabel#lblHavaKonum { font-size: 18px; }
+QFrame#frmOrtakUst[genisPencere=&quot;true&quot;] QPushButton#btnHavaSehri { font-size: 18px; }
 QFrame#frmOrtakUst[genisPencere=&quot;true&quot;] QLabel#lblProfilAltBaslik,
 QFrame#frmOrtakUst[genisPencere=&quot;true&quot;] QLabel#lblHavaDurumu { font-size: 14px; }
 QFrame#frmOrtakUst[genisPencere=&quot;true&quot;] QLabel#lblHavaKaynak { font-size: 11px; }
@@ -524,9 +526,15 @@ QFrame#frmOrtakUst[genisPencere=&quot;true&quot;] QLabel#lblHavaSimge { border-r
                    <number>0</number>
                   </property>
                   <item>
-                   <widget class="QLabel" name="lblHavaKonum">
+                   <widget class="QPushButton" name="btnHavaSehri">
+                    <property name="cursor">
+                     <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
                     <property name="text">
-                     <string>Kütahya</string>
+                     <string>Kütahya ▾</string>
+                    </property>
+                    <property name="toolTip">
+                     <string>Hava durumu için şehir seç</string>
                     </property>
                    </widget>
                   </item>
@@ -620,6 +628,7 @@ QFrame#frmOrtakUst[genisPencere=&quot;true&quot;] QLabel#lblHavaSimge { border-r
        border-radius: 4px;
    }
 
+   QLabel#lblHatirlaticiGecikmis { color: #A63248; font-weight: bold; }
    QLabel#lblHatirlaticiOdendi {
        color: #246348;
        background-color: #E2F0E9;
@@ -903,8 +912,8 @@ QFrame#frmOrtakUst[genisPencere=&quot;true&quot;] QLabel#lblHavaSimge { border-r
    }
    QProgressBar#prgAylikHarcama { background: #F2E7EE; border: none; border-radius: 5px; }
    QProgressBar#prgAylikHarcama::chunk { background: #A7658B; border-radius: 5px; }
-   QProgressBar#prgAylikHarcama[limitDurumu=&quot;yakin&quot;]::chunk { background: #AD761F; }
-   QProgressBar#prgAylikHarcama[limitDurumu=&quot;asildi&quot;]::chunk { background: #A63248; }
+   QProgressBar#prgAylikHarcama[kategoriUyari=&quot;yakin&quot;]::chunk { background: #AD761F; }
+   QProgressBar#prgAylikHarcama[kategoriUyari=&quot;doldu&quot;]::chunk { background: #A63248; }
 
    QFrame#frmIcerik[genisPencere=&quot;true&quot;] QLabel#lblBakiyeTutar { font-size: 42px; }
    QFrame#frmIcerik[genisPencere=&quot;true&quot;] QLabel#lblGelirTutar,

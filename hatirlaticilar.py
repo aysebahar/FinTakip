@@ -4,7 +4,7 @@ import re
 from typing import NamedTuple, Optional
 
 from PyQt5 import uic
-from PyQt5.QtCore import QDate, QLocale, QObject, QPointF, Qt, pyqtSignal
+from PyQt5.QtCore import QDate, QLocale, QObject, QPointF, QTimer, Qt, pyqtSignal
 from PyQt5.QtGui import QColor, QFont, QIcon, QPainter, QPixmap, QTextCharFormat
 from PyQt5.QtWidgets import (
     QCalendarWidget,
@@ -39,6 +39,33 @@ class HatirlaticiKaydi(NamedTuple):
     renk: str
     kategori: Optional[str] = None
     odendi: bool = False
+    tekrar_gunu: int = 0
+
+    def gecikti(self, bugun):
+        return not self.odendi and self.tarih < bugun
+
+
+def aylik_hatirlaticilari_ilerlet(kayitlar, bugun):
+    degisti = False
+    for indeks, kayit in enumerate(kayitlar[:]):
+        while kayit.tekrar_gunu and (kayit.tarih <= bugun or kayit.odendi):
+            ay = kayit.tarih.addMonths(1)
+            if not ay.isValid() or ay.year() > 9999:
+                break
+            tarih = QDate(ay.year(), ay.month(), min(kayit.tekrar_gunu, ay.daysInMonth()))
+            kayitlar[indeks] = kayit._replace(tekrar_gunu=0)
+            kayit = kayit._replace(tarih=tarih, odendi=False)
+            indeks = len(kayitlar)
+            kayitlar.append(kayit)
+            degisti = True
+    return degisti
+
+
+def hatirlaticilari_sirala(kayitlar, bugun):
+    return sorted(
+        enumerate(kayitlar),
+        key=lambda oge: (oge[1].odendi, not oge[1].gecikti(bugun), oge[1].tarih),
+    )
 
 
 def odeme_kategorisi(kayit, kategoriler):
@@ -126,14 +153,17 @@ class HatirlaticiFormu(QDialog):
         if kayitlar is None:
             self.txtHatirlaticiAdi.setFocus()
         else:
-            for indeks, kayit in sorted(
-                enumerate(self.kayitlar), key=lambda oge: oge[1].tarih
-            ):
+            bugun = QDate.currentDate()
+            for indeks, kayit in hatirlaticilari_sirala(self.kayitlar, bugun):
                 tarih_yazisi = TURKCE.toString(kayit.tarih, "d MMMM yyyy")
-                durum = " · Ödendi" if kayit.odendi else ""
+                durum = " · Ödendi" if kayit.odendi else " · Günü geçti" if kayit.gecikti(bugun) else ""
+                tekrar = " · Her ay" if kayit.tekrar_gunu else ""
+                renk = VARSAYILAN_RENK if kayit.gecikti(bugun) else kayit.renk
                 satir = QListWidgetItem(
-                    renk_simgesi(kayit.renk), f"{kayit.baslik}\n{tarih_yazisi} · {kayit.renk}{durum}",
+                    renk_simgesi(renk), f"{kayit.baslik}\n{tarih_yazisi} · {kayit.renk}{durum}{tekrar}",
                 )
+                if kayit.gecikti(bugun):
+                    satir.setForeground(QColor(hatirlatici_renkleri(renk)[0]))
                 satir.setData(Qt.UserRole, indeks)
                 self.lstHatirlaticilar.addItem(satir)
             self.lstHatirlaticilar.setCurrentRow(0)
@@ -156,6 +186,7 @@ class HatirlaticiFormu(QDialog):
         kayit = self.kayitlar[self.kayit_indeksi]
         self.txtHatirlaticiAdi.setText(kayit.baslik)
         self.dtHatirlaticiTarihi.setDate(kayit.tarih)
+        self.chkHatirlaticiAylikTekrar.setChecked(bool(kayit.tekrar_gunu))
         self.cmbHatirlaticiRengi.setCurrentText(kayit.renk)
         self.cmbHatirlaticiGiderKategorisi.setCurrentIndex(
             max(0, self.cmbHatirlaticiGiderKategorisi.findData(kayit.kategori))
@@ -171,8 +202,12 @@ class HatirlaticiFormu(QDialog):
         if satir is None:
             return
 
-        if onay_sor(self, "Hatırlatıcıyı Sil", "Seçili hatırlatıcı silinsin mi?"):
-            self.kayit_indeksi = satir.data(Qt.UserRole)
+        indeks = satir.data(Qt.UserRole)
+        soru = "Seçili hatırlatıcı silinsin mi?"
+        if self.kayitlar[indeks].tekrar_gunu:
+            soru = "Aylık tekrar durdurulsun ve seçili hatırlatıcı silinsin mi?"
+        if onay_sor(self, "Hatırlatıcıyı Sil", soru):
+            self.kayit_indeksi = indeks
             self.done(self.SILME_ONAYLANDI)
 
     def formdan_cik(self):
@@ -205,12 +240,20 @@ class HatirlaticiFormu(QDialog):
 
         eski = self.kayitlar[self.kayit_indeksi] if self.kayit_indeksi is not None else None
         odendi = eski is not None and eski.odendi
+        tarih = self.dtHatirlaticiTarihi.date()
+        tekrar_gunu = 0
+        if self.chkHatirlaticiAylikTekrar.isChecked():
+            tekrar_gunu = tarih.day()
+            if eski and eski.tarih == tarih and eski.tekrar_gunu:
+                tekrar_gunu = eski.tekrar_gunu
+
         self.yeni_kayit = HatirlaticiKaydi(
             baslik,
-            self.dtHatirlaticiTarihi.date(),
+            tarih,
             self.cmbHatirlaticiRengi.currentText(),
             eski.kategori if odendi else self.cmbHatirlaticiGiderKategorisi.currentData(),
             odendi,
+            tekrar_gunu,
         )
         self.accept()
 
@@ -235,12 +278,25 @@ class Hatirlaticilar(QObject):
         self.duzenle_eylemi.setEnabled(False)
         pencere.btnHatirlaticiMenu.setMenu(menu)
 
+        self.son_gun = QDate.currentDate()
+        self.gun_zamanlayicisi = QTimer(self)
+        self.gun_zamanlayicisi.timeout.connect(self.gunu_kontrol_et)
+        self.gun_zamanlayicisi.start(60_000)
+
+    def gunu_kontrol_et(self):
+        bugun = QDate.currentDate()
+        if bugun == self.son_gun:
+            return
+        self.son_gun = bugun
+        if aylik_hatirlaticilari_ilerlet(self.kayitlar, bugun) and self.finans_kaydet is not None:
+            self.finans_kaydet()
+        self.yenile()
+
     def ekle(self):
         form = HatirlaticiFormu(self.pencere, kategoriler=self.kategoriler)
         if form.exec_() == QDialog.Accepted:
             self.kayitlar.append(form.yeni_kayit)
-            if self.finans_kaydet is None or self.finans_kaydet():
-                self.yenile()
+            self.degisiklikleri_kaydet()
 
     def duzenle(self):
         form = HatirlaticiFormu(self.pencere, self.kayitlar, self.kategoriler)
@@ -255,6 +311,10 @@ class Hatirlaticilar(QObject):
         else:
             return
 
+        self.degisiklikleri_kaydet()
+
+    def degisiklikleri_kaydet(self):
+        aylik_hatirlaticilari_ilerlet(self.kayitlar, QDate.currentDate())
         if self.finans_kaydet is None or self.finans_kaydet():
             self.yenile()
 
@@ -262,6 +322,7 @@ class Hatirlaticilar(QObject):
         if not 0 <= indeks < len(self.kayitlar) or self.kayitlar[indeks] is not kayit or kayit.odendi:
             return False
         self.kayitlar[indeks] = kayit._replace(kategori=kategori, odendi=True)
+        aylik_hatirlaticilari_ilerlet(self.kayitlar, QDate.currentDate())
         return True
 
     def gunun_kartina_git(self, tarih):
@@ -274,17 +335,22 @@ class Hatirlaticilar(QObject):
             kayit if isinstance(kayit, HatirlaticiKaydi) else HatirlaticiKaydi(*kayit)
             for kayit in self.kayitlar
         ]
+        bugun = QDate.currentDate()
         gun_renkleri = {}
+        geciken_gunler = set()
         for kayit in self.kayitlar:
             renkler = gun_renkleri.setdefault(kayit.tarih, [])
             if kayit.renk not in renkler:
                 renkler.append(kayit.renk)
+            if kayit.gecikti(bugun):
+                geciken_gunler.add(kayit.tarih)
 
         for tarih in self.takvim.gun_renkleri.keys() - gun_renkleri.keys():
             self.takvim.setDateTextFormat(tarih, QTextCharFormat())
         self.takvim.gun_renkleri = gun_renkleri
         for tarih, renkler in gun_renkleri.items():
-            vurgu, arka_plan = hatirlatici_renkleri(renkler[0])
+            renk = VARSAYILAN_RENK if tarih in geciken_gunler else renkler[0]
+            vurgu, arka_plan = hatirlatici_renkleri(renk)
             isaret = QTextCharFormat()
             isaret.setForeground(QColor(vurgu))
             isaret.setBackground(QColor(arka_plan))
@@ -298,19 +364,20 @@ class Hatirlaticilar(QObject):
             kart.deleteLater()
 
         self.gun_kartlari.clear()
-        sirali_kayitlar = sorted(enumerate(self.kayitlar), key=lambda oge: (oge[1].tarih, oge[1].odendi))
-        for indeks, kayit in sirali_kayitlar:
-            kart = self.karti_olustur(indeks, kayit)
+        for indeks, kayit in hatirlaticilari_sirala(self.kayitlar, bugun):
+            kart = self.karti_olustur(indeks, kayit, bugun)
             self.kart_duzeni.addWidget(kart)
             self.gun_kartlari.setdefault(kayit.tarih, kart)
 
         self.pencere.lblBildirimDurumu.setVisible(not self.kayitlar)
         self.duzenle_eylemi.setEnabled(bool(self.kayitlar))
 
-    def karti_olustur(self, indeks, kayit):
+    def karti_olustur(self, indeks, kayit, bugun):
         kart = QFrame()
         kart.setObjectName("frmHatirlaticiKarti")
-        vurgu, arka_plan = hatirlatici_renkleri(kayit.renk)
+        gecikti = kayit.gecikti(bugun)
+        renk = VARSAYILAN_RENK if gecikti else kayit.renk
+        vurgu, arka_plan = hatirlatici_renkleri(renk)
         kart.setStyleSheet(
             f"QFrame#frmHatirlaticiKarti {{ background-color: {arka_plan}; "
             f"border: 1px solid {tema_rengi('#EAD8E1', 'border')}; "
@@ -320,6 +387,8 @@ class Hatirlaticilar(QObject):
         yerlesim.setContentsMargins(10, 7, 10, 8)
         yerlesim.setSpacing(5)
         tarih_yazisi = TURKCE.toString(kayit.tarih, "d MMMM yyyy")
+        if kayit.tekrar_gunu:
+            tarih_yazisi += " · Her ay"
         baslik_rengi = tema_rengi("#382B36")
         tarih_rengi = tema_rengi("#6C5264")
         metin = QLabel(
@@ -337,6 +406,10 @@ class Hatirlaticilar(QObject):
             etiket.setObjectName("lblHatirlaticiOdendi")
             yerlesim.addWidget(etiket, alignment=Qt.AlignLeft)
         else:
+            if gecikti:
+                etiket = QLabel("Günü geçti")
+                etiket.setObjectName("lblHatirlaticiGecikmis")
+                yerlesim.addWidget(etiket, alignment=Qt.AlignLeft)
             dugme = QPushButton("Ödendi olarak işaretle")
             dugme.setObjectName("btnHatirlaticiOdendi")
             dugme.setCursor(Qt.PointingHandCursor)

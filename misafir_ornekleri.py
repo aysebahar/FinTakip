@@ -46,11 +46,14 @@ def misafir_orneklerini_ekle(finans, bugun):
 
     for kategori, limit in ((market, "2000"), (ulasim, "900"), (yurt, "6000")):
         finans.kategori_limitleri.setdefault((bugun.year(), bugun.month(), kategori), Decimal(limit))
+    onceki_ay = bugun.addMonths(-1)
+    finans.kategori_limitleri.setdefault((onceki_ay.year(), onceki_ay.month(), fatura), Decimal("750"))
     finans.aylik_limitler.setdefault(bugun.toString("yyyy-MM"), 1_050_000)
 
     internet_tarihi = ay_basi.addDays(min(25, bugun.day()) - 1)
+    yurt_tarihi = bugun.addDays(1)
     finans.hatirlaticilar.extend((
         HatirlaticiKaydi("Örnek · İnternet faturası", internet_tarihi, "Yeşil", fatura, True),
-        HatirlaticiKaydi("Örnek · Yurt ücreti", bugun.addDays(1), "Mor", yurt),
-        HatirlaticiKaydi("Örnek · Telefon faturası", bugun.addDays(4), "Turuncu", fatura),
+        HatirlaticiKaydi("Örnek · Yurt ücreti", yurt_tarihi, "Mor", yurt, tekrar_gunu=yurt_tarihi.day()),
+        HatirlaticiKaydi("Örnek · Telefon faturası", bugun.addDays(-2), "Turuncu", fatura),
     ))

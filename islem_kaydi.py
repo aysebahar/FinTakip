@@ -13,8 +13,10 @@ from kategoriler import kategori_adlari, kategori_ekle, kategorileri_hazirla
 
 def tutari_oku(metin):
     metin = metin.strip()
-    if not re.fullmatch(r"[+-]?(?:\d+(?:[.,]\d{1,2})?|[.,]\d{1,2})", metin):
-        raise ValueError("Tutar en fazla iki ondalık basamak içermeli. Örn. 250,50.")
+    if re.fullmatch(r"[+-]?\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?", metin):
+        metin = metin.replace(".", "")
+    elif not re.fullmatch(r"[+-]?(?:\d+(?:[.,]\d{1,2})?|[.,]\d{1,2})", metin):
+        raise ValueError("Tutarı en fazla iki ondalık basamakla gir. Örn. 1.250,50.")
     return Decimal(metin.replace(",", "."))
 
 
