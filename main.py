@@ -127,6 +127,6 @@ if __name__ == "__main__":
     pencere.profil_menusu.oturum_degisti.connect(finans_oturumunu_ac)
     islem_dugmelerini_bagla(pencere, gelir_gider, islemler, finans.kategoriler, finans_kaydet, ekranlari_yenile)
 
-    pencere.show()
+    pencere.showMaximized()
     finans_oturumunu_ac(profil)
     sys.exit(uygulama.exec_())
