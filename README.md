@@ -15,6 +15,10 @@
 | **Bütçe ve Kategoriler** | Gelir ve gider kategorilerini yönetme, gider kategorilerine ay bazında limit koyma ve limit kullanımını ilerleme çubuklarıyla takip etme. |
 | **Analiz ve Rapor** | Seçilen tarih aralığına ve kategoriye göre gelir ve giderleri karşılaştırma, harcama dağılımını inceleme ve filtrelenen işlemleri CSV olarak dışa aktarma. |
 
+## İşaretli Proje Raporu
+
+Ekranların, düğmelerin ve işlem adımlarının açıklamaları için [FinTakip İşaretli Proje Raporu’nu (PDF)](docs/FinTakip_Isaretli_Proje_Raporu.pdf) inceleyebilirsiniz.
+
 ## Diğer özellikler
 
 | Özellik | Açıklama |
