@@ -1,5 +1,4 @@
 from html import escape
-from pathlib import Path
 
 from PyQt5 import uic
 from PyQt5.QtCore import QObject, Qt, QTimer, pyqtSignal
@@ -7,7 +6,7 @@ from PyQt5.QtGui import QFontMetrics
 from PyQt5.QtWidgets import QActionGroup, QDialog, QMenu
 
 from arayuz_stili import (
-    TEMA_ADLARI, etkin_tema, fintakip_ayarlari, temayi_uygula, uygulama_temasini_degistir,
+    ARAYUZ_KLASORU, TEMA_ADLARI, etkin_tema, fintakip_ayarlari, temayi_uygula, uygulama_temasini_degistir,
 )
 from hesaplar import EN_AZ_PAROLA_UZUNLUGU, HesapDeposu, YerelHesap, hesap_alanlarini_dogrula, yeni_parolayi_dogrula
 
@@ -15,7 +14,7 @@ from hesaplar import EN_AZ_PAROLA_UZUNLUGU, HesapDeposu, YerelHesap, hesap_alanl
 class HesapFormu(QDialog):
     def __init__(self, ebeveyn, depolar, *, rol="kullanici", aktif_hesap=None):
         super().__init__(ebeveyn)
-        uic.loadUi(str(Path(__file__).with_name("hesap_formu.ui")), self)
+        uic.loadUi(str(ARAYUZ_KLASORU / "hesap_formu.ui"), self)
         self.setWindowFlag(Qt.WindowContextHelpButtonHint, False)
         self.depolar = depolar
         self.rol = rol

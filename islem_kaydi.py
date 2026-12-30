@@ -1,5 +1,4 @@
 from decimal import Decimal
-from pathlib import Path
 import re
 
 from PyQt5 import uic
@@ -7,7 +6,7 @@ from PyQt5.QtCore import QDate
 from PyQt5.QtWidgets import QDialog, QMessageBox
 
 import islem_kaydi_simgeler_rc  # Ok simgelerini Qt kaynaklarına kaydeder.
-from arayuz_stili import mesaj_goster, onay_sor, temayi_uygula
+from arayuz_stili import ARAYUZ_KLASORU, mesaj_goster, onay_sor, temayi_uygula
 from kategoriler import kategori_adlari, kategori_ekle, kategorileri_hazirla
 
 
@@ -42,8 +41,7 @@ class IslemFormu(QDialog):
         self.kategoriler = kategorileri_hazirla() if kategoriler is None else kategoriler
         self.finans_kaydet = finans_kaydet
 
-        ui_yolu = Path(__file__).resolve().with_suffix(".ui")
-        uic.loadUi(str(ui_yolu), self)
+        uic.loadUi(str(ARAYUZ_KLASORU / "islem_kaydi.ui"), self)
         self.dtIslemTarihi.setDate(QDate.currentDate())
         self.kategori_bos_secimi = self.cmbKategori.itemText(0)
         self.kategorileri_guncelle()

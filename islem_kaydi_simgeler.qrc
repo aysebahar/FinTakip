@@ -1,9 +1,0 @@
-<RCC>
- <qresource prefix="/islem_kaydi">
-  <file alias="ok-asagi.png">simgeler/ok-asagi.png</file>
-  <file alias="ok-yukari.png">simgeler/ok-yukari.png</file>
- </qresource>
- <qresource prefix="/hatirlatici">
-  <file alias="arti.png">simgeler/hatirlatici-arti.png</file>
- </qresource>
-</RCC>

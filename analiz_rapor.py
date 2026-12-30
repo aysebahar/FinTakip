@@ -1,13 +1,12 @@
 import csv
 from io import StringIO
-from pathlib import Path
 
 from PyQt5 import uic
 from PyQt5.QtCore import QDate, QIODevice, QLocale, QSaveFile, QSignalBlocker, Qt, QTimer
 from PyQt5.QtGui import QIcon, QPixmap
 from PyQt5.QtWidgets import QBoxLayout, QFileDialog, QHeaderView, QMessageBox, QTableWidgetItem, QWidget
 
-from arayuz_stili import mesaj_goster, temayi_uygula
+from arayuz_stili import ARAYUZ_KLASORU, mesaj_goster, temayi_uygula
 from islemler import islem_tarihi, para_yazisi, tarih_sirasina_diz
 from rapor_grafikleri import dilim_rengi, gider_payi_yazisi
 
@@ -24,7 +23,7 @@ class AnalizRapor(QWidget):
         self.islemler = islemler
         self.rapor_islemleri = []
 
-        uic.loadUi(str(Path(__file__).with_suffix(".ui")), self)
+        uic.loadUi(str(ARAYUZ_KLASORU / "analiz_rapor.ui"), self)
         self.setAttribute(Qt.WA_StyledBackground)
         temayi_uygula(self)
         turkce = QLocale(QLocale.Turkish, QLocale.Turkey)

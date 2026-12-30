@@ -1,5 +1,4 @@
 from decimal import Decimal
-from pathlib import Path
 
 from PyQt5 import uic
 from PyQt5.QtCore import QDate, QLocale, QSignalBlocker, Qt, pyqtSignal
@@ -15,7 +14,7 @@ from PyQt5.QtWidgets import (
     QWidget,
 )
 
-from arayuz_stili import kategori_uyari_stilini_uygula, mesaj_goster, onay_sor, temayi_uygula
+from arayuz_stili import ARAYUZ_KLASORU, kategori_uyari_stilini_uygula, mesaj_goster, onay_sor, temayi_uygula
 from islemler import aylik_ozet, limit_kullanimi, para_yazisi
 from kategoriler import kategori_adlari, kategori_ekle
 
@@ -33,7 +32,7 @@ class ButceKategoriler(QWidget):
         self.limit_taslaklari = {}
         self.turkce = QLocale(QLocale.Turkish, QLocale.Turkey)
 
-        uic.loadUi(str(Path(__file__).with_suffix(".ui")), self)
+        uic.loadUi(str(ARAYUZ_KLASORU / "butce_kategoriler.ui"), self)
         self.setAttribute(Qt.WA_StyledBackground)
         temayi_uygula(self)
         self.dtButceAyi.setLocale(self.turkce)

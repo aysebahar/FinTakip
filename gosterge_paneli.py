@@ -1,4 +1,3 @@
-from pathlib import Path
 from html import escape
 
 from PyQt5 import uic
@@ -9,7 +8,9 @@ from PyQt5.QtWidgets import (
     QStyledItemDelegate, QStyleOptionViewItem,
 )
 
-from arayuz_stili import etkin_tema, kategori_uyari_stilini_uygula, tasarimci_stilini_uygula, tema_rengi, temayi_uygula
+from arayuz_stili import (
+    ARAYUZ_KLASORU, etkin_tema, kategori_uyari_stilini_uygula, tasarimci_stilini_uygula, tema_rengi, temayi_uygula,
+)
 from hatirlaticilar import Hatirlaticilar
 from islemler import (
     aylik_ozet, islem_ayi_uyuyor, islem_ozeti, islem_tarihi, limit_kullanimi,
@@ -17,7 +18,6 @@ from islemler import (
 )
 
 
-DOSYA_KLASORU = Path(__file__).resolve().parent
 ISLEM_LISTE_ROLU = Qt.UserRole + 1
 
 
@@ -146,7 +146,7 @@ class SonIslemGorunumu(QStyledItemDelegate):
 
 
 def pencereyi_hazirla(kategoriler=None, hatirlatici_kayitlari=None, finans_kaydet=None):
-    pencere = uic.loadUi(str(DOSYA_KLASORU / "gosterge_paneli.ui"), GostergePaneli())
+    pencere = uic.loadUi(str(ARAYUZ_KLASORU / "gosterge_paneli.ui"), GostergePaneli())
     tablo = pencere.tblSonIslemler
     tablo.setColumnHidden(0, True)  # Düzenleme için kullanılan kayıt indeksi bu sütunda tutulur.
     tablo.setColumnHidden(2, True)

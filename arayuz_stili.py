@@ -6,7 +6,8 @@ from PyQt5.QtGui import QColor, QPalette
 from PyQt5.QtWidgets import QApplication, QDialogButtonBox, QMessageBox
 
 
-ORTAK_STIL = Path(__file__).with_name("fintakip.qss").read_text(encoding="utf-8")
+ARAYUZ_KLASORU = Path(__file__).resolve().with_name("ui")
+ORTAK_STIL = (ARAYUZ_KLASORU / "fintakip.qss").read_text(encoding="utf-8")
 
 OLCEKLER = {
     False: {"METIN": 13, "KUCUK": 11, "BOLUM": 16, "VURGU": 26, "ALAN": 21},

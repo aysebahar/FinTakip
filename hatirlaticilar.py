@@ -1,5 +1,4 @@
 from html import escape
-from pathlib import Path
 import re
 from typing import NamedTuple, Optional
 
@@ -18,7 +17,7 @@ from PyQt5.QtWidgets import (
     QVBoxLayout,
 )
 
-from arayuz_stili import etkin_tema, mesaj_goster, onay_sor, tema_rengi, temayi_uygula
+from arayuz_stili import ARAYUZ_KLASORU, etkin_tema, mesaj_goster, onay_sor, tema_rengi, temayi_uygula
 from kategoriler import arama_metni, kategori_adlari, kategorileri_hazirla
 
 
@@ -128,7 +127,7 @@ class HatirlaticiFormu(QDialog):
 
     def __init__(self, pencere, kayitlar=None, kategoriler=None):
         super().__init__(pencere)
-        uic.loadUi(str(Path(__file__).with_name("hatirlatici_formu.ui")), self)
+        uic.loadUi(str(ARAYUZ_KLASORU / "hatirlatici_formu.ui"), self)
         temayi_uygula(self)
         self.kayitlar = None if kayitlar is None else [HatirlaticiKaydi(*kayit) for kayit in kayitlar]
         self.kayit_indeksi = None

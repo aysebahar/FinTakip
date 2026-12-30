@@ -1,10 +1,9 @@
-from pathlib import Path
 from unicodedata import combining, normalize
 
 from PyQt5 import uic
 from PyQt5.QtWidgets import QDialog
 
-from arayuz_stili import temayi_uygula
+from arayuz_stili import ARAYUZ_KLASORU, temayi_uygula
 
 
 VARSAYILAN_KATEGORILER = {
@@ -37,7 +36,7 @@ def kategori_adlari(kategoriler, tur=None):
 
 def kategori_ekle(ebeveyn, kategoriler, tur=None, ad=None):
     if tur is None or ad is None:
-        form = uic.loadUi(str(Path(__file__).with_name("kategori_formu.ui")), QDialog(ebeveyn))
+        form = uic.loadUi(str(ARAYUZ_KLASORU / "kategori_formu.ui"), QDialog(ebeveyn))
         temayi_uygula(form)
         if tur is not None:
             form.cmbKategoriFormTuru.setCurrentText(tur.capitalize())

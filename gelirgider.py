@@ -1,5 +1,4 @@
 from decimal import Decimal
-from pathlib import Path
 from typing import NamedTuple, Optional
 
 from PyQt5 import uic
@@ -10,7 +9,7 @@ from PyQt5.QtWidgets import (
 )
 
 import islem_kaydi_simgeler_rc  # Açılır kutuların ok simgelerini yükler.
-from arayuz_stili import mesaj_goster, temayi_uygula
+from arayuz_stili import ARAYUZ_KLASORU, mesaj_goster, temayi_uygula
 from islem_kaydi import islem_olustur, tutari_oku
 from islemler import islem_tarihi, tablo_satirlarini_yaz, tarih_sirasina_diz, yildizli_mi
 from kategoriler import arama_metni, kategori_adlari, kategori_ekle
@@ -72,8 +71,7 @@ class GelirGider(QWidget):
         self.aktif_filtre = None
         self.secilen_kategori = None
 
-        ui_yolu = Path(__file__).with_suffix(".ui")
-        uic.loadUi(str(ui_yolu), self)
+        uic.loadUi(str(ARAYUZ_KLASORU / "gelirgider.ui"), self)
         self.setAttribute(Qt.WA_StyledBackground)
         temayi_uygula(self)
 
