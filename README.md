@@ -1,7 +1,11 @@
-# FinTakip
+# FinTakip — Kişisel Finans ve Bütçe Takip Uygulaması
 
-FinTakip, gelir ve giderleri kaydetmek, aylık harcamalara sınır koymak ve bütçeyi grafiklerle incelemek için geliştirilmiş Türkçe bir masaüstü uygulamasıdır. 2026–2027 güz döneminde Görsel Programlama dersi kapsamında hazırlanmıştır.
+**FinTakip**, gelir ve giderleri kaydetmek, aylık harcama limitlerini takip etmek ve bütçeyi grafiklerle incelemek için geliştirilmiş bir masaüstü uygulamasıdır. Python ve PyQt5 ile geliştirilen uygulama, finans kayıtlarını MongoDB’de saklar. Kullanıcılar takvim üzerinden ödeme hatırlatıcıları oluşturabilir ve filtreledikleri işlemleri CSV olarak dışa aktarabilir.
 
+> **Kütahya Dumlupınar Üniversitesi** · Mühendislik Fakültesi · Yazılım Mühendisliği Bölümü  
+> **Görsel Programlama Dönem Projesi** · 2026–2027 Güz Dönemi  
+> **Öğrenci** · Ayşe Hanim Bahar  
+> **Öğretim Elemanı** · Dr. Naciye Nur Arslan
 ## Ekranlar
 
 | Ekran | Neler yapılabilir? |
